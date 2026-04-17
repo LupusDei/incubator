@@ -1,8 +1,14 @@
 # Pipeline Trigger Definitions
 # Triggers define when and how pipeline stages execute automatically.
+#
 # Two trigger types:
 #   - cron: Time-based, scheduled via Adjutant's create_schedule MCP tool
 #   - event: Condition-based, set up via Adjutant's watch_for MCP tool
+#
+# IMPORTANT: The setup blocks show actual MCP tool signatures.
+# Condition expressions in event triggers are PSEUDOCODE — they describe
+# the logic an orchestrator must implement by reading knowledge/index.json.
+# No automatic condition evaluator exists yet.
 
 triggers:
 
@@ -14,19 +20,16 @@ triggers:
     action: "/discover"
     description: "Rotate through configured domains, scanning for new signals"
     config:
-      domains:
-        source: pipeline/domains.yaml  # Maintained list of domains to monitor
-        rotation: round_robin           # Each sweep picks the next domain(s) in line
+      domains_source: pipeline/domains.yaml  # Domain list for rotation (create this file)
+      rotation: round_robin
       max_concurrent: 2
-      skip_if_recent_hours: 4  # Don't re-scan a domain scanned in the last 4 hours
     setup: |
-      # Set up via Adjutant MCP:
+      # Adjutant create_schedule signature: cron (string), reason (string)
+      # The schedule fires the Adjutant coordinator, which reads domains.yaml
+      # and invokes /discover for the next domain in rotation.
       mcp__adjutant__create_schedule({
-        name: "discovery-sweep",
         cron: "0 */6 * * *",
-        action: "run_skill",
-        skill: "/discover",
-        config: { rotation: "round_robin", max_concurrent: 2 }
+        reason: "Discovery sweep — rotate through domains in pipeline/domains.yaml, invoke /discover for each"
       })
 
   stale_signal_refresh:
@@ -35,92 +38,86 @@ triggers:
     action: "/discover"
     description: "Re-scan domains with signals older than 14 days to keep data fresh"
     config:
-      filter: "oldest_signal_age(domain) > 14d"
+      stale_threshold_days: 14
       max_domains: 5
     setup: |
       mcp__adjutant__create_schedule({
-        name: "stale-signal-refresh",
         cron: "0 0 * * 0",
-        action: "run_skill",
-        skill: "/discover",
-        config: { filter: "stale_signals_gt_14d", max_domains: 5 }
+        reason: "Weekly stale signal refresh — find domains with oldest signals, re-run /discover to refresh"
       })
 
   # --- Event Triggers (condition-based) ---
+  #
+  # These use Adjutant's watch_for tool which takes:
+  #   event (string): EventBus event name to watch
+  #   filter (object, optional): field matching on event data
+  #   reason (string): why watching
+  #   timeout (string, optional): e.g. "30m"
+  #
+  # The conditions below describe WHAT to check. The orchestrator
+  # must implement the check by reading knowledge/index.json and
+  # evaluating the condition when the watched event fires.
 
   signal_density_threshold:
     type: event
-    condition: "signals_count(domain) >= 5 AND avg_confidence(domain) >= 0.5"
-    action: "/research"
-    description: "Auto-trigger research when enough high-confidence signals accumulate in a domain"
-    config:
-      cooldown_hours: 24  # Don't re-trigger for same domain within 24 hours
-      dimensions: all
+    watch_event: "index.rebuilt"  # Fires after build-index.sh runs
+    condition_pseudocode: "count(signals where domain == X) >= 5 AND avg(confidence where domain == X) >= 0.5"
+    action: "/research <domain>"
+    description: "Auto-trigger research when enough high-confidence signals accumulate"
+    cooldown_hours: 24
     setup: |
       mcp__adjutant__watch_for({
-        name: "signal-density-threshold",
-        condition: "signals_count(domain) >= 5 AND avg_confidence(domain) >= 0.5",
-        action: "run_skill",
-        skill: "/research",
-        cooldown_hours: 24
+        event: "index.rebuilt",
+        reason: "Check signal density after index rebuild — if domain has 5+ signals with avg confidence >= 0.5, spawn /research",
+        timeout: "24h"
       })
 
   research_complete:
     type: event
-    condition: "dossier_count(domain) >= 3 AND avg_confidence(domain) >= 0.5"
-    action: "/synthesize"
-    description: "Auto-synthesize a proposal when enough quality research dossiers exist"
-    config:
-      cooldown_hours: 48  # Synthesis is expensive; don't re-trigger rapidly
-      require_dimensions:
-        - market-intelligence
-        - competitor-analysis
+    watch_event: "index.rebuilt"
+    condition_pseudocode: "count(dossiers where domain == X) >= 3 AND avg(confidence where domain == X) >= 0.5"
+    action: "/synthesize <domain>"
+    description: "Auto-synthesize when enough quality research dossiers exist"
+    cooldown_hours: 48
     setup: |
       mcp__adjutant__watch_for({
-        name: "research-complete",
-        condition: "dossier_count(domain) >= 3 AND avg_confidence(domain) >= 0.5",
-        action: "run_skill",
-        skill: "/synthesize",
-        cooldown_hours: 48
+        event: "index.rebuilt",
+        reason: "Check research completeness after index rebuild — if domain has 3+ dossiers with avg confidence >= 0.5, spawn /synthesize",
+        timeout: "48h"
       })
 
   proposal_ready:
     type: event
-    condition: "proposal_status(domain) == 'draft'"
-    action: "/score"
+    watch_event: "index.rebuilt"
+    condition_pseudocode: "exists(proposal where domain == X AND status == 'draft')"
+    action: "/score <proposal-path>"
     description: "Auto-score new draft proposals"
-    config:
-      cooldown_hours: 1  # Score quickly after proposal creation
+    cooldown_hours: 1
     setup: |
       mcp__adjutant__watch_for({
-        name: "proposal-ready",
-        condition: "proposal_status(domain) == 'draft'",
-        action: "run_skill",
-        skill: "/score",
-        cooldown_hours: 1
+        event: "index.rebuilt",
+        reason: "Check for new draft proposals after index rebuild — if found, invoke /score",
+        timeout: "1h"
       })
 
   low_score_recycle:
     type: event
-    condition: "score(proposal_id) < 0.3 AND recommendation == 'discard'"
-    action: "/discover"
+    watch_event: "proposal.scored"
+    condition_pseudocode: "all dimension scores < 40 on a proposal"
+    action: "/discover <domain>"
     description: "When a proposal scores poorly, re-scan its domain for fresher signals"
-    config:
-      cooldown_hours: 168  # Once per week per domain max
-      note: "Feeds back into the pipeline — discarded proposals trigger new discovery"
+    cooldown_hours: 168  # Once per week per domain
     setup: |
       mcp__adjutant__watch_for({
-        name: "low-score-recycle",
-        condition: "score(proposal_id) < 0.3 AND recommendation == 'discard'",
-        action: "run_skill",
-        skill: "/discover",
-        cooldown_hours: 168
+        event: "proposal.scored",
+        reason: "Feedback loop — if scored proposal has critical weaknesses, re-discover the domain for fresher signals",
+        timeout: "168h"
       })
 
 # --- Global Trigger Settings ---
 
 defaults:
   timezone: UTC
-  notification_channel: adjutant  # Report trigger firings via Adjutant messages
-  dry_run: false                  # Set to true to log triggers without executing
-  max_concurrent_stages: 3        # Global concurrency cap across all triggers
+  notification_channel: adjutant  # Report trigger firings via Adjutant send_message
+  dry_run: false
+  max_concurrent_stages: 3

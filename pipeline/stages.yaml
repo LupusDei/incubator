@@ -1,6 +1,9 @@
 # Pipeline Stage Definitions
 # Each stage maps to a Claude Code skill and defines its inputs, outputs,
 # quality gates, and agent configuration for orchestrated execution.
+#
+# Field names and enum values here MUST match the actual schemas in schemas/
+# and the actual skill implementations in .claude/skills/.
 
 stages:
   discover:
@@ -9,26 +12,22 @@ stages:
     inputs:
       - name: domain
         required: true
-        description: "Industry or market domain to scan (e.g., 'telemedicine', 'creator-economy')"
-      - name: sources
-        required: false
-        description: "Specific sources to prioritize (e.g., reddit, hackernews, producthunt)"
-        default: all
+        description: "Industry or market domain to scan, lowercase kebab-case (e.g., 'healthcare', 'developer-tools')"
     outputs:
-      - knowledge/signals/SIG-*.md
-    output_schema:
-      signal_file:
-        required_fields:
-          - signal_id
-          - domain
-          - title
-          - source
-          - confidence
-          - timestamp
+      path: knowledge/signals/SIG-*.md
+      schema: schemas/signal.schema.md
+      frontmatter_fields:
+        - title
+        - domain
+        - signal_type  # enum: market_gap, pain_point, trend, tech_enabler, regulatory_change, competitor_weakness, unmet_need
+        - source
+        - confidence
+        - date_observed
+        - status  # enum: raw, validated, researching, stale, dismissed
     quality_gates:
       minimum_signals: 3
       all_pass_validation: true
-      confidence_floor: 0.2  # Reject signals below this threshold
+      confidence_floor: 0.2
     agent_config:
       parallel_workers: 1
       timeout_minutes: 30
@@ -41,30 +40,31 @@ stages:
     inputs:
       - name: domain
         required: true
-        description: "Domain to research deeply, should have existing signals"
+        description: "Domain to research, should have existing signals"
       - name: dimensions
         required: false
-        description: "Which research dimensions to cover"
+        description: "Comma-separated list of dimensions to cover"
         default: all
-        options:
-          - competitor-analysis
-          - market-intelligence
-          - social-trends
-          - open-source-ecosystem
-          - consumer-demographics
-          - regulatory-landscape
-          - technology-enablers
+        allowed_values:
+          - market_size
+          - competitors
+          - regulatory
+          - tech_landscape
+          - social_sentiment
+          - demographics
+          - supply_chain
     outputs:
-      - knowledge/research/<domain>/*.md
-    output_schema:
-      dossier_file:
-        required_fields:
-          - dimension
-          - domain
-          - findings
-          - confidence
-          - sources_cited
-          - timestamp
+      path: knowledge/research/<domain>/<dimension>.md
+      schema: schemas/research-dossier.schema.md
+      frontmatter_fields:
+        - title
+        - domain
+        - dimension  # enum: market_size, competitors, regulatory, tech_landscape, social_sentiment, demographics, supply_chain
+        - confidence
+        - sources_count
+        - date_researched
+        - last_updated
+        - status  # enum: in_progress, complete, needs_refresh, stale
     quality_gates:
       minimum_dimensions: 3
       minimum_avg_confidence: 0.4
@@ -83,31 +83,24 @@ stages:
       - name: domain
         required: true
         description: "Domain with completed research to synthesize into a proposal"
-      - name: focus
-        required: false
-        description: "Narrow synthesis to a specific opportunity within the domain"
     outputs:
-      - knowledge/proposals/PROP-*.md
-    output_schema:
-      proposal_file:
-        required_fields:
-          - proposal_id
-          - domain
-          - title
-          - problem_statement
-          - solution
-          - revenue_model
-          - cost_analysis
-          - timeline
-          - competitive_positioning
-          - risk_assessment
-          - effort_estimate
-          - status  # draft | scored | archived
+      path: knowledge/proposals/<slug>.md
+      schema: schemas/proposal.schema.md
+      frontmatter_fields:
+        - title
+        - domain
+        - revenue_model  # enum: saas, marketplace, api, content, services, licensing, hardware, hybrid
+        - effort_level  # enum: solo_weekend, solo_month, solo_quarter, small_team_quarter, small_team_year, funded_venture
+        - capital_required  # enum: bootstrap_0, minimal_1k, moderate_10k, significant_50k, venture_250k_plus
+        - feasibility_score
+        - status  # enum: draft, under_review, scored, accepted, archived, rejected
+        - research_snapshot_date
+        - research_refs
     quality_gates:
       all_required_sections_present: true
-      minimum_research_dimensions_cited: 3
-      revenue_model_specified: true
-      risk_assessment_present: true
+      minimum_research_dossiers: 3
+      minimum_avg_confidence: 0.4
+      all_pass_validation: true
     agent_config:
       parallel_workers: 1
       timeout_minutes: 45
@@ -115,38 +108,39 @@ stages:
       max_retries: 1
 
   score:
-    description: "Score and rank a business proposal on viability, effort, and return"
+    description: "Evaluate and score a business proposal, create linked Adjutant proposal"
     skill: "/score"
     inputs:
-      - name: proposal_id
+      - name: proposal_path_or_domain
         required: true
-        description: "The PROP-* identifier to score"
-      - name: weights
-        required: false
-        description: "Custom weighting for scoring dimensions"
-        default:
-          market_viability: 0.25
-          technical_feasibility: 0.20
-          revenue_potential: 0.20
-          effort_to_launch: 0.15
-          competitive_moat: 0.10
-          automation_potential: 0.10
+        description: "File path to the proposal or domain string to look up in index"
     outputs:
-      - knowledge/scores/SCORE-*.md
-    output_schema:
-      score_file:
-        required_fields:
-          - score_id
-          - proposal_id
-          - overall_score  # 0.0 - 1.0
-          - dimension_scores
-          - rank_rationale
-          - recommendation  # pursue | hold | discard
-          - timestamp
+      # Score skill does NOT create separate score files.
+      # It updates the proposal's frontmatter (status → scored, adds adjutant_proposal_id)
+      # and creates/scores an Adjutant proposal via MCP.
+      updates: knowledge/proposals/<slug>.md
+      adjutant_integration:
+        - create_proposal (type: product, project: incubator)
+        - score_proposal (5 dimensions: historicalSuccess, codebaseAlignment, specClarity, riskAssessment, reviewerConsensus)
+    scoring_dimensions:
+      market_validation:
+        adjutant_field: historicalSuccess
+        description: "How well-supported are the market claims?"
+      feasibility:
+        adjutant_field: codebaseAlignment
+        description: "Can this actually be built with proposed resources?"
+      spec_clarity:
+        adjutant_field: specClarity
+        description: "Is the proposal specific enough to act on?"
+      risk_assessment:
+        adjutant_field: riskAssessment
+        description: "Are risks identified and mitigations realistic?"
+      reviewer_consensus:
+        adjutant_field: reviewerConsensus
+        description: "Would a reasonable reviewer agree this is viable?"
     quality_gates:
       all_dimensions_scored: true
-      rationale_present: true
-      recommendation_present: true
+      warn_below_threshold: 40  # Flag dimensions scoring below this
     agent_config:
       parallel_workers: 1
       timeout_minutes: 20
@@ -154,23 +148,23 @@ stages:
       max_retries: 2
 
 # Note: warehouse-query is a read-only skill and does not appear as a pipeline
-# stage. It is invoked on-demand to query, filter, rank, and compare proposals
-# and scores that have already been warehoused by the pipeline stages above.
+# stage. It queries knowledge/index.json on demand to filter, sort, rank, and
+# compare artifacts produced by the stages above.
 
-# Stage ordering and dependencies
+# Stage ordering and transition conditions
 stage_order:
   - discover
   - research
   - synthesize
   - score
 
-stage_dependencies:
-  research:
-    requires: discover
-    condition: "signals_count(domain) >= 3"
-  synthesize:
-    requires: research
+stage_transitions:
+  discover_to_research:
+    condition: "signals_count(domain) >= 5 AND avg_confidence(domain) >= 0.5"
+    description: "Auto-trigger research when signal density is sufficient"
+  research_to_synthesize:
     condition: "dossier_count(domain) >= 3 AND avg_confidence(domain) >= 0.5"
-  score:
-    requires: synthesize
-    condition: "proposal_status(proposal_id) == 'draft'"
+    description: "Auto-synthesize when research coverage is sufficient"
+  synthesize_to_score:
+    condition: "proposal status == 'draft'"
+    description: "Auto-score new draft proposals"

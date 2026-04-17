@@ -11,9 +11,9 @@ Defines the JSON schema for entries in `knowledge/index.json`. The index is a qu
 | `path`       | string           | yes      | Relative file path from project root                     |
 | `type`       | enum             | yes      | One of: `signal`, `research_dossier`, `proposal`         |
 | `title`      | string           | yes      | Artifact title from frontmatter                          |
-| `domain`     | string           | yes      | Industry or market domain                                |
-| `confidence` | float            | yes      | 0.0 to 1.0                                              |
-| `status`     | string           | yes      | Artifact status (varies by type)                         |
+| `domain`     | string           | yes      | Industry or market domain (lowercase kebab-case)         |
+| `confidence` | float            | yes      | 0.0 to 1.0 — for proposals this is `feasibility_score`  |
+| `status`     | string           | yes      | Artifact status (varies by type — see source schemas)    |
 | `date`       | string (ISO)     | yes      | Canonical date — `date_observed` for signals, `date_researched` for dossiers, `research_snapshot_date` for proposals |
 | `tags`       | array of strings | no       | Free-form tags from frontmatter                          |
 
@@ -21,58 +21,56 @@ Defines the JSON schema for entries in `knowledge/index.json`. The index is a qu
 
 | Field         | Type | Required | Description                                              |
 |---------------|------|----------|----------------------------------------------------------|
-| `signal_type` | enum | yes      | One of: `trend`, `gap`, `technology`, `regulation`, `demand` |
+| `signal_type` | enum | yes      | One of: `market_gap`, `pain_point`, `trend`, `tech_enabler`, `regulatory_change`, `competitor_weakness`, `unmet_need` |
 
 ### Research Dossier-Specific Fields
 
 | Field       | Type | Required | Description                                              |
 |-------------|------|----------|----------------------------------------------------------|
-| `dimension` | enum | yes      | One of: `market`, `competitor`, `technology`, `regulatory`, `consumer` |
+| `dimension` | enum | yes      | One of: `market_size`, `competitors`, `regulatory`, `tech_landscape`, `social_sentiment`, `demographics`, `supply_chain` |
 
 ### Proposal-Specific Fields
 
 | Field           | Type | Required | Description                                              |
 |-----------------|------|----------|----------------------------------------------------------|
-| `revenue_model` | enum | yes      | One of: `subscription`, `marketplace`, `saas`, `affiliate`, `advertising`, `licensing`, `one_time`, `freemium` |
-| `effort_level`  | enum | yes      | One of: `low`, `medium`, `high`                          |
+| `revenue_model` | enum | yes      | One of: `saas`, `marketplace`, `api`, `content`, `services`, `licensing`, `hardware`, `hybrid` |
+| `effort_level`  | enum | yes      | One of: `solo_weekend`, `solo_month`, `solo_quarter`, `small_team_quarter`, `small_team_year`, `funded_venture` |
 
 ## JSON Example
 
 ```json
 [
   {
-    "path": "knowledge/signals/food_technology/ai-meal-planning-demand.md",
+    "path": "knowledge/signals/SIG-0001.md",
     "type": "signal",
-    "title": "Rising demand for AI-powered meal planning",
-    "domain": "food_technology",
-    "confidence": 0.72,
-    "status": "validated",
-    "date": "2026-03-15",
-    "tags": ["ai", "food", "personalization", "health"],
-    "signal_type": "demand"
-  },
-  {
-    "path": "knowledge/research/food_technology/ai-meal-planning-market.md",
-    "type": "research_dossier",
-    "title": "AI-Powered Meal Planning Market Analysis",
-    "domain": "food_technology",
+    "title": "Small restaurants struggling with inconsistent produce quality",
+    "domain": "vertical-farming",
     "confidence": 0.68,
-    "status": "complete",
-    "date": "2026-03-20",
-    "tags": ["ai", "food", "saas", "subscription"],
-    "dimension": "market"
+    "status": "validated",
+    "date": "2026-04-10",
+    "signal_type": "pain_point"
   },
   {
-    "path": "knowledge/proposals/food_technology/nutriplan-ai.md",
+    "path": "knowledge/research/vertical-farming/market_size.md",
+    "type": "research_dossier",
+    "title": "Vertical Farming — Total Addressable Market & Growth Trajectory",
+    "domain": "vertical-farming",
+    "confidence": 0.67,
+    "status": "complete",
+    "date": "2026-04-12",
+    "dimension": "market_size"
+  },
+  {
+    "path": "knowledge/proposals/freshstack.md",
     "type": "proposal",
-    "title": "NutriPlan AI — Personalized Meal Planning SaaS",
-    "domain": "food_technology",
-    "confidence": 0.71,
+    "title": "FreshStack — Vertical Farm-to-Restaurant Produce Subscription Platform",
+    "domain": "vertical-farming",
+    "confidence": 0.65,
     "status": "draft",
-    "date": "2026-03-25",
-    "tags": ["ai", "food", "saas", "subscription", "health"],
-    "revenue_model": "subscription",
-    "effort_level": "medium"
+    "date": "2026-04-16",
+    "tags": ["vertical-farming", "b2b-marketplace", "restaurant-supply-chain"],
+    "revenue_model": "marketplace",
+    "effort_level": "small_team_quarter"
   }
 ]
 ```

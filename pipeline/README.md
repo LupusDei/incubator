@@ -8,23 +8,24 @@ The Incubator pipeline moves business opportunities through five stages: **DISCO
   DISCOVER          RESEARCH          SYNTHESIZE        SCORE           WAREHOUSE
   ┌──────────┐     ┌──────────┐     ┌──────────┐     ┌──────────┐     ┌──────────┐
   │ Scan for │     │ Deep     │     │ Generate │     │ Score &  │     │ Query,   │
-  │ signals  │────>│ multi-dim│────>│ business │────>│ rank     │────>│ filter,  │
+  │ signals  │────>│ multi-dim│────>│ business │────>│ evaluate │────>│ filter,  │
   │ across   │     │ research │     │ proposals│     │ proposals│     │ compare  │
   │ domains  │     │          │     │          │     │          │     │          │
   └──────────┘     └──────────┘     └──────────┘     └──────────┘     └──────────┘
        │                │                │                │
        ▼                ▼                ▼                ▼
-  knowledge/       knowledge/       knowledge/       knowledge/
-  signals/         research/        proposals/       scores/
-  SIG-*.md         <domain>/*.md    PROP-*.md        SCORE-*.md
+  knowledge/       knowledge/       knowledge/       Updates proposal
+  signals/         research/        proposals/       frontmatter +
+  SIG-NNNN.md      <domain>/        <slug>.md        Adjutant proposal
+                   <dimension>.md
 ```
 
 ### Stage Transitions
 
 Stages connect through data and quality gates:
 
-1. **DISCOVER -> RESEARCH**: Fires when a domain accumulates at least 5 signals with an average confidence >= 0.5.
-2. **RESEARCH -> SYNTHESIZE**: Fires when a domain has at least 3 research dossiers with average confidence >= 0.5.
+1. **DISCOVER -> RESEARCH**: Fires when a domain accumulates at least 5 signals with avg confidence >= 0.5.
+2. **RESEARCH -> SYNTHESIZE**: Fires when a domain has at least 3 dossiers with avg confidence >= 0.5 (also the synthesize skill's hard gate: refuses if < 3 dossiers or avg confidence < 0.4).
 3. **SYNTHESIZE -> SCORE**: Fires when a new proposal reaches `draft` status.
 4. **SCORE -> WAREHOUSE**: Scored proposals are queryable via `/warehouse-query` (read-only, no trigger needed).
 
@@ -40,7 +41,7 @@ Each pipeline stage maps to a Claude Code skill. Invoke them directly:
 /discover telemedicine
 ```
 
-Scans sources (Reddit, HackerNews, ProductHunt, industry publications) for opportunity signals in the `telemedicine` domain. Outputs signal files to `knowledge/signals/`.
+Scans sources (Reddit, HackerNews, Twitter/X, industry publications) for opportunity signals. Outputs signal files to `knowledge/signals/SIG-NNNN.md`.
 
 ### Research a domain with strong signals
 
@@ -48,12 +49,12 @@ Scans sources (Reddit, HackerNews, ProductHunt, industry publications) for oppor
 /research telemedicine
 ```
 
-Conducts deep research across 7 dimensions: competitor analysis, market intelligence, social trends, open-source ecosystem, consumer demographics, regulatory landscape, and technology enablers. Outputs dossiers to `knowledge/research/telemedicine/`.
+Conducts deep research across 7 dimensions: `market_size`, `competitors`, `regulatory`, `tech_landscape`, `social_sentiment`, `demographics`, `supply_chain`. Spawns parallel agents — one per dimension. Outputs dossiers to `knowledge/research/telemedicine/`.
 
 To research specific dimensions only:
 
 ```
-/research telemedicine --dimensions competitor-analysis,market-intelligence
+/research telemedicine --dimensions market_size,competitors,regulatory
 ```
 
 ### Generate a proposal from research
@@ -62,25 +63,28 @@ To research specific dimensions only:
 /synthesize telemedicine
 ```
 
-Reads all research dossiers for the domain and produces a structured business proposal covering product definition, revenue model, cost analysis, timeline, competitive positioning, risk assessment, and effort estimation. Outputs to `knowledge/proposals/`.
+Reads all research dossiers for the domain and produces a structured business proposal. Requires at least 3 dossiers with avg confidence >= 0.4 (refuses otherwise). Outputs to `knowledge/proposals/<slug>.md`.
 
 ### Score and rank proposals
 
 ```
-/score PROP-001
+/score knowledge/proposals/freshstack.md
+/score vertical-farming
 ```
 
-Evaluates a proposal across market viability, technical feasibility, revenue potential, effort to launch, competitive moat, and automation potential. Produces a recommendation of `pursue`, `hold`, or `discard`. Outputs to `knowledge/scores/`.
+Evaluates a proposal across 5 dimensions (market validation, feasibility, spec clarity, risk assessment, reviewer consensus). Creates a linked Adjutant proposal with scores. Updates the proposal's frontmatter: `status` → `scored`, adds `adjutant_proposal_id`.
 
 ### Query the warehouse
 
 ```
-/warehouse-query rank by overall_score desc
-/warehouse-query filter automation_potential > 0.7
-/warehouse-query compare PROP-001 PROP-003
+/warehouse-query show me all healthcare proposals
+/warehouse-query proposals with SaaS revenue model sorted by feasibility
+/warehouse-query compare all proposals
+/warehouse-query what domains have the most research?
+/warehouse-query stale signals that need refresh
 ```
 
-Read-only queries against all scored proposals. Supports ranking, filtering, and side-by-side comparison.
+Read-only natural language queries against `knowledge/index.json`. Supports filtering, sorting, aggregation, comparison, and pipeline health checks.
 
 ## Setting Up Automated Discovery Sweeps
 
@@ -88,7 +92,7 @@ Automated sweeps use Adjutant's `create_schedule` MCP tool to run discovery on a
 
 ### Step 1: Configure the domain list
 
-Create or edit `pipeline/domains.yaml` with the domains to monitor:
+Create `pipeline/domains.yaml` with the domains to monitor:
 
 ```yaml
 domains:
@@ -102,23 +106,16 @@ domains:
 
 ### Step 2: Create the schedule
 
-Use the Adjutant MCP tool to register a recurring sweep:
+Use the Adjutant MCP tool:
 
 ```
 mcp__adjutant__create_schedule({
-  name: "discovery-sweep",
   cron: "0 */6 * * *",
-  action: "run_skill",
-  skill: "/discover",
-  config: {
-    rotation: "round_robin",
-    max_concurrent: 2,
-    skip_if_recent_hours: 4
-  }
+  reason: "Discovery sweep — rotate through domains in pipeline/domains.yaml, invoke /discover for each"
 })
 ```
 
-This runs every 6 hours, picking the next domain(s) in the rotation and scanning for signals. Domains scanned within the last 4 hours are skipped.
+This runs every 6 hours. The orchestrating agent reads `pipeline/domains.yaml`, picks the next domain in rotation, and invokes `/discover <domain>`.
 
 ### Step 3: Verify the schedule
 
@@ -126,41 +123,27 @@ This runs every 6 hours, picking the next domain(s) in the rotation and scanning
 mcp__adjutant__list_schedules()
 ```
 
-### Managing schedules
-
-```
-mcp__adjutant__pause_schedule({ name: "discovery-sweep" })
-mcp__adjutant__resume_schedule({ name: "discovery-sweep" })
-mcp__adjutant__cancel_schedule({ name: "discovery-sweep" })
-```
-
 ## Setting Up Event Watches
 
 Event watches use Adjutant's `watch_for` MCP tool to trigger stage transitions when conditions are met.
+
+> **Note**: Condition evaluation is not automatic. When the watched event fires, the orchestrating agent must read `knowledge/index.json` and evaluate the condition. The conditions below are pseudocode describing what to check.
 
 ### Auto-trigger research on signal density
 
 ```
 mcp__adjutant__watch_for({
-  name: "signal-density-threshold",
-  condition: "signals_count(domain) >= 5 AND avg_confidence(domain) >= 0.5",
-  action: "run_skill",
-  skill: "/research",
-  cooldown_hours: 24
+  event: "index.rebuilt",
+  reason: "Check signal density — if domain has 5+ signals with avg confidence >= 0.5, spawn /research"
 })
 ```
-
-When 5 or more signals with average confidence >= 0.5 exist for a domain, research kicks off automatically. The 24-hour cooldown prevents re-triggering for the same domain.
 
 ### Auto-synthesize on research completion
 
 ```
 mcp__adjutant__watch_for({
-  name: "research-complete",
-  condition: "dossier_count(domain) >= 3 AND avg_confidence(domain) >= 0.5",
-  action: "run_skill",
-  skill: "/synthesize",
-  cooldown_hours: 48
+  event: "index.rebuilt",
+  reason: "Check research completeness — if domain has 3+ dossiers with avg confidence >= 0.5, spawn /synthesize"
 })
 ```
 
@@ -168,11 +151,8 @@ mcp__adjutant__watch_for({
 
 ```
 mcp__adjutant__watch_for({
-  name: "proposal-ready",
-  condition: "proposal_status(domain) == 'draft'",
-  action: "run_skill",
-  skill: "/score",
-  cooldown_hours: 1
+  event: "index.rebuilt",
+  reason: "Check for new draft proposals — if found, invoke /score"
 })
 ```
 
@@ -180,64 +160,8 @@ mcp__adjutant__watch_for({
 
 ```
 mcp__adjutant__watch_for({
-  name: "low-score-recycle",
-  condition: "score(proposal_id) < 0.3 AND recommendation == 'discard'",
-  action: "run_skill",
-  skill: "/discover",
-  cooldown_hours: 168
-})
-```
-
-When a proposal scores below 0.3 and is marked `discard`, the pipeline feeds back to discovery, re-scanning the domain for fresher opportunities. The weekly cooldown prevents excessive re-scanning.
-
-## Full Automation Setup (All Watches at Once)
-
-To set up the complete automated pipeline, run these commands in sequence:
-
-```bash
-# 1. Schedule recurring discovery sweeps
-mcp__adjutant__create_schedule({
-  name: "discovery-sweep",
-  cron: "0 */6 * * *",
-  action: "run_skill",
-  skill: "/discover",
-  config: { rotation: "round_robin", max_concurrent: 2 }
-})
-
-# 2. Watch: signals -> research
-mcp__adjutant__watch_for({
-  name: "signal-density-threshold",
-  condition: "signals_count(domain) >= 5 AND avg_confidence(domain) >= 0.5",
-  action: "run_skill",
-  skill: "/research",
-  cooldown_hours: 24
-})
-
-# 3. Watch: research -> synthesize
-mcp__adjutant__watch_for({
-  name: "research-complete",
-  condition: "dossier_count(domain) >= 3 AND avg_confidence(domain) >= 0.5",
-  action: "run_skill",
-  skill: "/synthesize",
-  cooldown_hours: 48
-})
-
-# 4. Watch: synthesize -> score
-mcp__adjutant__watch_for({
-  name: "proposal-ready",
-  condition: "proposal_status(domain) == 'draft'",
-  action: "run_skill",
-  skill: "/score",
-  cooldown_hours: 1
-})
-
-# 5. Watch: low scores -> re-discover (feedback loop)
-mcp__adjutant__watch_for({
-  name: "low-score-recycle",
-  condition: "score(proposal_id) < 0.3 AND recommendation == 'discard'",
-  action: "run_skill",
-  skill: "/discover",
-  cooldown_hours: 168
+  event: "proposal.scored",
+  reason: "Feedback loop — if scored proposal has all dimensions below 40, re-discover the domain for fresher signals"
 })
 ```
 
@@ -247,7 +171,7 @@ mcp__adjutant__watch_for({
 |------|---------|
 | `pipeline/stages.yaml` | Stage definitions, inputs/outputs, quality gates, agent config |
 | `pipeline/triggers.yaml` | Trigger definitions (cron schedules and event watches) |
-| `pipeline/domains.yaml` | List of domains to monitor in automated sweeps |
+| `pipeline/domains.yaml` | List of domains to monitor in automated sweeps (create this) |
 | `pipeline/README.md` | This file |
 
 ## Data Flow
@@ -256,13 +180,16 @@ All pipeline artifacts are stored under `knowledge/`:
 
 ```
 knowledge/
-  signals/          # SIG-*.md   - Raw opportunity signals from discovery
-  research/         # <domain>/  - Research dossiers organized by domain
+  signals/          # SIG-NNNN.md — Raw opportunity signals from discovery
+  research/         # Organized by domain, one file per dimension
     telemedicine/
-    creator-economy/
-    ...
-  proposals/        # PROP-*.md  - Synthesized business proposals
-  scores/           # SCORE-*.md - Scored and ranked proposals
+      market_size.md
+      competitors.md
+      regulatory.md
+      ...
+  proposals/        # <slug>.md — Synthesized business proposals
+  samples/          # Example artifacts for reference
+  index.json        # Machine-queryable manifest (rebuilt by scripts/build-index.sh)
 ```
 
-Each file follows a structured frontmatter format defined in `stages.yaml` under `output_schema`. Downstream stages read upstream outputs as their input data.
+Schemas defining artifact structure are in `schemas/`. Validation is via `scripts/validate-artifact.sh`.

@@ -6,11 +6,10 @@
     "domain": "vertical-farming",
     "confidence": 0.65,
     "status": "draft",
-    "date": "2026-04-16"
-    ,"revenue_model": "marketplace"
-    ,"effort_level": "small_team_quarter"
-  }
-,
+    "date": "2026-04-16",
+    "revenue_model": "marketplace",
+    "effort_level": "small_team_quarter"
+  },
   {
     "path": "knowledge/research/vertical-farming/market_size.md",
     "type": "research_dossier",
@@ -18,10 +17,9 @@
     "domain": "vertical-farming",
     "confidence": 0.67,
     "status": "complete",
-    "date": "2026-04-12"
-    ,"dimension": "market_size"
-  }
-,
+    "date": "2026-04-12",
+    "dimension": "market_size"
+  },
   {
     "path": "knowledge/signals/SIG-0001.md",
     "type": "signal",
@@ -29,7 +27,6 @@
     "domain": "vertical-farming",
     "confidence": 0.68,
     "status": "validated",
-    "date": "2026-04-10"
-    ,"signal_type": "pain_point"
-  }
-]
+    "date": "2026-04-10",
+    "signal_type": "pain_point"
+  }]

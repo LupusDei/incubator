@@ -1,0 +1,14 @@
+# Domains to monitor in automated discovery sweeps.
+# The discovery_sweep trigger rotates through this list, scanning one or more
+# domains per sweep cycle.
+#
+# Add domains in lowercase kebab-case. Order determines rotation priority.
+
+domains:
+  # Seed domains — add your target verticals here
+  # - healthcare
+  # - developer-tools
+  # - creator-economy
+  # - real-estate
+  # - education
+  # - fintech

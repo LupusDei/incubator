@@ -107,42 +107,40 @@ for filepath in "${files[@]}"; do
         echo "," >> "$OUTPUT"
     fi
 
-    # Start JSON object
-    cat >> "$OUTPUT" <<ENTRY_EOF
-  {
-    "path": "$relpath",
-    "type": "$artifact_type",
-    "title": "$title",
-    "domain": "$domain",
-    "confidence": ${confidence:-0},
-    "status": "$status",
-    "date": "$date_val"
-ENTRY_EOF
+    # Build the JSON object as a single string
+    json="  {\n"
+    json="${json}    \"path\": \"$relpath\",\n"
+    json="${json}    \"type\": \"$artifact_type\",\n"
+    json="${json}    \"title\": \"$title\",\n"
+    json="${json}    \"domain\": \"$domain\",\n"
+    json="${json}    \"confidence\": ${confidence:-0},\n"
+    json="${json}    \"status\": \"$status\",\n"
+    json="${json}    \"date\": \"$date_val\""
 
     # Add tags if present
     if [ "$tags" != "null" ]; then
-        echo "    ,\"tags\": $tags" >> "$OUTPUT"
+        json="${json},\n    \"tags\": $tags"
     fi
 
     # Add type-specific fields
     case "$artifact_type" in
         signal)
             signal_type=$(yaml_val "signal_type")
-            echo "    ,\"signal_type\": \"$signal_type\"" >> "$OUTPUT"
+            json="${json},\n    \"signal_type\": \"$signal_type\""
             ;;
         research_dossier)
             dimension=$(yaml_val "dimension")
-            echo "    ,\"dimension\": \"$dimension\"" >> "$OUTPUT"
+            json="${json},\n    \"dimension\": \"$dimension\""
             ;;
         proposal)
             revenue_model=$(yaml_val "revenue_model")
             effort_level=$(yaml_val "effort_level")
-            echo "    ,\"revenue_model\": \"$revenue_model\"" >> "$OUTPUT"
-            echo "    ,\"effort_level\": \"$effort_level\"" >> "$OUTPUT"
+            json="${json},\n    \"revenue_model\": \"$revenue_model\",\n    \"effort_level\": \"$effort_level\""
             ;;
     esac
 
-    echo "  }" >> "$OUTPUT"
+    json="${json}\n  }"
+    printf '%b' "$json" >> "$OUTPUT"
 
     count=$((count + 1))
 done
