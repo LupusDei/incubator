@@ -1,0 +1,176 @@
+# Pipeline Stage Definitions
+# Each stage maps to a Claude Code skill and defines its inputs, outputs,
+# quality gates, and agent configuration for orchestrated execution.
+
+stages:
+  discover:
+    description: "Scan for opportunity signals across a domain"
+    skill: "/discover"
+    inputs:
+      - name: domain
+        required: true
+        description: "Industry or market domain to scan (e.g., 'telemedicine', 'creator-economy')"
+      - name: sources
+        required: false
+        description: "Specific sources to prioritize (e.g., reddit, hackernews, producthunt)"
+        default: all
+    outputs:
+      - knowledge/signals/SIG-*.md
+    output_schema:
+      signal_file:
+        required_fields:
+          - signal_id
+          - domain
+          - title
+          - source
+          - confidence
+          - timestamp
+    quality_gates:
+      minimum_signals: 3
+      all_pass_validation: true
+      confidence_floor: 0.2  # Reject signals below this threshold
+    agent_config:
+      parallel_workers: 1
+      timeout_minutes: 30
+      retry_on_failure: true
+      max_retries: 2
+
+  research:
+    description: "Deep multi-dimensional research on a domain with sufficient signals"
+    skill: "/research"
+    inputs:
+      - name: domain
+        required: true
+        description: "Domain to research deeply, should have existing signals"
+      - name: dimensions
+        required: false
+        description: "Which research dimensions to cover"
+        default: all
+        options:
+          - competitor-analysis
+          - market-intelligence
+          - social-trends
+          - open-source-ecosystem
+          - consumer-demographics
+          - regulatory-landscape
+          - technology-enablers
+    outputs:
+      - knowledge/research/<domain>/*.md
+    output_schema:
+      dossier_file:
+        required_fields:
+          - dimension
+          - domain
+          - findings
+          - confidence
+          - sources_cited
+          - timestamp
+    quality_gates:
+      minimum_dimensions: 3
+      minimum_avg_confidence: 0.4
+      all_pass_validation: true
+      minimum_sources_per_dimension: 2
+    agent_config:
+      parallel_workers: 7  # one per dimension
+      timeout_minutes: 60
+      retry_on_failure: true
+      max_retries: 1
+
+  synthesize:
+    description: "Generate a business proposal from accumulated research dossiers"
+    skill: "/synthesize"
+    inputs:
+      - name: domain
+        required: true
+        description: "Domain with completed research to synthesize into a proposal"
+      - name: focus
+        required: false
+        description: "Narrow synthesis to a specific opportunity within the domain"
+    outputs:
+      - knowledge/proposals/PROP-*.md
+    output_schema:
+      proposal_file:
+        required_fields:
+          - proposal_id
+          - domain
+          - title
+          - problem_statement
+          - solution
+          - revenue_model
+          - cost_analysis
+          - timeline
+          - competitive_positioning
+          - risk_assessment
+          - effort_estimate
+          - status  # draft | scored | archived
+    quality_gates:
+      all_required_sections_present: true
+      minimum_research_dimensions_cited: 3
+      revenue_model_specified: true
+      risk_assessment_present: true
+    agent_config:
+      parallel_workers: 1
+      timeout_minutes: 45
+      retry_on_failure: true
+      max_retries: 1
+
+  score:
+    description: "Score and rank a business proposal on viability, effort, and return"
+    skill: "/score"
+    inputs:
+      - name: proposal_id
+        required: true
+        description: "The PROP-* identifier to score"
+      - name: weights
+        required: false
+        description: "Custom weighting for scoring dimensions"
+        default:
+          market_viability: 0.25
+          technical_feasibility: 0.20
+          revenue_potential: 0.20
+          effort_to_launch: 0.15
+          competitive_moat: 0.10
+          automation_potential: 0.10
+    outputs:
+      - knowledge/scores/SCORE-*.md
+    output_schema:
+      score_file:
+        required_fields:
+          - score_id
+          - proposal_id
+          - overall_score  # 0.0 - 1.0
+          - dimension_scores
+          - rank_rationale
+          - recommendation  # pursue | hold | discard
+          - timestamp
+    quality_gates:
+      all_dimensions_scored: true
+      rationale_present: true
+      recommendation_present: true
+    agent_config:
+      parallel_workers: 1
+      timeout_minutes: 20
+      retry_on_failure: true
+      max_retries: 2
+
+# Note: warehouse-query is a read-only skill and does not appear as a pipeline
+# stage. It is invoked on-demand to query, filter, rank, and compare proposals
+# and scores that have already been warehoused by the pipeline stages above.
+
+# Stage ordering and dependencies
+stage_order:
+  - discover
+  - research
+  - synthesize
+  - score
+
+stage_dependencies:
+  research:
+    requires: discover
+    condition: "signals_count(domain) >= 3"
+  synthesize:
+    requires: research
+    condition: "dossier_count(domain) >= 3 AND avg_confidence(domain) >= 0.5"
+  score:
+    requires: synthesize
+    condition: "proposal_status(proposal_id) == 'draft'"

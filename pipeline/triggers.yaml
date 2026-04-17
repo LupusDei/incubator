@@ -1,0 +1,126 @@
+# Pipeline Trigger Definitions
+# Triggers define when and how pipeline stages execute automatically.
+# Two trigger types:
+#   - cron: Time-based, scheduled via Adjutant's create_schedule MCP tool
+#   - event: Condition-based, set up via Adjutant's watch_for MCP tool
+
+triggers:
+
+  # --- Scheduled Triggers (cron) ---
+
+  discovery_sweep:
+    type: cron
+    schedule: "0 */6 * * *"  # Every 6 hours
+    action: "/discover"
+    description: "Rotate through configured domains, scanning for new signals"
+    config:
+      domains:
+        source: pipeline/domains.yaml  # Maintained list of domains to monitor
+        rotation: round_robin           # Each sweep picks the next domain(s) in line
+      max_concurrent: 2
+      skip_if_recent_hours: 4  # Don't re-scan a domain scanned in the last 4 hours
+    setup: |
+      # Set up via Adjutant MCP:
+      mcp__adjutant__create_schedule({
+        name: "discovery-sweep",
+        cron: "0 */6 * * *",
+        action: "run_skill",
+        skill: "/discover",
+        config: { rotation: "round_robin", max_concurrent: 2 }
+      })
+
+  stale_signal_refresh:
+    type: cron
+    schedule: "0 0 * * 0"  # Weekly, Sunday midnight
+    action: "/discover"
+    description: "Re-scan domains with signals older than 14 days to keep data fresh"
+    config:
+      filter: "oldest_signal_age(domain) > 14d"
+      max_domains: 5
+    setup: |
+      mcp__adjutant__create_schedule({
+        name: "stale-signal-refresh",
+        cron: "0 0 * * 0",
+        action: "run_skill",
+        skill: "/discover",
+        config: { filter: "stale_signals_gt_14d", max_domains: 5 }
+      })
+
+  # --- Event Triggers (condition-based) ---
+
+  signal_density_threshold:
+    type: event
+    condition: "signals_count(domain) >= 5 AND avg_confidence(domain) >= 0.5"
+    action: "/research"
+    description: "Auto-trigger research when enough high-confidence signals accumulate in a domain"
+    config:
+      cooldown_hours: 24  # Don't re-trigger for same domain within 24 hours
+      dimensions: all
+    setup: |
+      mcp__adjutant__watch_for({
+        name: "signal-density-threshold",
+        condition: "signals_count(domain) >= 5 AND avg_confidence(domain) >= 0.5",
+        action: "run_skill",
+        skill: "/research",
+        cooldown_hours: 24
+      })
+
+  research_complete:
+    type: event
+    condition: "dossier_count(domain) >= 3 AND avg_confidence(domain) >= 0.5"
+    action: "/synthesize"
+    description: "Auto-synthesize a proposal when enough quality research dossiers exist"
+    config:
+      cooldown_hours: 48  # Synthesis is expensive; don't re-trigger rapidly
+      require_dimensions:
+        - market-intelligence
+        - competitor-analysis
+    setup: |
+      mcp__adjutant__watch_for({
+        name: "research-complete",
+        condition: "dossier_count(domain) >= 3 AND avg_confidence(domain) >= 0.5",
+        action: "run_skill",
+        skill: "/synthesize",
+        cooldown_hours: 48
+      })
+
+  proposal_ready:
+    type: event
+    condition: "proposal_status(domain) == 'draft'"
+    action: "/score"
+    description: "Auto-score new draft proposals"
+    config:
+      cooldown_hours: 1  # Score quickly after proposal creation
+    setup: |
+      mcp__adjutant__watch_for({
+        name: "proposal-ready",
+        condition: "proposal_status(domain) == 'draft'",
+        action: "run_skill",
+        skill: "/score",
+        cooldown_hours: 1
+      })
+
+  low_score_recycle:
+    type: event
+    condition: "score(proposal_id) < 0.3 AND recommendation == 'discard'"
+    action: "/discover"
+    description: "When a proposal scores poorly, re-scan its domain for fresher signals"
+    config:
+      cooldown_hours: 168  # Once per week per domain max
+      note: "Feeds back into the pipeline — discarded proposals trigger new discovery"
+    setup: |
+      mcp__adjutant__watch_for({
+        name: "low-score-recycle",
+        condition: "score(proposal_id) < 0.3 AND recommendation == 'discard'",
+        action: "run_skill",
+        skill: "/discover",
+        cooldown_hours: 168
+      })
+
+# --- Global Trigger Settings ---
+
+defaults:
+  timezone: UTC
+  notification_channel: adjutant  # Report trigger firings via Adjutant messages
+  dry_run: false                  # Set to true to log triggers without executing
+  max_concurrent_stages: 3        # Global concurrency cap across all triggers
