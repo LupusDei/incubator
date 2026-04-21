@@ -1,14 +1,81 @@
-# Domains to monitor in automated discovery sweeps.
-# The discovery_sweep trigger rotates through this list, scanning one or more
-# domains per sweep cycle.
-#
-# Add domains in lowercase kebab-case. Order determines rotation priority.
+# Pipeline Domain Configuration
+# Defines target domains, priorities, and global pipeline thresholds.
 
+# Global transition thresholds — orchestrator uses these to decide stage advancement
+thresholds:
+  discover_to_research:
+    min_signals: 5
+    min_avg_confidence: 0.5
+  research_to_synthesize:
+    min_dossiers: 3
+    min_avg_confidence: 0.5
+  synthesize_to_score:
+    proposal_status: "draft"
+
+# Rotation config
+rotation:
+  strategy: priority_weighted_round_robin  # Options: round_robin, priority_weighted_round_robin, manual
+  skip_if_run_within_hours: 6  # Don't re-run a domain if it was run less than N hours ago
+
+# Domain list
 domains:
-  # Seed domains — add your target verticals here
-  # - healthcare
-  # - developer-tools
-  # - creator-economy
-  # - real-estate
-  # - education
-  # - fintech
+  - name: healthcare
+    priority: 1  # Lower = higher priority
+    enabled: true
+    tags: [regulated, high-barrier, large-market]
+    # State tracking (updated by orchestrator after each cycle)
+    state:
+      current_stage: null  # null | discover | research | synthesize | score | complete
+      last_run: null       # ISO 8601 timestamp of last orchestrator run for this domain
+      run_count: 0         # Total number of orchestrator cycles for this domain
+      last_error: null     # Error message from last failed stage, null if clean
+
+  - name: developer-tools
+    priority: 1
+    enabled: true
+    tags: [technical, low-barrier, growing-market]
+    state:
+      current_stage: null
+      last_run: null
+      run_count: 0
+      last_error: null
+
+  - name: creator-economy
+    priority: 2
+    enabled: true
+    tags: [consumer, medium-barrier, trending]
+    state:
+      current_stage: null
+      last_run: null
+      run_count: 0
+      last_error: null
+
+  - name: real-estate
+    priority: 3
+    enabled: false  # Disabled until research capacity increases
+    tags: [regulated, high-barrier, large-market]
+    state:
+      current_stage: null
+      last_run: null
+      run_count: 0
+      last_error: null
+
+  - name: education
+    priority: 2
+    enabled: true
+    tags: [social-impact, medium-barrier, growing-market]
+    state:
+      current_stage: null
+      last_run: null
+      run_count: 0
+      last_error: null
+
+  - name: fintech
+    priority: 3
+    enabled: false  # Disabled until research capacity increases
+    tags: [regulated, high-barrier, competitive]
+    state:
+      current_stage: null
+      last_run: null
+      run_count: 0
+      last_error: null
