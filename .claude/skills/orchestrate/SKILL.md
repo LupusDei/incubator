@@ -13,11 +13,25 @@ Run this skill on a schedule or on-demand. It is idempotent — running it when 
 
 ```
 /orchestrate
+/orchestrate --domain=<name>
 ```
 
-No arguments. The orchestrator evaluates all enabled domains and selects the best one to advance.
+With no arguments, the orchestrator evaluates all enabled domains and selects the best one to advance via priority-weighted round-robin.
+
+With `--domain=<name>`, the orchestrator bypasses rotation and forces processing of the specified domain. Useful for testing a newly added domain or retrying one that had errors.
 
 ## Instructions
+
+### Step -1: Parse Arguments (if any)
+
+Check if a `--domain=<name>` argument was provided:
+
+- If the user typed `/orchestrate --domain=healthcare`, extract `healthcare` as the **forced domain**. Store it for Step 5 — it overrides the rotation logic.
+- If the user typed `/orchestrate` with no arguments, proceed normally (rotation selects the domain).
+- If `--domain=<name>` is provided, verify the name exists in `pipeline/domains.yaml`. If not found, report an error and stop:
+  ```
+  announce({ type: "blocker", title: "Unknown domain", body: "Domain '<name>' not found in pipeline/domains.yaml" })
+  ```
 
 ### Step 0: Set Status and Report Start
 
@@ -90,7 +104,7 @@ Read `pipeline/domains.yaml`. Parse the YAML content. Extract three sections:
 If `pipeline/domains.yaml` is missing or cannot be parsed, report an error and stop:
 
 ```
-announce({ type: "error", title: "Orchestrator failed", body: "pipeline/domains.yaml is missing or invalid. Cannot evaluate pipeline state." })
+announce({ type: "blocker", title: "Orchestrator failed", body: "pipeline/domains.yaml is missing or invalid. Cannot evaluate pipeline state." })
 ```
 
 ```
@@ -128,21 +142,17 @@ Apply these rules **in order** (first matching rule wins):
    - Condition: Signal threshold met AND (`dossier_count < thresholds.research_to_synthesize.min_dossiers` OR `dossier_avg_confidence < thresholds.research_to_synthesize.min_avg_confidence`)
    - Next stage: `research`
 
-3. **Research meets threshold but no draft proposal**
-   - Condition: Research threshold met AND no proposal with `status == thresholds.synthesize_to_score.proposal_status` (i.e., `"draft"`)
+3. **Research meets threshold but no proposal exists**
+   - Condition: Research threshold met AND `proposal_count == 0`
    - Next stage: `synthesize`
 
 4. **Draft proposal exists, not yet scored**
    - Condition: At least one proposal with `status == "draft"`
    - Next stage: `score`
 
-5. **All proposals are scored or beyond**
-   - Condition: All proposals have status in `["scored", "accepted", "archived", "rejected"]`
+5. **All proposals are scored or beyond (domain complete)**
+   - Condition: `proposal_count > 0` AND all proposals have status in `["scored", "accepted", "archived", "rejected"]`
    - Next stage: `complete`
-
-6. **No artifacts at all**
-   - Condition: signal_count == 0 AND dossier_count == 0 AND proposal_count == 0
-   - Next stage: `discover`
 
 Build and display a summary table:
 
@@ -165,12 +175,14 @@ report_progress({ task: "incubator-orchestrate", percentage: 50, description: "E
 
 ### Step 5: Select Next Domain (Priority-Weighted Round Robin)
 
-From the enabled domains, filter to those whose next stage is NOT `complete`.
+**If a `--domain=<name>` was provided in Step -1**, skip the rotation logic entirely. Use the forced domain regardless of priority, recency, or enabled status (but still respect the next-stage evaluation from Step 4). This allows manual overrides for testing and error recovery.
+
+**Otherwise**, from the enabled domains, filter to those whose next stage is NOT `complete`.
 
 If no domains need work, report and exit:
 
 ```
-announce({ type: "info", title: "Orchestrator cycle complete", body: "All enabled domains are up to date. No action needed." })
+announce({ type: "completion", title: "Orchestrator cycle complete", body: "All enabled domains are up to date. No action needed." })
 ```
 
 Otherwise, apply the rotation rules from `pipeline/domains.yaml`:
@@ -186,7 +198,7 @@ Otherwise, apply the rotation rules from `pipeline/domains.yaml`:
 If all eligible domains were skipped due to the recency filter, report and exit:
 
 ```
-announce({ type: "info", title: "Orchestrator cycle complete", body: "All eligible domains were run within the last N hours. Skipping this cycle." })
+announce({ type: "completion", title: "Orchestrator cycle complete", body: "All eligible domains were run within the last N hours. Skipping this cycle." })
 ```
 
 Display the selection:
@@ -235,7 +247,7 @@ report_progress({ task: "incubator-orchestrate", percentage: 70, description: "I
 - Report the failure:
 
 ```
-announce({ type: "error", title: "Skill invocation failed", body: "Domain: <name>, Stage: <stage>, Error: <message>" })
+announce({ type: "blocker", title: "Skill invocation failed", body: "Domain: <name>, Stage: <stage>, Error: <message>" })
 ```
 
 After a successful skill run, rebuild the knowledge index:
