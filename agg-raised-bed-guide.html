@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Movable Cedar Raised-Bed Build · A DIY Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cedar:#b5793f; --cedar-d:#8c5a2b; --cedar-l:#e2b986; --wood:#d9a86a;
+    --leaf:#4a7c43; --leaf-l:#6aa84f; --leaf-d:#37602f;
+    --soil:#5b4636; --terra:#c8623f; --sky:#3a92c4; --rubber:#2f3338;
+    --ink:#2a2620; --muted:#73695c; --line:#e8e0d3; --paper:#faf6ef; --card:#fffdf8;
+    --shadow:0 1px 2px rgba(60,48,30,.05),0 14px 36px rgba(60,48,30,.10);
+    --shadow-sm:0 1px 2px rgba(60,48,30,.06),0 6px 16px rgba(60,48,30,.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:var(--paper);
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4,.serif{font-family:'Fraunces',Georgia,serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  a{color:var(--cedar-d)}
+
+  /* HERO */
+  header{background:linear-gradient(160deg,#3c2a18,#6e4a26 55%,#8c5a2b);color:#f6efe4;padding:56px 0 46px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-80px;top:-60px;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(106,168,79,.25),transparent 70%)}
+  .eyebrow{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cedar-l);font-weight:700;margin-bottom:14px}
+  header h1{font-size:2.6rem;line-height:1.08;font-weight:700;max-width:18ch}
+  header .sub{margin-top:14px;font-size:1.1rem;color:#ecdcc8;max-width:62ch}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 15px;font-size:.84rem;color:#f7ece0}
+
+  /* verdict / TOC */
+  .lead-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    margin:-30px auto 0;padding:24px 28px;position:relative;z-index:2;border-top:4px solid var(--leaf)}
+  .lead-card .tag{display:inline-block;background:#eaf3e4;color:var(--leaf-d);font-size:.72rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:10px}
+  .lead-card h2{font-size:1.3rem;margin-bottom:6px}
+  .lead-card p{color:var(--muted);max-width:84ch}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .toc a{font-size:.82rem;font-weight:600;text-decoration:none;color:var(--ink);background:#f4eee3;border:1px solid var(--line);
+    border-radius:999px;padding:6px 13px;transition:background .2s}
+  .toc a:hover{background:var(--cedar-l)}
+
+  section{padding:44px 0 6px}
+  .kicker{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:8px}
+  h2.title{font-size:1.7rem;margin-bottom:6px;letter-spacing:-.01em}
+  .lead{color:var(--muted);max-width:80ch;margin-bottom:22px}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+  .card h3{font-size:1.05rem;margin-bottom:6px;display:flex;align-items:center;gap:9px}
+  .card p{font-size:.92rem;color:var(--muted)}
+  .card .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1.05rem;color:#fff;flex:none}
+  .why{font-size:.86rem;color:var(--leaf-d);font-weight:600;margin-top:8px;background:#f3f8ef;border-radius:8px;padding:8px 10px}
+
+  /* improvement banner */
+  .improve{background:linear-gradient(150deg,#f2f8ee,#eef5ff);border:1px solid #dbe7d4;border-radius:18px;padding:24px 26px;box-shadow:var(--shadow-sm)}
+  .improve h3{font-size:1.2rem;margin-bottom:12px}
+  .improve ul{list-style:none;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  @media(max-width:680px){.improve ul{grid-template-columns:1fr}}
+  .improve li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;font-weight:500}
+  .improve li b{color:var(--ink)}
+  .improve li .bullet{flex:none;width:22px;height:22px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:800;margin-top:1px}
+
+  /* cross-section figure */
+  .figure{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .figure svg{width:100%;height:auto;display:block}
+  .figcap{font-size:.84rem;color:var(--muted);text-align:center;margin-top:10px;font-weight:600}
+
+  /* materials */
+  .mat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+  .mat h3{font-size:1.05rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .mat ul{list-style:none;display:grid;gap:8px}
+  .mat li{display:flex;gap:10px;font-size:.9rem;align-items:flex-start}
+  .mat li::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;margin-top:7px}
+  .mat.have li::before{background:var(--cedar)}
+  .mat.buy li::before{background:var(--terra)}
+  .mat li b{color:var(--ink)} .mat li .q{margin-left:auto;color:var(--muted);font-weight:700;font-size:.82rem;white-space:nowrap}
+
+  /* cut diagram */
+  .cutlist{display:grid;gap:7px}
+  .plank{display:flex;align-items:center;gap:10px}
+  .plank .pn{font-size:.72rem;font-weight:700;color:var(--muted);width:54px;flex:none}
+  .bar{flex:1;display:flex;height:30px;border-radius:6px;overflow:hidden;border:1px solid #d8c39e;background:#f0e2c8}
+  .seg{display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#3a2a14;border-right:1px solid rgba(255,255,255,.5)}
+  .seg:last-child{border-right:none}
+  .seg.long{background:var(--cedar-l)} .seg.short{background:var(--wood)} .seg.slat{background:#cde0bf}
+  .seg.rip{background:#e8d2b0} .seg.waste{background:repeating-linear-gradient(45deg,#e7ddcb,#e7ddcb 4px,#d9cdb6 4px,#d9cdb6 8px);color:#9b8e76}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:.8rem;font-weight:600;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:6px} .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+  /* steps */
+  .steps{display:grid;gap:14px}
+  .step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+  .step .n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--cedar);color:#fff;font-family:'Fraunces';font-weight:700;
+    font-size:1.2rem;display:grid;place-items:center}
+  .step h4{font-size:1.08rem;margin-bottom:4px}
+  .step p{font-size:.93rem;color:var(--muted)}
+  .step .why{margin-top:8px}
+  .phase{font-family:'Fraunces';font-weight:700;font-size:1.05rem;color:var(--terra);margin:22px 0 4px;display:flex;align-items:center;gap:10px}
+  .phase .pchip{background:var(--terra);color:#fff;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.85rem}
+
+  /* watering flow */
+  .flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+  .flow .node{flex:1;min-width:130px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;box-shadow:var(--shadow-sm)}
+  .flow .node .e{font-size:1.6rem}
+  .flow .node b{display:block;font-size:.92rem;margin-top:4px}
+  .flow .node small{color:var(--muted);font-size:.78rem;font-weight:600}
+  .flow .arrow{display:flex;align-items:center;color:var(--sky);font-weight:800;font-size:1.3rem}
+  @media(max-width:680px){.flow .arrow{transform:rotate(90deg)}}
+
+  table.sched{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);margin-top:14px}
+  table.sched th,table.sched td{padding:11px 14px;text-align:left;font-size:.88rem;border-bottom:1px solid var(--line)}
+  table.sched th{background:#f4eee3;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  table.sched tr:last-child td{border-bottom:none}
+
+  .callout{border-radius:14px;padding:18px 20px;margin-top:14px;border:1px solid;font-size:.92rem}
+  .callout.tip{background:#f3f8ef;border-color:#d6e7cc}.callout.tip b{color:var(--leaf-d)}
+  .callout.warn{background:#fdf1e7;border-color:#f2d6bd}.callout.warn b{color:var(--terra)}
+
+  .tools{display:flex;flex-wrap:wrap;gap:8px}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:.86rem;font-weight:600;box-shadow:var(--shadow-sm)}
+
+  footer{margin-top:46px;padding:30px 0 60px;border-top:1px solid var(--line);color:var(--muted)}
+  footer h4{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:12px}
+  footer ol{padding-left:20px;font-size:.82rem;line-height:1.85}
+  .note{font-size:.78rem;color:#9a9182;margin-top:18px;font-style:italic;max-width:84ch}
+  /* renderings */
+  .render{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow-sm)}
+  .render svg{width:100%;height:auto;display:block;border-radius:10px}
+  .render .cap{font-size:.82rem;color:var(--muted);font-weight:600;margin-top:8px;text-align:center}
+  .stepfig{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f7faf4}
+  .stepfig svg{width:100%;height:auto;display:block;max-height:210px}
+  .est{background:linear-gradient(150deg,#fff,#f2f8ef);border:1px solid #d6e7cc;border-radius:16px;padding:22px 24px;box-shadow:var(--shadow-sm);margin:16px 0 4px}
+  .est h3{font-size:1.15rem;margin-bottom:4px}
+  .est .esub{color:var(--muted);font-weight:600;font-size:.9rem;margin-bottom:16px}
+  .est .ctrl{margin-bottom:14px}
+  .est .ctrl label{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-bottom:6px}
+  .est .ctrl label b{color:var(--leaf-d)}
+  .est input[type=range]{width:100%;accent-color:var(--leaf);height:6px}
+  .est .presets{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+  .est .presets button{font-family:inherit;font-weight:700;font-size:.82rem;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;transition:all .15s;color:var(--ink)}
+  .est .presets button:hover{border-color:var(--leaf);background:#f3f8ef}
+  .est .presets button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+  .est .result{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+  .est .result .big{font-family:'Fraunces',serif;font-weight:700;font-size:2.6rem;color:var(--leaf-d);line-height:1}
+  .est .result .rlab{font-weight:700;color:var(--muted);font-size:.85rem;margin-top:4px}
+  .est .result .rnote{font-size:.84rem;color:var(--ink);margin-top:10px;font-weight:600}
+  /* store + pricing */
+  .store{display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:#fff6ef;border:1px solid #f2dcc6;border-radius:14px;padding:16px 20px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+  .store .hd{width:48px;height:48px;border-radius:11px;background:#f96302;color:#fff;display:grid;place-items:center;font-family:'Fraunces';font-weight:700;font-size:1.5rem;flex:none}
+  .store b{font-size:1.05rem} .store .det{font-size:.9rem;color:var(--muted)}
+  .sched td.r{text-align:right;white-space:nowrap}
+  .sched tr.sub td{background:#f4eee3;font-weight:700;font-family:'Fraunces',serif;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+  .sched tr.total td{background:#eaf3e4;font-weight:800;font-size:.98rem}
+  .pricepills{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+  .pricepills span{background:#eaf3e4;color:var(--leaf-d);border-radius:12px;padding:10px 16px;font-weight:700;font-size:.9rem}
+  .pricepills span b{font-family:'Fraunces',serif;font-size:1.15rem}
+  .aisles{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+  @media(max-width:680px){.aisles{grid-template-columns:1fr}}
+  .aisles div{font-size:.88rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .aisles div b{color:var(--terra)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">A DIY Build Guide · For Two</div>
+    <h1>The Movable Cedar Raised-Bed System</h1>
+    <p class="sub">Two roll-anywhere cedar planter boxes with a self-watering reservoir you top up by hand — no timer, no daily watering — and a synthetic-rubber (EPDM) liner that makes thin cedar last for decades. Engineered around the 13 cedar pickets you already own.</p>
+    <div class="meta-row">
+      <span class="chip">🪵 13 cedar pickets · 6ft × 5.5in × ½in</span>
+      <span class="chip">🛞 On your roller feet</span>
+      <span class="chip">💧 Auto-watering, built in</span>
+      <span class="chip">🗓️ A weekend project</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="lead-card">
+    <span class="tag">What you're building</span>
+    <h2>Two 2ft × 4ft beds, ~11in deep, that you can wheel around the yard.</h2>
+    <p>Each bed is built from cedar fence pickets screwed to four corner posts (plus a mid-post per long side), sits on locking casters, and is lined with a fish-safe EPDM rubber membrane so the wood never touches wet soil. That rubber tub does double duty: it also holds a water reservoir at the base, and the soil wicks moisture up from it on its own — so the bed self-regulates its moisture. You just pour water down a fill tube every few days. No timer, no daily watering, nothing to plug in.</p>
+    <div class="toc">
+      <a href="#look">Finished look</a>
+      <a href="#why">Design reasoning</a>
+      <a href="#how">How it works</a>
+      <a href="#materials">Materials</a>
+      <a href="#shop">Pricing &amp; Home Depot</a>
+      <a href="#cuts">Cut plan</a>
+      <a href="#build">Assembly</a>
+      <a href="#liner">Rubber liner</a>
+      <a href="#water">Watering system</a>
+      <a href="#start">Getting started</a>
+      <a href="#fill">Fill &amp; plant</a>
+      <a href="#care">Care</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- IMPROVEMENTS -->
+  <section>
+    <div class="wrap">
+      <div class="kicker">Better than the off-the-shelf kit</div>
+      <h2 class="title">Why this beats a flat-pack planter</h2>
+      <p class="lead">The reference product is a typical elevated cedar planter-on-wheels (we couldn't open the expiring link, so this is designed against that whole product class). Here's where this build is sturdier, easier, and far longer-lived.</p>
+      <div class="improve">
+        <h3>Six upgrades baked in 🛠️</h3>
+        <ul>
+          <li><span class="bullet">1</span><div><b>EPDM rubber liner.</b> Kits let soil sit straight against thin cedar, so they rot in a few seasons. A 45-mil rubber liner (20–30 yr life) keeps the wood dry — the single biggest longevity win.</div></li>
+          <li><span class="bullet">2</span><div><b>Corner-post construction.</b> Boards screw to solid 2×2 posts — no fragile mitered corners or flimsy brackets. Beginner-friendly and rock solid.</div></li>
+          <li><span class="bullet">3</span><div><b>Self-watering by design.</b> A reservoir at the base feeds the roots by capillary action — you fill it, the bed regulates its own moisture. No timer, no daily watering.</div></li>
+          <li><span class="bullet">4</span><div><b>Truly movable.</b> Locking casters on load-bearing posts (not screwed to a thin floor), so they roll and stay put.</div></li>
+          <li><span class="bullet">5</span><div><b>Zero-waste cut plan.</b> Tuned to your exact 13 pickets — two matching beds with almost no offcuts.</div></li>
+          <li><span class="bullet">6</span><div><b>Fully passive — no power.</b> Gravity and capillary action do the work. Nothing to program, charge, or wire; you simply refill a tube.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINISHED LOOK -->
+  <section id="look">
+    <div class="wrap">
+      <div class="kicker">The finished look</div>
+      <h2 class="title">What you'll be building</h2>
+      <p class="lead">Renderings of the end result — a matching pair of wheeled cedar beds, the watering plumbed in, and a close-up of the corner joinery that makes them last.</p>
+
+      <div class="render" style="margin-bottom:16px">
+        <svg viewBox="0 0 820 350" role="img" aria-label="Two finished raised beds in a yard, each with a hand-filled reservoir fill tube">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff0ff"/><stop offset="1" stop-color="#eef7ee"/></linearGradient>
+            <linearGradient id="ced" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6a061"/><stop offset="1" stop-color="#a8742f"/></linearGradient>
+            <linearGradient id="cedd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b27f3f"/><stop offset="1" stop-color="#875b27"/></linearGradient>
+          </defs>
+          <rect width="820" height="350" fill="url(#sky)"/>
+          <g stroke="#f4c64b" stroke-width="4" stroke-linecap="round"><line x1="748" y1="46" x2="748" y2="22"/><line x1="775" y1="26" x2="763" y2="44"/><line x1="721" y1="26" x2="733" y2="44"/><line x1="780" y1="58" x2="762" y2="58"/></g>
+          <circle cx="748" cy="58" r="20" fill="#ffd23f"/>
+          <rect x="0" y="296" width="820" height="54" fill="#cfe3b8"/>
+          <!-- watering can (top up by hand) -->
+          <g transform="translate(34,150)"><rect x="0" y="14" width="48" height="34" rx="7" fill="#5aa0c9"/><rect x="14" y="2" width="22" height="14" rx="5" fill="#5aa0c9"/><polygon points="48,20 78,6 73,18 50,30" fill="#5aa0c9"/><path d="M74 8 q12 0 14 12" fill="none" stroke="#bfe0ef" stroke-width="4"/><g stroke="#bfe0ef" stroke-width="2"><line x1="86" y1="22" x2="84" y2="34"/><line x1="90" y1="22" x2="89" y2="34"/></g></g>
+          <!-- fill-tube standpipes rising from each bed -->
+          <rect x="336" y="118" width="11" height="46" fill="#dfe7ec" stroke="#9aa6ad"/><circle cx="341" cy="116" r="4" fill="#3a92c4"/>
+          <rect x="596" y="118" width="11" height="46" fill="#dfe7ec" stroke="#9aa6ad"/><circle cx="601" cy="116" r="4" fill="#3a92c4"/>
+          <!-- BED A -->
+          <g>
+            <polygon points="150,190 330,190 374,162 194,162" fill="#7c5f3f"/>
+            <polygon points="158,184 322,184 360,162 196,162" fill="#8a6b45"/>
+            <polygon points="330,190 374,162 374,226 330,254" fill="url(#cedd)" stroke="#6e4a26"/>
+            <rect x="150" y="190" width="180" height="64" fill="url(#ced)" stroke="#6e4a26"/>
+            <line x1="150" y1="222" x2="330" y2="222" stroke="#6e4a26" stroke-width="1.5"/>
+            <rect x="150" y="190" width="9" height="64" fill="#9a6a32" opacity=".5"/><rect x="321" y="190" width="9" height="64" fill="#9a6a32" opacity=".5"/>
+            <!-- inlet -->
+            <circle cx="165" cy="252" r="5" fill="#2f6f9c"/>
+            <!-- legs + casters -->
+            <rect x="152" y="254" width="9" height="22" fill="url(#cedd)"/><rect x="320" y="254" width="9" height="22" fill="url(#cedd)"/><rect x="368" y="226" width="7" height="22" fill="url(#cedd)"/>
+            <circle cx="156" cy="280" r="6" fill="#2f3338"/><circle cx="324" cy="280" r="6" fill="#2f3338"/><circle cx="372" cy="252" r="6" fill="#2f3338"/>
+            <!-- plants -->
+            <g><rect x="220" y="150" width="4" height="20" fill="#37602f"/><circle cx="222" cy="148" r="12" fill="#4a7c43"/>
+               <rect x="265" y="146" width="4" height="22" fill="#37602f"/><circle cx="267" cy="142" r="13" fill="#6aa84f"/>
+               <rect x="305" y="152" width="4" height="18" fill="#37602f"/><circle cx="307" cy="150" r="10" fill="#5b9440"/></g>
+          </g>
+          <!-- BED B -->
+          <g>
+            <polygon points="410,190 590,190 634,162 454,162" fill="#7c5f3f"/>
+            <polygon points="418,184 582,184 620,162 456,162" fill="#8a6b45"/>
+            <polygon points="590,190 634,162 634,226 590,254" fill="url(#cedd)" stroke="#6e4a26"/>
+            <rect x="410" y="190" width="180" height="64" fill="url(#ced)" stroke="#6e4a26"/>
+            <line x1="410" y1="222" x2="590" y2="222" stroke="#6e4a26" stroke-width="1.5"/>
+            <rect x="410" y="190" width="9" height="64" fill="#9a6a32" opacity=".5"/><rect x="581" y="190" width="9" height="64" fill="#9a6a32" opacity=".5"/>
+            <circle cx="430" cy="250" r="5" fill="#2f6f9c"/>
+            <rect x="412" y="254" width="9" height="22" fill="url(#cedd)"/><rect x="580" y="254" width="9" height="22" fill="url(#cedd)"/><rect x="628" y="226" width="7" height="22" fill="url(#cedd)"/>
+            <circle cx="416" cy="280" r="6" fill="#2f3338"/><circle cx="584" cy="280" r="6" fill="#2f3338"/><circle cx="632" cy="252" r="6" fill="#2f3338"/>
+            <g><rect x="478" y="150" width="4" height="20" fill="#37602f"/><circle cx="480" cy="148" r="12" fill="#6aa84f"/>
+               <rect x="523" y="144" width="4" height="24" fill="#37602f"/><circle cx="525" cy="140" r="14" fill="#4a7c43"/>
+               <rect x="565" y="152" width="4" height="18" fill="#37602f"/><circle cx="567" cy="150" r="10" fill="#5b9440"/></g>
+          </g>
+        </svg>
+        <div class="cap">The pair in place — each has a fill tube you top up by hand; the reservoir does the rest, and they roll into the sun.</div>
+      </div>
+
+      <div class="grid g2">
+        <div class="render">
+          <svg viewBox="0 0 460 340" role="img" aria-label="One finished raised bed on casters">
+            <rect width="460" height="340" fill="#f3f7fb"/>
+            <rect x="0" y="300" width="460" height="40" fill="#e7eef4"/>
+            <!-- top -->
+            <polygon points="70,150 330,150 400,104 140,104" fill="#7c5f3f" stroke="#6e4a26"/>
+            <polygon points="84,142 316,142 374,104 142,104" fill="#8a6b45"/>
+            <!-- side -->
+            <polygon points="330,150 400,104 400,206 330,252" fill="url(#cedd)" stroke="#6e4a26"/>
+            <!-- front -->
+            <rect x="70" y="150" width="260" height="102" fill="url(#ced)" stroke="#6e4a26"/>
+            <line x1="70" y1="201" x2="330" y2="201" stroke="#6e4a26" stroke-width="1.6"/>
+            <rect x="70" y="150" width="10" height="102" fill="#9a6a32" opacity=".5"/><rect x="320" y="150" width="10" height="102" fill="#9a6a32" opacity=".5"/>
+            <!-- fill tube standpipe -->
+            <rect x="296" y="96" width="13" height="58" fill="#dfe7ec" stroke="#9aa6ad"/><circle cx="302" cy="92" r="5" fill="#3a92c4"/>
+            <!-- legs + casters -->
+            <rect x="72" y="252" width="10" height="30" fill="url(#cedd)"/><rect x="320" y="252" width="10" height="30" fill="url(#cedd)"/><rect x="392" y="206" width="8" height="30" fill="url(#cedd)"/>
+            <circle cx="77" cy="288" r="8" fill="#2f3338"/><circle cx="325" cy="288" r="8" fill="#2f3338"/><circle cx="396" cy="242" r="8" fill="#2f3338"/>
+            <circle cx="77" cy="288" r="3" fill="#9aa0a6"/><circle cx="325" cy="288" r="3" fill="#9aa0a6"/>
+            <!-- plants -->
+            <g><rect x="180" y="108" width="5" height="34" fill="#37602f"/><circle cx="182" cy="104" r="17" fill="#4a7c43"/>
+               <rect x="245" y="100" width="5" height="42" fill="#37602f"/><circle cx="247" cy="94" r="20" fill="#6aa84f"/>
+               <rect x="300" y="112" width="5" height="30" fill="#37602f"/><circle cx="302" cy="108" r="14" fill="#5b9440"/></g>
+            <!-- dimension hints -->
+            <g font-family="Inter" font-size="12" font-weight="700" fill="#73695c">
+              <text x="200" y="278" text-anchor="middle">≈ 4 ft long</text>
+              <text x="378" y="200" transform="rotate(-32 378 200)">≈ 2 ft</text>
+              <text x="52" y="205" text-anchor="end">≈11&Prime;</text>
+            </g>
+          </svg>
+          <div class="cap">One finished bed on locking casters, planted, with the reservoir fill tube standing up at the back.</div>
+        </div>
+
+        <div class="render">
+          <svg viewBox="0 0 460 340" role="img" aria-label="Corner joinery detail">
+            <rect width="460" height="340" fill="#f3f7fb"/>
+            <!-- post -->
+            <rect x="196" y="60" width="54" height="236" fill="url(#cedd)" stroke="#6e4a26"/>
+            <text x="223" y="318" font-size="12" font-weight="700" fill="#73695c" text-anchor="middle" font-family="Inter">2×2 cedar post</text>
+            <!-- front wall boards (left) -->
+            <rect x="60" y="92" width="150" height="56" fill="url(#ced)" stroke="#6e4a26"/>
+            <rect x="60" y="150" width="150" height="56" fill="url(#ced)" stroke="#6e4a26"/>
+            <!-- side wall boards (right) -->
+            <polygon points="236,92 392,72 392,128 236,148" fill="url(#cedd)" stroke="#6e4a26"/>
+            <polygon points="236,150 392,130 392,186 236,206" fill="url(#cedd)" stroke="#6e4a26"/>
+            <!-- screws -->
+            <g fill="#3a3f44"><circle cx="206" cy="120" r="4"/><circle cx="206" cy="178" r="4"/><circle cx="240" cy="118" r="4"/><circle cx="240" cy="176" r="4"/></g>
+            <!-- ledger + slat -->
+            <rect x="70" y="214" width="150" height="14" fill="#caa063" stroke="#6e4a26"/>
+            <rect x="92" y="228" width="120" height="16" fill="url(#ced)" stroke="#6e4a26"/>
+            <!-- labels -->
+            <g font-family="Inter" font-size="12" font-weight="700" fill="#2a2620">
+              <text x="60" y="82">wall boards (outside)</text>
+              <text x="300" y="64">side wall</text>
+              <text x="262" y="138" fill="#b04a37">← exterior screws</text>
+              <text x="70" y="262" fill="#37602f">ledger rail</text>
+              <text x="150" y="262" fill="#37602f">floor slat</text>
+            </g>
+          </svg>
+          <div class="cap">Corner detail: wall boards screw to a 2×2 post; a ledger rail carries the floor slats.</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">These are scale illustrations of the design (not photos), so you can picture the proportions and where everything goes before you build.</p>
+    </div>
+  </section>
+
+  <!-- DESIGN REASONING -->
+  <section id="why">
+    <div class="wrap">
+      <div class="kicker">The decisions</div>
+      <h2 class="title">Every choice, explained</h2>
+      <p class="lead">Good DIY isn't following steps blindly — it's understanding the "why" so you can adapt. Here's the thinking behind each major call.</p>
+      <div class="grid g3">
+        <div class="card"><h3><span class="ic" style="background:var(--cedar)">📐</span>2ft × 4ft footprint</h3><p>Two feet wide means you can reach the center from either side without stepping in. Four feet long is a comfortable roll-through-the-gate size — and it divides perfectly into your 6ft pickets.</p><div class="why">Why: reach + maneuverability + clean cuts.</div></div>
+        <div class="card"><h3><span class="ic" style="background:var(--cedar-d)">🧱</span>~11in walls (2 courses)</h3><p>Two stacked 5.5in pickets give ~11in of depth — enough root room for greens, herbs, peppers, bush beans — while keeping the loaded weight low enough to actually move.</p><div class="why">Why: root depth vs. movable weight.</div></div>
+        <div class="card"><h3><span class="ic" style="background:var(--leaf)">🪵</span>2×2 corner posts</h3><p>Half-inch cedar is too thin to hold a screw at a corner. Solid posts give the screws something to bite, carry the caster load, and stop the walls from bowing.</p><div class="why">Why: strength where thin wood fails.</div></div>
+        <div class="card"><h3><span class="ic" style="background:var(--rubber)">⬛</span>EPDM rubber liner</h3><p>The "synthetic rubber bed." Chemically inert, fish/plant-safe, and rated 20–30 years. It separates constantly-damp soil from the cedar so the wood breathes and lasts.</p><div class="why">Why: this is what makes thin cedar last.</div></div>
+        <div class="card"><h3><span class="ic" style="background:var(--sky)">💧</span>Self-watering reservoir</h3><p>A sealed water reservoir sits under the soil; capillary action wicks moisture up only as fast as the plants use it. You refill a tube every few days — no timer, no overwatering, no power.</p><div class="why">Why: the lowest-maintenance, most forgiving way to water.</div></div>
+        <div class="card"><h3><span class="ic" style="background:var(--leaf-l)">🛞</span>Locking casters</h3><p>Chase the sun, roll under cover before a hailstorm, or sweep the patio underneath. Locks keep them planted once positioned.</p><div class="why">Why: flexibility without the wobble.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS / CROSS SECTION -->
+  <section id="how">
+    <div class="wrap">
+      <div class="kicker">How it works</div>
+      <h2 class="title">A look inside the bed</h2>
+      <p class="lead">From the casters up, every layer has a job. Here's the full cross-section — a sealed reservoir at the base, the wicking soil above it, and the fill tube and overflow that make it self-regulating.</p>
+      <div class="figure">
+        <svg viewBox="0 0 820 470" role="img" aria-label="Cross section of the raised bed">
+          <defs>
+            <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e5640"/><stop offset="1" stop-color="#4f3d2c"/></linearGradient>
+            <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9b5e"/><stop offset="1" stop-color="#a8742f"/></linearGradient>
+          </defs>
+          <!-- ground -->
+          <rect x="0" y="438" width="820" height="10" fill="#cdbfa6"/>
+          <!-- casters -->
+          <g fill="#2f3338"><circle cx="150" cy="448" r="13"/><circle cx="670" cy="448" r="13"/></g>
+          <g fill="#9aa0a6"><circle cx="150" cy="448" r="5"/><circle cx="670" cy="448" r="5"/></g>
+          <!-- posts/legs -->
+          <rect x="140" y="372" width="20" height="64" fill="url(#wd)" stroke="#8c5a2b"/>
+          <rect x="660" y="372" width="20" height="64" fill="url(#wd)" stroke="#8c5a2b"/>
+          <!-- box walls -->
+          <rect x="140" y="92" width="20" height="284" fill="url(#wd)" stroke="#8c5a2b"/>
+          <rect x="660" y="92" width="20" height="284" fill="url(#wd)" stroke="#8c5a2b"/>
+          <!-- floor slats -->
+          <g fill="url(#wd)" stroke="#8c5a2b">
+            <rect x="160" y="360" width="40" height="14"/><rect x="212" y="360" width="40" height="14"/><rect x="264" y="360" width="40" height="14"/><rect x="316" y="360" width="40" height="14"/><rect x="368" y="360" width="40" height="14"/><rect x="420" y="360" width="40" height="14"/><rect x="472" y="360" width="40" height="14"/><rect x="524" y="360" width="40" height="14"/><rect x="576" y="360" width="40" height="14"/><rect x="628" y="360" width="32" height="14"/>
+          </g>
+          <!-- EPDM liner -->
+          <path d="M150 352 L150 110 L162 110 L162 340 L658 340 L658 110 L670 110 L670 352 Z" fill="none"/>
+          <path d="M162 110 L162 348 L658 348 L658 110" fill="none" stroke="#2f3338" stroke-width="7" stroke-linejoin="round"/>
+          <!-- reservoir zone -->
+          <rect x="162" y="300" width="496" height="48" fill="#cfe3ef"/>
+          <!-- perforated pipe -->
+          <g fill="#3a3f44"><circle cx="210" cy="324" r="18"/><circle cx="410" cy="324" r="18"/><circle cx="610" cy="324" r="18"/></g>
+          <g fill="#cfe3ef"><circle cx="210" cy="324" r="10"/><circle cx="410" cy="324" r="10"/><circle cx="610" cy="324" r="10"/></g>
+          <!-- wicking mix -->
+          <rect x="162" y="276" width="496" height="24" fill="#7c6a52"/>
+          <!-- soil -->
+          <rect x="162" y="150" width="496" height="126" fill="url(#soil)"/>
+          <!-- mulch -->
+          <rect x="162" y="138" width="496" height="14" fill="#8a6b45"/>
+          <!-- surface top-water dots (seedlings) -->
+          <g fill="#1f6f9c"><circle cx="220" cy="160" r="6"/><circle cx="330" cy="160" r="6"/><circle cx="440" cy="160" r="6"/><circle cx="550" cy="160" r="6"/></g>
+          <!-- plants -->
+          <g><rect x="250" y="96" width="5" height="44" fill="#37602f"/><circle cx="252" cy="92" r="16" fill="#6aa84f"/>
+             <rect x="430" y="86" width="5" height="54" fill="#37602f"/><circle cx="432" cy="80" r="20" fill="#4a7c43"/>
+             <rect x="580" y="100" width="5" height="40" fill="#37602f"/><circle cx="582" cy="96" r="14" fill="#6aa84f"/></g>
+          <!-- fill tube -->
+          <rect x="624" y="120" width="14" height="210" fill="#dfe7ec" stroke="#9aa6ad"/>
+          <!-- overflow -->
+          <circle cx="658" cy="344" r="7" fill="#fff" stroke="#2f3338" stroke-width="3"/>
+          <!-- labels -->
+          <g font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#2a2620">
+            <text x="690" y="124">Fill tube</text>
+            <text x="690" y="166">Top-water (seedlings)</text>
+            <text x="690" y="284">Wicking mix</text>
+            <text x="690" y="328">Perforated pipe</text>
+            <text x="690" y="352">(reservoir)</text>
+            <text x="10" y="240" fill="#2f3338">EPDM</text>
+            <text x="10" y="258" fill="#2f3338">rubber</text>
+            <text x="10" y="276" fill="#2f3338">liner</text>
+            <text x="10" y="368">Floor slats</text>
+            <text x="10" y="404">Post + caster</text>
+            <text x="540" y="360" font-size="11" fill="#1f5b7a">overflow ⟶</text>
+            <text x="250" y="132" font-size="11" fill="#fff">mulch</text>
+          </g>
+        </svg>
+        <div class="figcap">Cross-section of one bed. You pour water down the fill tube into the reservoir; the soil wicks it up to the roots and the overflow caps the level. Top-water by hand only while seedlings are establishing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section id="materials">
+    <div class="wrap">
+      <div class="kicker">Bill of materials</div>
+      <h2 class="title">What you have &amp; what to buy</h2>
+      <p class="lead">The whole structure comes from your 13 pickets. Everything in the "buy" list is inexpensive and available at any hardware or garden store.</p>
+      <div class="grid g2">
+        <div class="mat have">
+          <h3>🪵 You already have</h3>
+          <ul>
+            <li><b>Cedar pickets</b> — 6ft × 5.5in × ½in <span class="q">×13</span></li>
+            <li><b>Roller feet / casters</b> (locking preferred) <span class="q">×8</span></li>
+          </ul>
+          <div class="callout tip" style="margin-top:12px"><b>Note:</b> you need 4 casters per bed (8 total). If you have fewer, grab matching locking 2–3in casters rated ~75 lb each.</div>
+        </div>
+        <div class="mat buy">
+          <h3>🛒 To buy (both beds)</h3>
+          <ul>
+            <li><b>Cedar 2×2</b>, 8ft — corner &amp; mid posts <span class="q">×2</span></li>
+            <li><b>45-mil EPDM</b> fish-safe liner, ~6.5×13ft <span class="q">1 roll</span></li>
+            <li><b>Geotextile underlayment</b> (or old moving blanket) <span class="q">~25 sqft</span></li>
+            <li><b>4in perforated drain pipe</b> — reservoir <span class="q">2×10ft</span></li>
+            <li><b>½in PVC pipe</b> — fill tubes (cut to 2) <span class="q">1×10ft</span></li>
+            <li><b>½in bulkhead fittings</b> — overflow, 1 per bed <span class="q">×2</span></li>
+            <li><b>Wicking mix</b> — vermiculite + perlite + coir <span class="q">~3 cu ft</span></li>
+            <li><b>Exterior/stainless screws</b>, 1¼in &amp; 2in <span class="q">1 box ea</span></li>
+            <li><b>Stainless staples</b> (for liner) <span class="q">1 pack</span></li>
+            <li><i>Optional:</i> raw linseed/tung oil (exterior) <span class="q">—</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING / HOME DEPOT -->
+  <section id="shop">
+    <div class="wrap">
+      <div class="kicker">Pricing &amp; where to buy</div>
+      <h2 class="title">Your Home Depot shopping list</h2>
+      <p class="lead">Everything below is stocked at your local store. Prices are approximate (mid-2026) — verify in-store, and watch for soil sales (Home Depot often runs garden-soil deals like 5-for-$10).</p>
+
+      <div class="store">
+        <div class="hd">⌂</div>
+        <div>
+          <b>The Home Depot — Kyle, TX</b> <span style="color:var(--muted)">· Store #8454</span>
+          <div class="det">3730 Dry Hole Dr, Kyle, TX 78640 · (512) 295-8170 · Mon–Sat 6a–10p, Sun 8a–8p · just off I-35 &amp; FM 1626</div>
+        </div>
+      </div>
+
+      <table class="sched">
+        <tr><th>Item</th><th>Home Depot product</th><th class="r">Qty</th><th class="r">Est. price</th></tr>
+        <tr class="sub"><td colspan="4">Core build — structure, liner &amp; self-watering reservoir</td></tr>
+        <tr><td>Corner / mid posts</td><td>Premium S4S Cedar 2×2×8 ft (#226573)</td><td class="r">2</td><td class="r">~$28</td></tr>
+        <tr><td>Synthetic-rubber liner</td><td>TotalPond 10 ft × 15 ft 45-mil EPDM (#54062)</td><td class="r">1</td><td class="r">~$113</td></tr>
+        <tr><td>Underlayment</td><td>Landscape fabric 3 ft × 50 ft (puncture cushion)</td><td class="r">1</td><td class="r">~$20</td></tr>
+        <tr><td>Reservoir pipe</td><td>ADS 4 in × 10 ft Perforated Drain Pipe (#4040010)</td><td class="r">2</td><td class="r">~$30</td></tr>
+        <tr><td>Fill tube</td><td>½ in PVC pipe × 10 ft (cut to 2 tubes)</td><td class="r">1</td><td class="r">~$4</td></tr>
+        <tr><td>Overflow fittings</td><td>½ in bulkhead fittings</td><td class="r">2</td><td class="r">~$12</td></tr>
+        <tr><td>Wicking mix</td><td>Vermiculite + perlite + coir (≈3 cu ft)</td><td class="r">1</td><td class="r">~$55</td></tr>
+        <tr><td>Screws</td><td>Exterior/coated deck screws 1⅝ in &amp; 2½ in</td><td class="r">2 boxes</td><td class="r">~$18</td></tr>
+        <tr><td>Liner staples</td><td>Stainless T50 staples</td><td class="r">1</td><td class="r">~$6</td></tr>
+        <tr class="total"><td colspan="3">Core build subtotal</td><td class="r">≈ $285</td></tr>
+
+        <tr class="sub"><td colspan="4">Growing soil for the layer above the reservoir (~9–10 cu ft) — pick a tier</td></tr>
+        <tr><td>Budget soil</td><td>Vigoro Garden Soil 1 cu ft (#50150147)</td><td class="r">~9</td><td class="r">~$55</td></tr>
+        <tr><td>Better soil</td><td>Miracle-Gro Raised Bed &amp; Garden Soil 1.5 cu ft</td><td class="r">~7</td><td class="r">~$85</td></tr>
+      </table>
+
+      <div class="pricepills">
+        <span>Already own: 13 pickets + casters <b>$0</b></span>
+        <span>Core build (incl. reservoir) <b>≈ $285</b></span>
+        <span>+ Growing soil <b>≈ $55–85</b></span>
+        <span>All-in <b>≈ $340–370</b></span>
+      </div>
+
+      <h3 class="serif" style="margin:24px 0 10px;font-size:1.15rem">🧭 Where to find it in the store</h3>
+      <div class="aisles">
+        <div><b>Lumber:</b> cedar 2×2×8, deck screws</div>
+        <div><b>Garden Center → Ponds:</b> TotalPond EPDM liner</div>
+        <div><b>Watering aisle:</b> a watering can or wand for top-watering seedlings</div>
+        <div><b>Plumbing / Drainage:</b> 4 in perforated pipe, ½ in PVC, bulkhead fittings</div>
+        <div><b>Soils (outdoor yard):</b> raised-bed soil, vermiculite, perlite</div>
+        <div><b>Landscape supplies:</b> landscape fabric / underlayment</div>
+      </div>
+
+      <div class="callout tip"><b>Money-saver:</b> Use the Home Depot app to "Pick Up Today" and confirm Kyle (#8454) stock before you drive out. Time the soil run for a garden-soil sale to shave $20–30 off. The wicking mix is the one splurge — stretch it by reserving the vermiculite/perlite blend for a 4–6in wicking layer and using cheaper raised-bed mix above it.</div>
+    </div>
+  </section>
+
+  <!-- CUT PLAN -->
+  <section id="cuts">
+    <div class="wrap">
+      <div class="kicker">Cut plan</div>
+      <h2 class="title">Mapping all 13 pickets</h2>
+      <p class="lead">Each picket is 72in long. Set your saw stop and work through the list — the plan uses every board with only saw-kerf waste. Leave ~⅛in for each cut.</p>
+      <div class="card" style="padding:22px">
+        <div class="cutlist">
+          <div class="plank"><span class="pn">#1</span><div class="bar"><div class="seg long" style="width:66.7%">48&Prime; long-wall</div><div class="seg short" style="width:31.9%">23&Prime; short</div><div class="seg waste" style="width:1.4%"></div></div></div>
+          <div class="plank"><span class="pn">#2</span><div class="bar"><div class="seg long" style="width:66.7%">48&Prime; long-wall</div><div class="seg short" style="width:31.9%">23&Prime; short</div><div class="seg waste" style="width:1.4%"></div></div></div>
+          <div class="plank"><span class="pn">#3</span><div class="bar"><div class="seg long" style="width:66.7%">48&Prime; long-wall</div><div class="seg short" style="width:31.9%">23&Prime; short</div><div class="seg waste" style="width:1.4%"></div></div></div>
+          <div class="plank"><span class="pn">#4</span><div class="bar"><div class="seg long" style="width:66.7%">48&Prime; long-wall</div><div class="seg short" style="width:31.9%">23&Prime; short</div><div class="seg waste" style="width:1.4%"></div></div></div>
+          <div class="plank"><span class="pn">#5</span><div class="bar"><div class="seg long" style="width:66.7%">48&Prime; long-wall</div><div class="seg short" style="width:31.9%">23&Prime; short</div><div class="seg waste" style="width:1.4%"></div></div></div>
+          <div class="plank"><span class="pn">#6</span><div class="bar"><div class="seg long" style="width:66.7%">48&Prime; long-wall</div><div class="seg short" style="width:31.9%">23&Prime; short</div><div class="seg waste" style="width:1.4%"></div></div></div>
+          <div class="plank"><span class="pn">#7</span><div class="bar"><div class="seg long" style="width:66.7%">48&Prime; long-wall</div><div class="seg short" style="width:31.9%">23&Prime; short</div><div class="seg waste" style="width:1.4%"></div></div></div>
+          <div class="plank"><span class="pn">#8</span><div class="bar"><div class="seg long" style="width:66.7%">48&Prime; long-wall</div><div class="seg short" style="width:31.9%">23&Prime; short</div><div class="seg waste" style="width:1.4%"></div></div></div>
+          <div class="plank"><span class="pn">#9</span><div class="bar"><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg waste" style="width:4.3%"></div></div></div>
+          <div class="plank"><span class="pn">#10</span><div class="bar"><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg waste" style="width:4.3%"></div></div></div>
+          <div class="plank"><span class="pn">#11</span><div class="bar"><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg waste" style="width:4.3%"></div></div></div>
+          <div class="plank"><span class="pn">#12</span><div class="bar"><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg slat" style="width:31.9%">23&Prime; slat</div><div class="seg waste" style="width:4.3%"></div></div></div>
+          <div class="plank"><span class="pn">#13</span><div class="bar"><div class="seg rip" style="width:98%">RIP lengthwise → 4 ledger strips (~1¼&Prime; × 72&Prime;), then cut to 47&Prime;</div><div class="seg waste" style="width:2%"></div></div></div>
+        </div>
+        <div class="legend">
+          <span><i class="seg long" style="background:var(--cedar-l)"></i> Long walls (×8 @ 48&Prime;)</span>
+          <span><i class="seg short" style="background:var(--wood)"></i> Short walls (×8 @ 23&Prime;)</span>
+          <span><i class="seg slat" style="background:#cde0bf"></i> Floor slats (×12 @ 23&Prime;)</span>
+          <span><i class="seg rip" style="background:#e8d2b0"></i> Ledger rails (ripped)</span>
+          <span><i class="seg waste" style="background:#d9cdb6"></i> Kerf waste</span>
+        </div>
+      </div>
+      <div class="callout tip"><b>Per-bed tally:</b> 4 long walls (48&Prime;) · 4 short walls (23&Prime;) · 6 floor slats (23&Prime;) · 2 ledger rails (47&Prime;). Posts are cut from the 2×2: 4 corner + 2 mid = 6 posts @ 11&Prime; per bed (12 total, both 8ft 2×2s).</div>
+    </div>
+  </section>
+
+  <!-- ASSEMBLY -->
+  <section id="build">
+    <div class="wrap">
+      <div class="kicker">Assembly</div>
+      <h2 class="title">Building one bed, step by step</h2>
+      <p class="lead">Repeat for the second bed. Pre-drill near board ends so the thin cedar doesn't split, and use exterior or stainless screws throughout.</p>
+
+      <div class="phase"><span class="pchip">A</span> Frame &amp; walls</div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><h4>Cut posts &amp; walls</h4><p>From the 2×2, cut 6 posts to 11in (4 corners + 2 mid). Cut your wall boards per the plan: 4× 48in long boards, 4× 23in short boards.</p><div class="why">Why 11in: matches two stacked picket courses so wall tops sit flush with the posts.</div></div></div>
+        <div class="step"><div class="n">2</div><div><h4>Build the two short ends</h4><p>Stand two corner posts 23in apart. Screw two 23in boards across them (stacked, no gap) to form an "H"-like end panel. Keep boards flush to the post tops. Repeat for the other end.</p><div class="why">Why ends first: they become the jigs the long walls attach to.</div>
+        <div class="stepfig"><svg viewBox="0 0 300 150" role="img" aria-label="End panel: two posts with two stacked boards">
+          <rect width="300" height="150" fill="#f7faf4"/>
+          <rect x="40" y="18" width="16" height="114" fill="#a8742f"/><rect x="244" y="18" width="16" height="114" fill="#a8742f"/>
+          <rect x="30" y="40" width="240" height="32" fill="#c89a5e" stroke="#6e4a26"/>
+          <rect x="30" y="74" width="240" height="32" fill="#c89a5e" stroke="#6e4a26"/>
+          <g fill="#3a3f44"><circle cx="48" cy="56" r="3.5"/><circle cx="48" cy="90" r="3.5"/><circle cx="252" cy="56" r="3.5"/><circle cx="252" cy="90" r="3.5"/></g>
+          <text x="150" y="128" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#73695c">two 23&Prime; boards stacked on the corner posts</text>
+        </svg></div></div></div>
+        <div class="step"><div class="n">3</div><div><h4>Add the long walls</h4><p>Stand the two end panels up 48in apart. Screw the four 48in boards to the <b>outside</b> faces of the corner posts — two per side, stacked. The box is now rigid.</p><div class="why">Why outside-mounted: the posts sit inside the corners and brace against soil pressure.</div>
+        <div class="stepfig"><svg viewBox="0 0 340 185" role="img" aria-label="Assembled box, top view">
+          <rect width="340" height="185" fill="#f7faf4"/>
+          <rect x="34" y="38" width="272" height="112" fill="#f1e3c8" stroke="#a8742f" stroke-width="6"/>
+          <g fill="#8a5d27"><rect x="30" y="34" width="22" height="22"/><rect x="288" y="34" width="22" height="22"/><rect x="30" y="132" width="22" height="22"/><rect x="288" y="132" width="22" height="22"/><rect x="159" y="34" width="22" height="16"/><rect x="159" y="138" width="22" height="16"/></g>
+          <g font-family="Inter" font-size="11" font-weight="700" fill="#73695c"><text x="170" y="24" text-anchor="middle">48&Prime; long walls (outside the posts)</text><text x="18" y="98" text-anchor="middle" transform="rotate(-90 18 98)">24&Prime;</text><text x="170" y="175" text-anchor="middle">4 corner posts + 1 mid-post per long side</text></g>
+        </svg></div></div></div>
+        <div class="step"><div class="n">4</div><div><h4>Fit the mid-posts</h4><p>Screw one 11in post to the inside center of each long wall, top-flush. These stop the 4ft span from bowing once it's full of soil.</p><div class="why">Why: ½in cedar over 4ft will belly out without a center brace.</div></div></div>
+      </div>
+
+      <div class="phase"><span class="pchip">B</span> Floor &amp; wheels</div>
+      <div class="steps">
+        <div class="step"><div class="n">5</div><div><h4>Install ledger rails</h4><p>Screw a ripped ledger strip along the inside base of each long wall, ~1in up from the bottom edge. These shelves carry the floor slats.</p><div class="why">Why a ledger: slats rest on it instead of hanging from end-screws alone.</div></div></div>
+        <div class="step"><div class="n">6</div><div><h4>Lay the floor slats</h4><p>Drop the six 23in slats across the ledgers with even ~1.5in gaps. Tack each with a screw. Gaps let excess water drain (and the liner spans them).</p><div class="why">Why gaps: drainage + airflow so nothing pools against the wood.</div>
+        <div class="stepfig"><svg viewBox="0 0 340 150" role="img" aria-label="Floor slats resting on ledger rails">
+          <rect width="340" height="150" fill="#f7faf4"/>
+          <rect x="30" y="20" width="16" height="110" fill="#c89a5e" stroke="#6e4a26"/><rect x="294" y="20" width="16" height="110" fill="#c89a5e" stroke="#6e4a26"/>
+          <rect x="46" y="96" width="24" height="12" fill="#caa063" stroke="#6e4a26"/><rect x="270" y="96" width="24" height="12" fill="#caa063" stroke="#6e4a26"/>
+          <g fill="#c89a5e" stroke="#6e4a26"><rect x="72" y="86" width="26" height="14"/><rect x="108" y="86" width="26" height="14"/><rect x="144" y="86" width="26" height="14"/><rect x="180" y="86" width="26" height="14"/><rect x="216" y="86" width="26" height="14"/><rect x="250" y="86" width="18" height="14"/></g>
+          <g font-family="Inter" font-size="11" font-weight="700" fill="#73695c"><text x="58" y="128" text-anchor="middle">ledger</text><text x="178" y="128" text-anchor="middle">floor slats with ~1.5&Prime; gaps</text></g>
+        </svg></div></div></div>
+        <div class="step"><div class="n">7</div><div><h4>Mount the casters</h4><p>Flip the bed. Center a caster under each corner post and (if you have them) the mid-posts, and bolt/screw into the post end-grain with the longest screws that fit.</p><div class="why">Why under posts: the load travels post→caster, not through the thin floor.</div>
+        <div class="stepfig"><svg viewBox="0 0 260 160" role="img" aria-label="Locking caster bolted under a corner post">
+          <rect width="260" height="160" fill="#f7faf4"/>
+          <rect x="90" y="16" width="44" height="78" fill="#a8742f" stroke="#6e4a26"/>
+          <rect x="78" y="94" width="68" height="14" rx="2" fill="#3a3f44"/>
+          <g fill="#9aa0a6"><circle cx="90" cy="101" r="3"/><circle cx="134" cy="101" r="3"/></g>
+          <circle cx="112" cy="134" r="22" fill="#2f3338"/><circle cx="112" cy="134" r="8" fill="#9aa0a6"/>
+          <g font-family="Inter" font-size="11" font-weight="700" fill="#73695c"><text x="158" y="58">post</text><text x="158" y="104">caster plate</text><text x="158" y="140">locking wheel</text></g>
+        </svg></div></div></div>
+      </div>
+      <div class="callout warn"><b>Weight reality:</b> A filled 2×4 bed is heavy (roughly 400–500 lb wet). Roll it to its spot <i>before</i> filling, choose casters rated for it, and keep them locked. Use a lighter potting/compost mix (not native soil) to keep it movable.</div>
+    </div>
+  </section>
+
+  <!-- LINER -->
+  <section id="liner">
+    <div class="wrap">
+      <div class="kicker">The synthetic rubber bed</div>
+      <h2 class="title">Lining with EPDM</h2>
+      <p class="lead">This is the longevity step. The rubber forms a watertight tub inside the wood, so the cedar stays dry and lasts decades instead of seasons.</p>
+      <div class="steps">
+        <div class="step"><div class="n">8</div><div><h4>Lay the underlayment</h4><p>Drape geotextile (or an old blanket) over the slats and a few inches up the walls. It cushions the rubber against splinters and screw tips.</p><div class="why">Why: puncture protection is what gets EPDM to its 20–30yr life.</div></div></div>
+        <div class="step"><div class="n">9</div><div><h4>Press in the EPDM</h4><p>Lay the rubber sheet in and push it snugly into the corners, leaving plenty of overlap up all four walls. Work out big wrinkles; a few folds in the corners are fine.</p><div class="why">Why generous overlap: the soil should never reach bare wood at the rim.</div>
+        <div class="stepfig"><svg viewBox="0 0 340 165" role="img" aria-label="EPDM liner draped into the box over underlayment">
+          <rect width="340" height="165" fill="#f7faf4"/>
+          <rect x="30" y="22" width="16" height="120" fill="#c89a5e" stroke="#6e4a26"/><rect x="294" y="22" width="16" height="120" fill="#c89a5e" stroke="#6e4a26"/>
+          <rect x="50" y="130" width="240" height="12" fill="#c89a5e" stroke="#6e4a26"/>
+          <path d="M40 30 L54 30 L54 124 L286 124 L286 30 L300 30" fill="none" stroke="#9aa6ad" stroke-width="3" opacity=".75"/>
+          <path d="M36 26 L58 26 L58 120 L282 120 L282 26 L304 26" fill="none" stroke="#2f3338" stroke-width="7" stroke-linejoin="round"/>
+          <g fill="#6b7178"><rect x="62" y="30" width="3" height="8"/><rect x="130" y="30" width="3" height="8"/><rect x="210" y="30" width="3" height="8"/><rect x="276" y="30" width="3" height="8"/></g>
+          <text x="170" y="156" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#73695c">EPDM over geotextile, folded over the rim &amp; stapled high inside</text>
+        </svg></div></div></div>
+        <div class="step"><div class="n">10</div><div><h4>Trim &amp; staple</h4><p>Fold the top edge over the wall tops and staple the rubber to the <b>inside upper</b> wall with stainless staples, then trim the excess just below the rim.</p><div class="why">Why staple high &amp; inside: fasteners stay above the waterline and out of sight.</div></div></div>
+        <div class="step"><div class="n">11</div><div><h4>Keep it watertight — no drainage holes</h4><p>Leave the liner fully sealed. In a self-watering bed the rubber tub is <i>meant</i> to hold water; the overflow port you add next sets the level and lets any excess escape. Do not puncture the bottom.</p><div class="why">Why: the sealed tub <b>is</b> the reservoir — holes would drain it.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATERING -->
+  <section id="water">
+    <div class="wrap">
+      <div class="kicker">The heart of the build</div>
+      <h2 class="title">The self-watering reservoir system</h2>
+      <p class="lead">No timer, no schedule, no power. The sealed EPDM tub holds a water reservoir at the base; the soil above stays in contact with it and <em>wicks moisture upward</em> only as fast as the plants use it. The bed regulates its own moisture — you just pour water down a fill tube every few days and let an overflow set the level.</p>
+
+      <h3 class="serif" style="font-size:1.25rem;margin:8px 0 12px">How it self-regulates</h3>
+      <div class="grid g2" style="margin-bottom:6px">
+        <div class="card"><h3><span class="ic" style="background:var(--sky)">🛢️</span>A reservoir at the base</h3><p>Perforated pipe under the soil sits inside the watertight rubber tub and holds several gallons in reserve — a hidden tank the roots draw from for days at a time.</p></div>
+        <div class="card"><h3><span class="ic" style="background:var(--cedar)">🌱</span>The soil wicks it up</h3><p>Water climbs into the root zone by capillary action — the way a paper towel pulls up a spill. Dry soil wicks faster, wet soil slower, so moisture self-balances to a steady level.</p></div>
+        <div class="card"><h3><span class="ic" style="background:var(--leaf)">🚫</span>It can't overwater</h3><p>An overflow port ~4¼in up sets the maximum level and leaves an air gap below the roots. Add too much and the excess simply runs out — roots never drown, soil never waterlogs.</p></div>
+        <div class="card"><h3><span class="ic" style="background:var(--terra)">📉</span>Almost no waste</h3><p>Watering from below means near-zero evaporation and no runoff — far less water than top-watering, and the dry surface means fewer weeds and less disease.</p></div>
+      </div>
+
+      <h3 class="serif" style="font-size:1.25rem;margin:22px 0 10px">The water path</h3>
+      <div class="flow">
+        <div class="node"><div class="e">🫗</div><b>You fill the tube</b><small>hose or watering can</small></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="e">🛢️</div><b>Reservoir fills</b><small>pipe at the base</small></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="e">🌱</div><b>Soil wicks up</b><small>capillary action</small></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="e">🪴</div><b>Roots self-serve</b><small>take what they need</small></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="e">🕳️</div><b>Overflow caps it</b><small>excess drains out</small></div>
+      </div>
+      <p style="font-size:.88rem;color:var(--muted);margin-top:10px;font-weight:600">There is no timer and nothing to plug in. Your only job is topping up the reservoir — and the overflow makes that foolproof: fill until it drips, then stop.</p>
+
+      <h3 class="serif" style="font-size:1.25rem;margin:24px 0 10px">How much water — and how often to fill</h3>
+      <p class="lead" style="margin-bottom:14px">Built to the deeper standard here (overflow at ~4¼in), each bed's reservoir holds roughly <b>10–11 gallons</b>. Plants pull about <b>5–8 gallons a week</b> in mild weather and <b>10–15+ in peak summer</b>, so you refill <b>about every 10–12 days</b> when it's mild and <b>roughly once a week even in summer</b> (every 4–5 days in a heat wave). You don't measure anything — you just top up when the reservoir runs low.</p>
+      <table class="sched">
+        <tr><th>Season (Central TX)</th><th>Plants use / bed</th><th>Reservoir holds</th><th>Refill about</th></tr>
+        <tr><td>Spring / Fall</td><td>~5–6 gal / week</td><td>~10–11 gal</td><td>every 10–12 days</td></tr>
+        <tr><td>Summer</td><td>~10–14 gal / week</td><td>~10–11 gal</td><td>about weekly</td></tr>
+        <tr><td>Heat wave (100°F+)</td><td>~15+ gal / week</td><td>~10–11 gal</td><td>every 4–5 days</td></tr>
+      </table>
+      <div class="callout tip"><b>How to know it's time:</b> drop a thin dowel down the fill tube like a dipstick — it comes up wet if water remains, dry when the reservoir's empty. Or just refill on a light routine (say, every Sunday, plus a mid-week top-up in summer). Fill slowly until water trickles from the overflow, then stop.</div>
+      <div class="callout warn"><b>The one rule:</b> seedlings and fresh transplants have shallow roots that can't reach the wick zone yet, so <b>hand-water them from the top for the first ~2 weeks</b> until roots grow down. After that the reservoir takes over and you can leave it to itself.</div>
+
+      <div class="est">
+        <h3>🧮 Days-between-fills estimator</h3>
+        <p class="esub">Slide your reservoir size and the season to see how long one full reservoir lasts. (Days = reservoir gallons ÷ daily use.)</p>
+        <div class="presets" id="estPresets">
+          <button data-use="6">Spring / Fall · ~6 gal/wk</button>
+          <button data-use="12" class="on">Summer · ~12 gal/wk</button>
+          <button data-use="18">Heat wave · ~18 gal/wk</button>
+        </div>
+        <div class="ctrl">
+          <label>Reservoir capacity <b id="estCapV">10 gal</b></label>
+          <input type="range" id="estCap" min="4" max="16" step="1" value="10">
+        </div>
+        <div class="ctrl">
+          <label>Plants use per week <b id="estUseV">12 gal</b></label>
+          <input type="range" id="estUse" min="4" max="22" step="1" value="12">
+        </div>
+        <div class="result">
+          <div class="big" id="estDays">5.8</div>
+          <div class="rlab">days between fills</div>
+          <div class="rnote" id="estNote"></div>
+        </div>
+      </div>
+      <p style="font-size:.84rem;color:var(--muted);margin-top:8px;font-weight:600">Rule of thumb: in a 2×4 bed, every extra ~1in of reservoir depth (a taller overflow) adds roughly <b>3 gallons</b> of capacity — the simplest way to stretch the time between fills.</p>
+
+      <h3 class="serif" style="font-size:1.25rem;margin:24px 0 10px">Building the reservoir</h3>
+      <div class="steps">
+        <div class="step"><div class="n">12</div><div><h4>Lay the reservoir pipe</h4><p>Set two runs of 4in perforated drain pipe along the floor of the lined tub, end to end down the length. They store the water and keep open channels so the whole base fills evenly.</p><div class="why">Why pipe, not gravel: it holds far more water, weighs almost nothing (key for a movable bed), and never clogs with soil.</div></div></div>
+        <div class="step"><div class="n">13</div><div><h4>Add the overflow port</h4><p>Fit a ½in bulkhead through the wall and liner so the hole's <b>center sits ~4¼in up</b> from the floor, and seal it tight. This sets the water level and drains any excess. (The taller the overflow, the bigger the reservoir — 4¼in gives ~10–11 gallons and roughly weekly fills.)</p><div class="why">Why 4¼in: a deep reserve stretches the time between fills, while the air gap above it still keeps roots from drowning.</div>
+        <div class="stepfig"><svg viewBox="0 0 340 175" role="img" aria-label="Reservoir, overflow and fill tube, cutaway">
+          <rect width="340" height="175" fill="#f7faf4"/>
+          <rect x="30" y="22" width="16" height="120" fill="#c89a5e" stroke="#6e4a26"/><rect x="294" y="22" width="16" height="120" fill="#c89a5e" stroke="#6e4a26"/>
+          <path d="M40 30 L46 30 L46 138 L294 138 L294 30 L300 30" fill="none" stroke="#2f3338" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="46" y="104" width="248" height="34" fill="#cfe3ef"/>
+          <g fill="#3a3f44"><circle cx="92" cy="121" r="15"/><circle cx="170" cy="121" r="15"/><circle cx="248" cy="121" r="15"/></g>
+          <g fill="#cfe3ef"><circle cx="92" cy="121" r="8"/><circle cx="170" cy="121" r="8"/><circle cx="248" cy="121" r="8"/></g>
+          <circle cx="294" cy="106" r="6" fill="#fff" stroke="#2f3338" stroke-width="3"/><rect x="300" y="103" width="20" height="6" fill="#3a92c4"/>
+          <rect x="250" y="40" width="13" height="92" fill="#dfe7ec" stroke="#9aa6ad"/>
+          <text x="170" y="160" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#73695c">perforated-pipe reservoir · overflow at ~4¼&Prime; (~10–11 gal) · fill tube to the surface</text>
+        </svg></div></div></div>
+        <div class="step"><div class="n">14</div><div><h4>Stand the fill tube</h4><p>Push a ½in PVC pipe into the end of one drain pipe and run it straight up past the soil line. You pour water down this to recharge the reservoir — and use it as a dipstick to check the level.</p><div class="why">Why into the pipe: water enters the open reservoir directly instead of soaking down through the soil.</div></div></div>
+      </div>
+      <div class="callout tip"><b>The wicking layer:</b> pack a coir/peat + vermiculite + perlite mix (≈3:1:1) around and just over the pipes — this is what actually draws water up. Save heavier garden soil and compost for the layer above it; pure peat or sand/gravel won't wick reliably. Then fill, plant, and mulch as in the next steps.</div>
+    </div>
+  </section>
+
+  <!-- LIVING WITH IT -->
+  <section id="start">
+    <div class="wrap">
+      <div class="kicker">Living with a self-watering bed</div>
+      <h2 class="title">Getting started &amp; staying carefree</h2>
+      <p class="lead">Once it's planted and the reservoir is charged, the bed mostly looks after itself. Here's the rhythm of living with it.</p>
+      <div class="grid g3">
+        <div class="card"><h3><span class="ic" style="background:var(--leaf)">🌱</span>First 2 weeks</h3><p>Hand-water seedlings from the top until their roots reach the wicking zone. Keep the reservoir topped up underneath the whole time.</p></div>
+        <div class="card"><h3><span class="ic" style="background:var(--sky)">🪵</span>Check with a dipstick</h3><p>A dowel down the fill tube shows the level at a glance. Refill until the overflow drips, then stop — you can't overfill it.</p></div>
+        <div class="card"><h3><span class="ic" style="background:var(--terra)">🏖️</span>Vacation-proof</h3><p>A full reservoir buys several days unattended. Away for a week? One neighbor top-up covers it — far simpler than daily watering.</p></div>
+        <div class="card"><h3><span class="ic" style="background:var(--cedar)">🍂</span>Big rains</h3><p>Heavy rain just runs out the overflow, so the bed can't waterlog. After a soaking week you may not need to fill at all.</p></div>
+        <div class="card"><h3><span class="ic" style="background:var(--rubber)">❄️</span>Winter</h3><p>Before a hard freeze, let the reservoir run low (water expands as it freezes). Nothing to drain or bring indoors — there's no timer or hose to winterize.</p></div>
+        <div class="card"><h3><span class="ic" style="background:var(--leaf-l)">🛞</span>Move it empty</h3><p>A charged reservoir adds weight, so roll the bed to its spot first, then fill. Lock the casters once it's parked.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILL -->
+  <section id="fill">
+    <div class="wrap">
+      <div class="kicker">Fill &amp; plant</div>
+      <h2 class="title">Fill, charge, plant, mulch</h2>
+      <div class="steps">
+        <div class="step"><div class="n">15</div><div><h4>Add the growing soil &amp; charge the reservoir</h4><p>Over the wicking layer, add a light potting/compost blend up to ~2in below the rim. Then pour water down the fill tube until it trickles from the overflow — the reservoir is now charged.</p><div class="why">Why light mix above: keeps the bed movable, drains well, and wicks evenly.</div></div></div>
+        <div class="step"><div class="n">16</div><div><h4>Plant, and water from the top at first</h4><p>Plant into the mix and water the new plants in from above to settle them. Keep top-watering seedlings for ~2 weeks until their roots reach the wicking zone and the reservoir takes over.</p><div class="why">Why top-water early: shallow new roots can't reach the reservoir yet.</div></div></div>
+        <div class="step"><div class="n">17</div><div><h4>Mulch over the top</h4><p>Add 1–2in of straw or bark mulch. It shades the soil, slashes surface evaporation, and stops the top from crusting between fills.</p><div class="why">Why mulch: steadier moisture and fewer weeds, with even less water used.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARE -->
+  <section id="care">
+    <div class="wrap">
+      <div class="kicker">Keep it going</div>
+      <h2 class="title">Care &amp; longevity</h2>
+      <div class="grid g3">
+        <div class="card"><h3>🪵 Oil the outside</h3><p>Once a year, wipe raw linseed or tung oil on the <b>exterior</b> cedar. The inside is already protected by rubber.</p></div>
+        <div class="card"><h3>🛞 Check casters</h3><p>A drop of oil on the wheels each spring; confirm locks still bite before a big roll.</p></div>
+        <div class="card"><h3>💧 Winterize</h3><p>Before a hard freeze, let the reservoir run low so it isn't full of ice. Nothing to drain or unplug — there's no timer or hose to put away.</p></div>
+        <div class="card"><h3>🔁 Refresh soil</h3><p>Top up compost each season; the liner means the structure outlasts many soil refills.</p></div>
+        <div class="card"><h3>🧰 Flush the reservoir</h3><p>Once or twice a year, overfill until it runs clear from the overflow to rinse out any sediment that settled in the pipe.</p></div>
+        <div class="card"><h3>🌣 Chase the sun</h3><p>The whole point of wheels: roll to 6+ hours of sun in spring/fall, into shade in peak heat.</p></div>
+      </div>
+
+      <h3 class="serif" style="margin:26px 0 10px;font-size:1.15rem">🧰 Tools you'll need</h3>
+      <div class="tools">
+        <span class="tool">Circular or hand saw</span><span class="tool">Drill / driver</span><span class="tool">Tape measure</span>
+        <span class="tool">Speed square</span><span class="tool">Clamps</span><span class="tool">Spade / hole-saw bits</span>
+        <span class="tool">Utility knife (EPDM)</span><span class="tool">Stainless staple gun</span><span class="tool">Safety glasses &amp; gloves</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h4>Sources &amp; further reading</h4>
+    <ol>
+      <li><a href="https://www.ana-white.com/woodworking-projects/simple-cedar-raised-garden-bed-plan-made-fence-pickets">Ana White — Simple Cedar Raised Bed from Fence Pickets</a></li>
+      <li><a href="https://www.ana-white.com/woodworking-projects/cedar-fence-picket-raised-garden-beds-3-x-6">Ana White — Cedar Fence Picket Raised Beds (3×6)</a></li>
+      <li><a href="https://albopepper.com/SIP-raised-bed.php">AlboPepper — Self-Watering SIP / Wicking Raised Bed Design</a></li>
+      <li><a href="https://deepgreenpermaculture.com/2016/04/03/wicking-bed-construction-2/">Deep Green Permaculture — Wicking Bed Construction</a></li>
+      <li><a href="https://www.everything-ponds.com/epdm-rubber-water-garden-pond-liner.html">EPDM Rubber Liner — properties &amp; lifespan</a></li>
+      <li><a href="https://thehomesteadingrd.com/raised-bed-liner/">The Homesteading RD — Non-toxic raised bed liners</a></li>
+      <li><a href="https://eartheasy.com/blogs/yard-garden/drip-irrigation-vs-soaker-hoses-which-is-better-for-your-garden">Eartheasy — Drip vs. Soaker Hose</a></li>
+      <li><a href="https://www.rainbird.com/homeowners/blog/drip-irrigation-vs-soaker-hoses">Rain Bird — Drip vs. Soaker &amp; timers</a></li>
+      <li><a href="https://www.homedepot.com/l/Kyle/TX/Kyle/78640/8454">The Home Depot — Kyle, TX (Store #8454)</a></li>
+      <li><a href="https://www.homedepot.com/p/TOTALPOND-10-ft-x-15-ft-EPDM-Pond-Liner-54062/206463488">TotalPond 10×15 ft 45-mil EPDM Liner</a></li>
+      <li><a href="https://www.homedepot.com/p/2-in-x-2-in-x-8-ft-Premium-S4S-Cedar-Lumber-226573/202086386">Premium S4S Cedar 2×2×8 ft</a></li>
+      <li><a href="https://www.homedepot.com/p/Swan-SoakerPro-3-8-in-x-50-ft-Soaker-Water-Hose-CELSP38050CC/310571049">Swan SoakerPro 3⁄8 in × 50 ft Soaker Hose</a></li>
+      <li><a href="https://www.homedepot.com/p/Advanced-Drainage-Systems-4-in-x-10-ft-Singlewall-Perforated-Drain-Pipe-4040010/100211970">ADS 4 in × 10 ft Perforated Drain Pipe (wicking)</a></li>
+    </ol>
+    <p class="note">Built for a two-person weekend project. Dimensions assume cedar pickets measuring 72×5.5×0.5in and 2in actual ≈1.5in 2×2 posts — measure your actual stock before cutting, as cedar varies. The reference product link had expired (signed URL), so this design targets the common elevated-cedar-planter-on-wheels category and improves on it. Wear eye protection when cutting and handle the saw with care.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cap=document.getElementById('estCap'), use=document.getElementById('estUse');
+  if(!cap||!use) return;
+  var capV=document.getElementById('estCapV'), useV=document.getElementById('estUseV');
+  var days=document.getElementById('estDays'), note=document.getElementById('estNote');
+  var presets=document.getElementById('estPresets');
+  function render(){
+    capV.textContent=cap.value+' gal';
+    useV.textContent=use.value+' gal';
+    var d=(+cap.value)/((+use.value)/7);
+    days.textContent=d.toFixed(1);
+    var msg;
+    if(d>=7) msg='≈ weekly top-up — about as hands-off as it gets.';
+    else if(d>=4) msg='Top up roughly twice a week.';
+    else if(d>=2.5) msg='A top-up every few days in this heat.';
+    else msg='Frequent fills — bump the reservoir deeper (taller overflow / bigger pipe) for longer gaps.';
+    note.textContent=msg;
+    for(var i=0;i<presets.children.length;i++){
+      var b=presets.children[i];
+      b.classList.toggle('on', +b.getAttribute('data-use')===+use.value);
+    }
+  }
+  cap.addEventListener('input',render);
+  use.addEventListener('input',render);
+  for(var i=0;i<presets.children.length;i++){
+    presets.children[i].addEventListener('click',function(){ use.value=this.getAttribute('data-use'); render(); });
+  }
+  render();
+})();
+</script>
+
+</body>
+</html>

@@ -2,3 +2,7 @@
 # Dolt database files (added by bd init)
 .dolt/
 *.db
+
+# local beads/dolt backup snapshots
+.beads/dolt.pre-*/
+.beads/*.pre-rollout.*

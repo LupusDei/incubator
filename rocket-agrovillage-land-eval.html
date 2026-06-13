@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroVillage · Middle-Tennessee Land Evaluation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#2f5d3a; --green-d:#1e3f27; --green-l:#5a8c5f; --olive:#7a8b3c;
+    --wheat:#d4a64a; --wheat-soft:#f4e8cf; --soil:#6b4f3a; --water:#2f7fa6; --water-soft:#dceaf1;
+    --rust:#b04a37; --rust-soft:#f6e2dc; --teal:#2b8a7a;
+    --ink:#23291f; --muted:#6a6f60; --line:#e6e3d6; --paper:#f7f5ee; --card:#fffdf6;
+    --shadow:0 1px 2px rgba(35,41,31,.05),0 14px 36px rgba(35,41,31,.10);
+    --shadow-sm:0 1px 2px rgba(35,41,31,.06),0 6px 16px rgba(35,41,31,.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:var(--paper);
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4,.serif{font-family:'Fraunces',Georgia,serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  a{color:var(--green)}
+
+  header{background:linear-gradient(160deg,#16301d,var(--green) 60%,#3a6e44);color:#f3f1e6;padding:54px 0 46px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(212,166,74,.22),transparent 70%)}
+  .eyebrow{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--wheat);font-weight:700;margin-bottom:14px}
+  header h1{font-size:2.5rem;line-height:1.08;font-weight:700;max-width:20ch}
+  header .sub{margin-top:14px;font-size:1.08rem;color:#dde7d6;max-width:66ch}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 15px;font-size:.84rem;color:#f3ece0}
+  .chip b{color:#fff}
+
+  .lead-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    margin:-30px auto 0;padding:26px 28px;position:relative;z-index:2;border-top:4px solid var(--wheat)}
+  .lead-card .tag{display:inline-block;background:var(--wheat-soft);color:#8a5d16;font-size:.72rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:10px}
+  .lead-card h2{font-size:1.35rem;margin-bottom:8px}
+  .lead-card p{color:#4a4f40;font-size:.97rem;max-width:92ch}
+  .lead-card p+p{margin-top:10px}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .toc a{font-size:.82rem;font-weight:600;text-decoration:none;color:var(--ink);background:#f1efe2;border:1px solid var(--line);
+    border-radius:999px;padding:6px 13px;transition:background .2s}
+  .toc a:hover{background:var(--wheat-soft)}
+
+  section{padding:44px 0 6px}
+  .kicker{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);font-weight:700;margin-bottom:8px}
+  h2.title{font-size:1.7rem;margin-bottom:6px;letter-spacing:-.01em}
+  .lead{color:var(--muted);max-width:88ch;margin-bottom:22px}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:820px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+  .card h3{font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+  .card p{font-size:.92rem;color:var(--muted)}
+  .card .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1.05rem;color:#fff;flex:none}
+
+  /* scorecard */
+  .scorecard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
+  .overall{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .dial{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:conic-gradient(var(--green) 0 70%, #e6e3d6 70% 100%)}
+  .dial .inner{width:84px;height:84px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+  .dial .n{font-family:'Fraunces';font-weight:700;font-size:1.9rem;color:var(--green);line-height:1}
+  .dial .d{font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .overall .verdict h3{font-size:1.2rem;margin-bottom:2px}
+  .overall .verdict p{font-size:.92rem;color:var(--muted);max-width:60ch}
+  .bars{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+  @media(max-width:620px){.bars{grid-template-columns:1fr}}
+  .bar-row{display:flex;align-items:center;gap:12px}
+  .bar-row .lab{font-size:.86rem;font-weight:600;width:130px;flex:none}
+  .bar-row .track{flex:1;height:10px;border-radius:999px;background:#ece9dc;overflow:hidden}
+  .bar-row .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--olive),var(--green))}
+  .bar-row .val{font-family:'Fraunces';font-weight:700;font-size:.92rem;width:34px;text-align:right;color:var(--green-d)}
+  .bar-row.low .fill{background:linear-gradient(90deg,var(--wheat),var(--rust))}
+
+  /* recommendation */
+  .reco{background:linear-gradient(150deg,#f1f6ec,#eef4f6);border:1px solid #d7e3cf;border-radius:18px;padding:26px 28px;box-shadow:var(--shadow-sm)}
+  .reco .pin{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;font-weight:700;font-size:.78rem;
+    letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px;margin-bottom:12px}
+  .reco h3{font-size:1.5rem;margin-bottom:8px}
+  .reco p{font-size:.96rem;color:#3f4636;max-width:92ch}
+  .reco .fallback{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .reco .fb{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.86rem;font-weight:600}
+  .reco .fb b{color:var(--green-d)}
+
+  /* county table */
+  .ctable{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);font-size:.9rem}
+  .ctable th,.ctable td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  .ctable th{background:#f1efe2;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .ctable tr:last-child td{border-bottom:none}
+  .ctable .cty{font-family:'Fraunces';font-weight:700;font-size:1rem;color:var(--green-d)}
+  .ctable .fit{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;font-family:'Fraunces';font-weight:700;color:#fff;font-size:.95rem}
+  .ctable .mini{font-size:.82rem;color:var(--muted)}
+  .ctable .pc{display:flex;gap:5px;align-items:flex-start;font-size:.82rem;margin-top:3px}
+  .ctable .pc .s{flex:none;font-weight:800}
+  .ctable .pc.p .s{color:var(--green-l)}.ctable .pc.c .s{color:var(--rust)}
+  .ctable tr.out{background:#fbf1ee}
+
+  /* gates */
+  .gate{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rust);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+  .gate h3{font-size:1.1rem;margin-bottom:6px;display:flex;align-items:center;gap:9px}
+  .gate .num{background:var(--rust);color:#fff;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.85rem;font-weight:700}
+  .gate p{font-size:.9rem;color:var(--muted)}
+
+  /* deep dive */
+  .dd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+  .dd .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .dd .hd .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem;color:#fff;flex:none}
+  .dd h3{font-size:1.12rem}
+  .dd .sum{font-size:.9rem;color:#454b3c;margin-bottom:12px}
+  .dd ul{list-style:none;display:grid;gap:8px}
+  .dd li{display:flex;gap:9px;align-items:flex-start;font-size:.88rem}
+  .dd li .b{flex:none;width:7px;height:7px;border-radius:50%;background:var(--olive);margin-top:7px}
+  .dd li b{color:var(--ink)}
+  .dd li .fig{color:var(--green-d);font-weight:700}
+  .dd .src{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+  .dd .src a{font-size:.72rem;background:#f1efe2;border:1px solid var(--line);border-radius:6px;padding:3px 8px;text-decoration:none;color:var(--muted)}
+  .dd .imp{margin-top:12px;background:#f1f6ec;border-radius:10px;padding:10px 12px;font-size:.85rem;color:#3f4636}
+  .dd .imp b{color:var(--green-d)}
+  .prop{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .prop .ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+  .prop .pname{font-family:'Fraunces',serif;font-weight:700;font-size:1.08rem;color:var(--green-d)}
+  .prop .ploc{font-size:.8rem;color:var(--muted);font-weight:600;margin-top:1px}
+  .prop .deal{flex:none;text-align:right;color:var(--wheat);font-size:.92rem;letter-spacing:1px}
+  .prop .deal span{display:block;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .prop .pprice{font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;color:var(--ink);margin-bottom:8px}
+  .prop .pprice span{font-family:'Inter';font-size:.82rem;font-weight:600;color:var(--muted)}
+  .prop .pspec{font-size:.9rem;color:#454b3c;margin-bottom:8px}
+  .prop .pfit{font-size:.84rem;background:#fbf3ee;border-radius:8px;padding:8px 10px;color:#6a4a3a}
+  .prop .pfit b{color:var(--rust)}
+  .prop .psrc{margin-top:12px;align-self:flex-start;background:var(--green);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none;padding:8px 14px;border-radius:10px}
+  .prop .psrc:hover{background:var(--green-d)}
+  .badge-tier{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+  .tier-in{background:#e7f0e0;color:var(--green-d)}
+  .tier-top{background:var(--wheat-soft);color:#8a5d16}
+  .tier-new{background:var(--green);color:#fff}
+  .tier-sold{background:var(--rust);color:#fff}
+  .maps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:760px){.maps{grid-template-columns:1fr}}
+  .mapcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)}
+  .mapcard .mh{padding:12px 14px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .mapcard .mh b{font-family:'Fraunces',serif;color:var(--green-d);font-size:1rem}
+  .mapcard .madd{font-size:.8rem;color:var(--muted);margin-top:2px}
+  .mapcard iframe{width:100%;height:200px;border:0;display:block}
+  .mapcard .mc{padding:9px 14px;font-size:.82rem;color:var(--muted);font-weight:600}
+  .mapcard .mc a{font-weight:700}
+  .st-a{font-size:.64rem;font-weight:800;text-transform:uppercase;background:#e7f0e0;color:var(--green-d);padding:3px 7px;border-radius:6px;white-space:nowrap}
+  .st-w{font-size:.64rem;font-weight:800;text-transform:uppercase;background:var(--wheat-soft);color:#8a5d16;padding:3px 7px;border-radius:6px;white-space:nowrap}
+  .mapcard .rk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:.82rem;vertical-align:middle;margin-right:5px}
+  .mapcard .rk.dim{background:var(--muted)}
+  .mapcard .why2{padding:2px 14px 10px;font-size:.84rem;color:#454b3c}
+  .mapcard .why2 b{color:var(--green-d)}
+  .screen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+  .screen .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .screen .sname{font-family:'Fraunces',serif;font-weight:700;font-size:1.08rem;color:var(--green-d)}
+  .screen .sloc{font-size:.8rem;color:var(--muted);font-weight:600}
+  .screen .sprice{font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem}
+  .screen .vpill{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:var(--wheat-soft);color:#8a5d16;white-space:nowrap}
+  .gaterow{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .gaterow .gname{font-weight:700;font-size:.82rem;width:54px;flex:none;padding-top:2px}
+  .gv{font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:6px;flex:none;width:78px;text-align:center}
+  .gv-pass{background:#e7f0e0;color:var(--green-d)}
+  .gv-cond{background:var(--wheat-soft);color:#8a5d16}
+  .gv-risk{background:var(--rust-soft);color:#8a2e1f}
+  .gaterow .gtxt{font-size:.82rem;color:var(--muted)}
+  .screen h5{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--olive);font-weight:700;margin:14px 0 6px}
+  .screen .kf{font-size:.84rem;color:#454b3c;margin-bottom:3px}
+  .screen ol{padding-left:18px;font-size:.84rem;color:#454b3c;display:grid;gap:4px;margin-top:2px}
+  .screen .src{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+  .screen .src a{font-size:.7rem;background:#f1efe2;border:1px solid var(--line);border-radius:6px;padding:3px 8px;text-decoration:none;color:var(--muted)}
+
+  .risks{display:grid;gap:10px}
+  .risk{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+  .risk .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--rust-soft);color:var(--rust);display:grid;place-items:center;font-weight:800;font-size:.8rem}
+  .risk p{font-size:.89rem;color:#454b3c}
+  .risk p b{color:var(--ink)}
+
+  .bottomline{background:linear-gradient(150deg,var(--green-d),var(--green));color:#f1f5ec;border-radius:18px;padding:26px 30px;box-shadow:var(--shadow)}
+  .bottomline h3{font-size:1.3rem;margin-bottom:8px;color:#fff}
+  .bottomline p{font-size:.98rem;color:#dfe9d8}
+
+  footer{margin-top:46px;padding:28px 0 60px;border-top:1px solid var(--line);color:var(--muted)}
+  footer h4{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+  .method{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .method span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:.82rem;font-weight:600}
+  .method span b{color:var(--green-d);font-family:'Fraunces'}
+  .disc{font-size:.78rem;color:#9a9a86;font-style:italic;max-width:90ch}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Land Acquisition Research · Incubator Lifecycle Debrief</div>
+    <h1>AgroVillage: Middle-Tennessee Land Evaluation</h1>
+    <p class="sub">A deep, multi-agent assessment of land within ~75 minutes of Nashville for the 24-family cooperative homestead — pricing, soil, water, schools, amenities, regulation, taxes, climate, and comparables, scored through the AgroVillage lens.</p>
+    <div class="meta-row">
+      <span class="chip">📍 ~75-min radius of Nashville, TN</span>
+      <span class="chip">🌱 100-acre · 24-family co-op farm</span>
+      <span class="chip">🧠 <b>12 agents</b> · 157 web lookups</span>
+      <span class="chip">⭐ Overall fit <b>7 / 10</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="lead-card">
+    <span class="tag">Executive summary</span>
+    <h2>A clear "yes" on region — but the project is won or lost parcel-by-parcel, not county-by-county.</h2>
+    <p>Middle Tennessee within ~75 minutes of Nashville aligns cleanly with AgroVillage on the things a region controls: a <b>USDA zone 7a–7b climate</b> with a ~190–200-day season and ~50 in/yr rain, <b>zero state income tax</b> (Hall tax repealed 2021), low Greenbelt-able property tax (~0.35–0.61%), a <b>permissive homeschool law</b>, and a dense classical-Christian / co-op buyer ecosystem. On the things a <i>parcel</i> controls, three gates decide the deal: <b>water</b> (a 24-home shared well is legally a regulated Public Water System and needs Highland-Rim yields the Central Basin often can't deliver), <b>septic</b> (a ~6,000 gpd cluster system splits into 2+ fields and most likely triggers a TDEC State Operating Permit + certified operator), and <b>supply</b> (only a handful of contiguous, tillable ~100-acre tracts exist per county at any time).</p>
+    <p>Corrected against live listings, plan a raw-land basis of <b>~$1.0–1.8M</b> (the optimistic ~$8K/ac figure was too low) — still comfortably inside the $1.95–2.85M LLC budget, leaving room for the microgrid, PWS-grade well, and engineered septic.</p>
+    <div class="toc">
+      <a href="#scorecard">Scorecard</a>
+      <a href="#reco">Recommendation</a>
+      <a href="#counties">County shortlist</a>
+      <a href="#gates">The 3 gates</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#props">Example parcels</a>
+      <a href="#screen">Gate screening</a>
+      <a href="#deep">Deep dives</a>
+      <a href="#risks">Risks</a>
+      <a href="#method">Method</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- SCORECARD -->
+  <section id="scorecard">
+    <div class="wrap">
+      <div class="kicker">The scorecard</div>
+      <h2 class="title">Region scored on eight dimensions</h2>
+      <p class="lead">Weighted toward the things that bind this project — price, land, water, and regulatory ease. Taxes and ag-suitability are standouts; water and regulatory ease are the soft spots.</p>
+      <div class="scorecard">
+        <div class="overall">
+          <div class="dial"><div class="inner"><div><div class="n">7.0</div><div class="d">Overall</div></div></div></div>
+          <div class="verdict">
+            <h3>Strong regional fit, parcel-gated execution</h3>
+            <p>The region clears the bar on climate, agronomy, tax structure, access, and buyer ecosystem. The 3.0 of headroom is almost entirely water reliability, cluster-septic permittability, and the scarcity of large contiguous tracts — all resolved by per-parcel due diligence, not county choice.</p>
+          </div>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span class="lab">Taxes</span><div class="track"><div class="fill" style="width:90%"></div></div><span class="val">9</span></div>
+          <div class="bar-row"><span class="lab">Ag suitability</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="val">8</span></div>
+          <div class="bar-row"><span class="lab">Land quality</span><div class="track"><div class="fill" style="width:70%"></div></div><span class="val">7</span></div>
+          <div class="bar-row"><span class="lab">Price / value</span><div class="track"><div class="fill" style="width:70%"></div></div><span class="val">7</span></div>
+          <div class="bar-row"><span class="lab">Amenities / access</span><div class="track"><div class="fill" style="width:70%"></div></div><span class="val">7</span></div>
+          <div class="bar-row low"><span class="lab">Schools</span><div class="track"><div class="fill" style="width:60%"></div></div><span class="val">6</span></div>
+          <div class="bar-row low"><span class="lab">Regulatory ease</span><div class="track"><div class="fill" style="width:60%"></div></div><span class="val">6</span></div>
+          <div class="bar-row low"><span class="lab">Water</span><div class="track"><div class="fill" style="width:50%"></div></div><span class="val">5</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATION -->
+  <section id="reco">
+    <div class="wrap">
+      <div class="kicker">The call</div>
+      <h2 class="title">Top recommendation</h2>
+      <div class="reco">
+        <span class="pin">🏆 Best fit · Maury County (8.5/10)</span>
+        <h3>Rural western / southwestern Maury County</h3>
+        <p>Target the Hampshire / Williamsport / Columbia-to-Hickman-line transition and the Armour-soil creek terraces along Duck River tributaries — <b>not</b> the Spring Hill growth corridor. Maury is the only candidate that wins the three things that matter most after price at once: <b>soil</b> (the region's gold-standard deep, phosphatic Maury silt loam, which uniquely satisfies both intensive farming <i>and</i> a percolating ~6,000 gpd drainfield), <b>access</b> (Columbia ~57 min / Spring Hill ~40 min to Nashville, inside a 255-bed flagship hospital's area, on an active United/MTE fiber build, within Nashville Farmers Market range), and <b>buyer ecosystem</b> (the heart of the classical-Christian / homeschool network — Agathos, SHARE — plus Columbia State for dual enrollment). Engineer around water and price: favor the Highland-Rim transition edge and Armour terraces to hedge Central-Basin low-yield risk (a test well is mandatory before close), and accept a top-of-tier ~$1.5–1.8M raw basis that still leaves ~$450–700K+ for infrastructure while 24 sub-lots at $110–160K recover ~$3.5M+.</p>
+        <div class="fallback">
+          <div class="fb">↩ Fallback 1 · <b>Dickson</b> — best water + 48-min access; accept fragipan-driven septic cost</div>
+          <div class="fb">↩ Fallback 2 · <b>NE Hickman</b> — best parcel supply; screen the 75-min drive</div>
+          <div class="fb">🔁 Run standing alerts across <b>6 counties</b> — supply, not budget, is binding</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTY SHORTLIST -->
+  <section id="counties">
+    <div class="wrap">
+      <div class="kicker">Ranked shortlist</div>
+      <h2 class="title">Seven counties, scored for AgroVillage</h2>
+      <p class="lead">Ranked by overall fit (price + land + water + regulatory ease weighted most). The "priced-out" tier is shown for reference — Williamson is a template for the ordinance, not an acquisition target.</p>
+      <div style="overflow-x:auto">
+      <table class="ctable">
+        <tr><th>County</th><th>Fit</th><th>$/acre (50–150 ac)</th><th>~100 ac raw</th><th>To Nashville</th><th>Why / why not</th></tr>
+        <tr>
+          <td class="cty">Maury</td>
+          <td><span class="fit" style="background:#2f5d3a">8.5</span></td>
+          <td>~$15–17K<div class="mini">fit tracts price to top</div></td>
+          <td>~$1.5–1.8M</td>
+          <td>~45–60 min</td>
+          <td><div class="pc p"><span class="s">+</span><span>Best soil in the region (Maury silt loam) — wins farming &amp; septic; best amenities + buyer ecosystem</span></div><div class="pc c"><span class="s">–</span><span>Priciest of the affordable tier; Central-Basin water risk; in-migration bidding up land</span></div></td>
+        </tr>
+        <tr>
+          <td class="cty">Dickson</td>
+          <td><span class="fit" style="background:#3a6e44">7.5</span></td>
+          <td>~$10–11K</td>
+          <td>~$1.0–1.3M</td>
+          <td>~48 min</td>
+          <td><div class="pc p"><span class="s">+</span><span>Strongest well-water bet (Western Highland Rim); best drive time; best rural-tier schools; proven demand (Burns Village)</span></div><div class="pc c"><span class="s">–</span><span>Fragipan soil → pricier engineered septic; hilly, fewer flat tillable tracts; 2023 tornadoes</span></div></td>
+        </tr>
+        <tr>
+          <td class="cty">Hickman</td>
+          <td><span class="fit" style="background:#5a8c5f">7.0</span></td>
+          <td>~$14K median<div class="mini">(not $8K)</div></td>
+          <td>~$1.2–1.5M</td>
+          <td>~60–75 min</td>
+          <td><div class="pc p"><span class="s">+</span><span>Deepest large-parcel inventory (~134-ac avg lots); Highland-Rim water; more infra budget</span></div><div class="pc c"><span class="s">–</span><span>Only NE corner is drive-compliant (Centerville ~81 min); wooded/hilly, lower-fertility soils</span></div></td>
+        </tr>
+        <tr>
+          <td class="cty">Robertson</td>
+          <td><span class="fit" style="background:#5a8c5f">6.8</span></td>
+          <td>~$13K</td>
+          <td>~$1.1–1.4M</td>
+          <td>~45–60 min</td>
+          <td><div class="pc p"><span class="s">+</span><span>Underrated north-corridor balance: good ag soil + better groundwater odds + close-in</span></div><div class="pc c"><span class="s">–</span><span>Weak public schools; fewer documented large tracts; 2023 EF2 at Springfield</span></div></td>
+        </tr>
+        <tr>
+          <td class="cty">Marshall</td>
+          <td><span class="fit" style="background:#7a8b3c">6.5</span></td>
+          <td>~$10K</td>
+          <td>~$1.0–1.2M</td>
+          <td>~60–70 min</td>
+          <td><div class="pc p"><span class="s">+</span><span>Strong price-to-access; Maury/Armour terrace belts; good grazing; infra headroom</span></div><div class="pc c"><span class="s">–</span><span>Central-Basin karst / low well yield; Lewisburg ~75–80 min edges the window</span></div></td>
+        </tr>
+        <tr>
+          <td class="cty">Bedford</td>
+          <td><span class="fit" style="background:#7a8b3c">6.0</span></td>
+          <td>~$9K</td>
+          <td>~$0.9–1.2M</td>
+          <td>~60–67 min</td>
+          <td><div class="pc p"><span class="s">+</span><span>Cheapest credible option — maximum infrastructure budget; not in tornado paths</span></div><div class="pc c"><span class="s">–</span><span>Farm listings avg only ~52 ac → hard to find a contiguous 100; mixed shallow soils</span></div></td>
+        </tr>
+        <tr class="out">
+          <td class="cty">Williamson</td>
+          <td><span class="fit" style="background:#b04a37">3.5</span></td>
+          <td>~$37K</td>
+          <td>~$3.7M <div class="mini">exceeds budget</div></td>
+          <td>~25–30 min</td>
+          <td><div class="pc p"><span class="s">+</span><span>Best schools/hospital/fiber; cleanest conservation-subdivision ordinance (a template)</span></div><div class="pc c"><span class="s">–</span><span>Priced out — land alone exceeds the whole LLC budget; homeschool buyers won't use the schools</span></div></td>
+        </tr>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE 3 GATES -->
+  <section id="gates">
+    <div class="wrap">
+      <div class="kicker">The decisive constraints</div>
+      <h2 class="title">Three parcel-level gates — clear all three before any LOI</h2>
+      <p class="lead">No county solves these uniformly. They are pre-offer due-diligence items, and any one can kill an otherwise perfect-looking tract. Budget is <em>not</em> the binding constraint — these are.</p>
+      <div class="grid g3">
+        <div class="gate">
+          <h3><span class="num">1</span>💧 Water = a regulated utility</h3>
+          <p>A shared well for 24 homes is legally a TDEC <b>community Public Water System</b> (≥15 connections) and likely exceeds the 10,000 gpd withdrawal-registration threshold — engineered plans, Wellhead Protection Plan, certified operator, SDWA testing. Favor <b>Highland-Rim</b> yields (~68 gpm avg); Central-Basin parcels risk a low-yield/high-TDS well that can't serve 24 homes. <b>Test-drill before purchase.</b></p>
+        </div>
+        <div class="gate">
+          <h3><span class="num">2</span>🚽 Septic likely needs an SOP</h3>
+          <p>The verifier corrected the brief: there is <b>no 5,000-gpd threshold</b>. Real tiers are 750 gpd (engineer required) and 3,000 gpd (<b>must split into 2+ fields</b>). At ~6,000 gpd with typical soil loading, treatment/drip dispersal is likely — triggering a TDEC <b>State Operating Permit + certified operator + perpetual O&amp;M</b>. The parcel needs Class I–III soil with water-table separation <i>plus</i> a reserve field. Budget a <b>$150–300K+</b> contingency.</p>
+        </div>
+        <div class="gate">
+          <h3><span class="num">3</span>🗺️ Supply is the real scarcity</h3>
+          <p>Each county lists only ~12–41 farms; the subset that is <b>single-deed, contiguous, ~100 ac, tillable+pasturable</b> with road frontage and good water is a handful at any time — and exurban buyers clear them fast. Run standing alerts across 6–8 counties and move quickly. The cruel irony: best farm soil (Outer Basin) and best well water (Highland Rim) are often in <i>different</i> places, so the winner sits on the transition / Armour terraces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="kicker">Pricing &amp; budget</div>
+      <h2 class="title">What ~100 acres really costs</h2>
+      <p class="lead">Live-listing data (verifier-corrected) runs well above the often-cited ~$8K/ac blog figure. Tracts that actually fit — road frontage, tillable mix, water, topography — price 20–40% above their county-average $/acre.</p>
+      <div class="grid g4" style="margin-bottom:16px">
+        <div class="card"><h3><span class="ic" style="background:var(--green)">💵</span>Affordable tier</h3><p><b>~$1.0–1.5M</b> raw for ~100 ac — Hickman, Giles, Lawrence, Bedford, Marshall, Dickson, Robertson.</p></div>
+        <div class="card"><h3><span class="ic" style="background:var(--wheat);color:#5a3d00">⭐</span>Best-fit (Maury)</h3><p><b>~$1.5–1.8M</b> raw — top of tier, but wins soil + access + ecosystem.</p></div>
+        <div class="card"><h3><span class="ic" style="background:var(--rust)">⛔</span>Priced out</h3><p>Williamson ~$3.7M, Wilson ~$2.8M raw — land alone exceeds the LLC budget.</p></div>
+        <div class="card"><h3><span class="ic" style="background:var(--water)">📉</span>2026 timing</h3><p>TN cooled from +7.7% (2025) to low single digits; inventory +8.9% YoY → buyer leverage improving.</p></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">Budget math against the $1.95–2.85M LLC outlay</h3>
+        <p style="color:#454b3c">A sub-$1.8M land basis leaves roughly <b>$450K–$1.4M+</b> for the 600–900 kW solar microgrid, the PWS-grade shared well + storage + treatment, the engineered cluster septic (with its $150–300K+ contingency), barns, and the community building. Sub-lots at $110–160K each recover <b>~$3.5M+</b> from 24 lots against that land basis — healthy margin to fund the commons. <b>Underwrite each candidate off MLS/sold-records and a parcel-specific appraisal — never off the county-band table.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLE PARCELS -->
+  <section id="props">
+    <div class="wrap">
+      <div class="kicker">On the market now</div>
+      <h2 class="title">Example parcels that fit the brief</h2>
+      <p class="lead"><b>Ranked by overall AgroVillage recommendation</b> (best first). Each listing below has a <b>Google map + lat/long embedded on the card</b>, the real listing link, the address, and the key flag to verify. Verified-available June 2026 (sold Santa Fe removed). <b>Note:</b> the big portals (Redfin, LandWatch/Land.com) edge-block some connections with "Access Denied" — where that happens, use the <b>brokerage link or the agent phone/MLS#</b> on the card. These are <b>starting points, not vetted buys</b> — none has cleared the three gates (test well, septic perc + reserve, FEMA floodplain); prices are asking and listings move fast.</p>
+      <div class="callout warn" style="margin-top:6px"><b>⚠️ Seeing "Access Denied" on a listing link?</b> That's the real-estate portal blocking <i>your connection</i> — almost always a VPN or network-level bot-protection on their side, which a different URL can't fix. The bulletproof way to view any parcel: call the <b>📞 agent + MLS#</b> on the card (and in the table above), or tap <b>"Open in Google Maps"</b> for the exact location. Quick fixes to try: turn off any VPN/ad-blocker, or paste the <b>MLS# or street address</b> into whichever portal loads for you (Realtor.com and Zillow are often less aggressive than Redfin/LandWatch).</div>
+      <p class="lead" style="font-size:.86rem;background:#fbf3ee;border-radius:10px;padding:10px 14px;border:1px solid #f0ddd0"><b>On the links:</b> the big land portals (Land.com, LandWatch, Redfin) use anti-bot/edge protection that blocks direct deep-links unpredictably, and those URLs go stale fast. So each card's button is a <b>reliable web search</b> for the property, paired with the <b>listing agent / MLS #</b> — the surest way to reach the actual source. Calling the listing agent is the most dependable path of all.</p>
+      <div style="margin-bottom:22px">
+        <h3 class="serif" style="font-size:1.15rem;margin-bottom:6px">📍 Addresses, contacts &amp; verified availability</h3>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:10px"><b>Availability re-checked June 2026:</b> <b style="color:var(--green)">5 active ✓</b> · <b style="color:#8a5d16">2 to confirm ⚠</b> (one under contract, one showing off-market). Portals block deep-links, so the surest path is the address + MLS # + the listing agent's phone — call to confirm before acting.</p>
+        <div style="overflow-x:auto">
+        <table class="ctable" style="font-size:.8rem">
+          <tr><th>Parcel</th><th>Status</th><th>Address</th><th>Price</th><th>MLS</th><th>Listing agent</th><th>Link</th></tr>
+          <tr><td class="cty">Four Springs 100ac</td><td><b style="color:var(--green)">✓ Active</b></td><td>2270 Shuler Branch Rd, Ethridge 38456</td><td>$945,000</td><td>2923409</td><td>Greg Seat · Cumberland (615) 397-1638</td><td><a href="https://www.mcarthursanders.com/josh-tinius/homes-for-sale/2270-Shuler-Branch-Rd-Ethridge-TN-38456-416482930" target="_blank" rel="noopener">McArthur Sanders</a></td></tr>
+          <tr><td class="cty">Bon Aqua 106ac</td><td><b style="color:var(--green)">✓ Active</b></td><td>9588 Byrd Rd, Bon Aqua 37025</td><td>$559,000</td><td>1839227</td><td>Coble Realty (931) 670-6692</td><td><a href="https://www.nashvillesmls.com/bon-aqua-real-estate.php" target="_blank" rel="noopener">RealTracs</a></td></tr>
+          <tr><td class="cty">Dickson 137ac</td><td><b style="color:var(--green)">✓ Active</b></td><td>1651 Yellow Creek Rd, Dickson 37055</td><td>$1,750,000</td><td>2807789</td><td>Brandon Pendergrass · Hayden Outdoors</td><td><a href="https://luxuryranchrealestate.com/property/1286/yellow-creek-hunt-and-retreat" target="_blank" rel="noopener">Hayden</a></td></tr>
+          <tr><td class="cty">Marshall 119ac</td><td><b style="color:var(--green)">✓ Active</b></td><td>Lewisburg (New Lake), Marshall Co.</td><td>$1,495,000</td><td>LW 424155261</td><td>Davis Fleming · Mossy Oak (615) 388-3091</td><td><a href="https://www.mossyoakproperties.com/agent/davis-fleming/" target="_blank" rel="noopener">Mossy Oak</a></td></tr>
+          <tr><td class="cty">Maury 105ac</td><td><b style="color:var(--green)">✓ Active</b></td><td>New Hwy 7, Columbia 38476</td><td>$1,590,000</td><td>—</td><td>Chuck Carlisle · USA Land Group</td><td><a href="https://www.land.com/member/chuck-carlisle/4226244/listings/" target="_blank" rel="noopener">Land.com</a></td></tr>
+          <tr><td class="cty">Leiper's Creek 125ac</td><td><b style="color:#8a5d16">⚠ Under contract</b></td><td>0 Leipers Creek Rd, Williamsport 38487</td><td>$1,945,000</td><td>2891637</td><td>McArthur Sanders RE · (615) 370-4663</td><td><a href="https://www.mcarthursanders.com/homes-for-sale/Leipers-Creek-Road-Williamsport-TN-38487-405554126" target="_blank" rel="noopener">McArthur Sanders</a></td></tr>
+          <tr><td class="cty">Dickson 90ac</td><td><b style="color:#8a5d16">⚠ Confirm (off-mkt?)</b></td><td>1462 Highway 48 S, Dickson 37055</td><td>$2,695,000</td><td>2680159</td><td>Tom Sullivan · Covey Rise · (615) 519-2993</td><td><a href="https://coveyriseproperties.com/1462-highway-48-s-dickson-tn-37055/" target="_blank" rel="noopener">Covey Rise</a></td></tr>
+        </table>
+        </div>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:8px">⚠ <b>Leiper's Creek</b> shows "Active Under Contract" (Jul 2025) and <b>Dickson-90</b> appeared off-market in one source — confirm both with the agent. (The Santa Fe parcel was removed — it sold in 2021.) Statuses change daily; verify before acting.</p>
+      </div>
+
+      <div class="grid g2">
+
+        <div class="prop">
+          <span class="badge-tier tier-new">#1 · Top county · ✓ Active</span>
+          <div class="ptop">
+            <div><div class="pname">105± ac · Maury (New Hwy 7, Columbia)</div><div class="ploc">Maury County · ~15 min Columbia / ~1 hr Nashville</div></div>
+            <div class="deal">★★★★<span>fit</span></div>
+          </div>
+          <div class="pprice">$1,590,000 <span>· 105.30 ac · ~$15,100/ac</span></div>
+          <div style="margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)"><iframe loading="lazy" style="width:100%;height:180px;border:0;display:block" src="https://maps.google.com/maps?q=35.70,-87.15&z=12&output=embed"></iframe></div>
+          <div style="font-size:.8rem;color:var(--muted);font-weight:600;margin:-2px 0 8px">📍 35.70, −87.15 · <a href="https://www.google.com/maps/search/?api=1&query=35.70,-87.15" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+          <div class="pspec">Top county for soil + access + buyer ecosystem, and — uniquely — <b>county water + electric + fiber already at the road</b>, which de-risks the #1 (water) gate. Subdivision-friendly; seller-preferred-lender rate buydown advertised.</div>
+          <div class="pfit"><b>Verify:</b> only ~650 ft of frontage on 105 ac is thin for a 24-lot plat (long internal road); confirm the Dickson-fragipan septic siting. Land.com-only listing — call the agent if it blocks.</div>
+          <a class="psrc" href="https://www.land.com/member/chuck-carlisle/4226244/listings/" target="_blank" rel="noopener">Agent listings (Land.com) ↗</a>
+          <div style="font-size:.76rem;color:var(--muted);margin-top:8px">📍 New Highway 7, Columbia, TN 38476 · Chuck Carlisle, USA Land Group.</div>
+        </div>
+
+        <div class="prop">
+          <span class="badge-tier tier-in">#2 · Best value + orchard · ✓ Active</span>
+          <div class="ptop">
+            <div><div class="pname">Four Springs Farm · 100ac</div><div class="ploc">Ethridge · Giles County · ~75–85 min to Nashville</div></div>
+            <div class="deal">★★★★★<span>value</span></div>
+          </div>
+          <div class="pprice">$945,000 <span>· 100± ac · ~$9,450/ac</span></div>
+          <div style="margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)"><iframe loading="lazy" style="width:100%;height:180px;border:0;display:block" src="https://maps.google.com/maps?q=35.30,-87.31&z=12&output=embed"></iframe></div>
+          <div style="font-size:.8rem;color:var(--muted);font-weight:600;margin:-2px 0 8px">📍 35.30, −87.31 · <a href="https://www.google.com/maps/search/?api=1&query=35.30,-87.31" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+          <div class="pspec">A <b>400-tree commercial hybrid chestnut orchard</b> plus 100+ fruit &amp; nut trees, developed by a wildlife biologist &amp; soil scientist — a head-start on AgroVillage's orchard. Cheapest credible 100-ac fit, leaving the most budget for infrastructure. City water + fiber, 4 creeks/springs.</div>
+          <div class="pfit"><b>Verify:</b> Giles edges past the 75-min window; confirm the tillable/pasture ratio vs. wooded hunting acreage, and Central-Basin well yield.</div>
+          <a class="psrc" href="https://www.mcarthursanders.com/josh-tinius/homes-for-sale/2270-Shuler-Branch-Rd-Ethridge-TN-38456-416482930" target="_blank" rel="noopener">View on McArthur Sanders ↗</a>
+          <div style="font-size:.76rem;color:var(--muted);margin-top:8px">📍 2270 Shuler Branch Rd, Ethridge, TN 38456 · Greg Seat, Cumberland Land Co (615) 397-1638 / Paul Morrison, Mossy Oak (615) 522-7298. MLS 2923409.</div>
+        </div>
+
+        <div class="prop">
+          <span class="badge-tier tier-new">#3 · Best-water county · ✓ Active</span>
+          <div class="ptop">
+            <div><div class="pname">137± ac · Yellow Creek, Dickson</div><div class="ploc">Dickson County · ~10 min Dickson / ~48 min Nashville</div></div>
+            <div class="deal">★★★★<span>water</span></div>
+          </div>
+          <div class="pprice">$1,750,000 <span>· 137 ac · ~$12,800/ac</span></div>
+          <div style="margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)"><iframe loading="lazy" style="width:100%;height:180px;border:0;display:block" src="https://maps.google.com/maps?q=36.112508,-87.486876&z=13&output=embed"></iframe></div>
+          <div style="font-size:.8rem;color:var(--muted);font-weight:600;margin:-2px 0 8px">📍 36.112508, −87.486876 <b>(exact)</b> · <a href="https://www.google.com/maps/search/?api=1&query=36.112508,-87.486876" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+          <div class="pspec">The <b>best well-water county</b>, close-in, with <b>year-round creeks</b>, open fields, paved frontage, and an internal road network — 137 ac leaves ample room for 24 lots + a generous commons.</div>
+          <div class="pfit"><b>Verify:</b> hunt-and-retreat marketing — confirm the open/tillable acreage and the fragipan-soil septic feasibility.</div>
+          <a class="psrc" href="https://luxuryranchrealestate.com/property/1286/yellow-creek-hunt-and-retreat" target="_blank" rel="noopener">View listing ↗</a>
+          <div style="font-size:.76rem;color:var(--muted);margin-top:8px">📍 1651 Yellow Creek Rd, Dickson, TN 37055 · Brandon Pendergrass, Hayden Outdoors. MLS 2807789.</div>
+        </div>
+
+        <div class="prop">
+          <span class="badge-tier tier-in">#4 · Pasture + home · ✓ Active</span>
+          <div class="ptop">
+            <div><div class="pname">119± ac bordering New Lake</div><div class="ploc">Lewisburg · Marshall County · &lt;1 hr to Nashville</div></div>
+            <div class="deal">★★★★<span>value</span></div>
+          </div>
+          <div class="pprice">$1,495,000 <span>· 119.35 ac · ~$12,500/ac</span></div>
+          <div style="margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)"><iframe loading="lazy" style="width:100%;height:180px;border:0;display:block" src="https://maps.google.com/maps?q=35.47,-86.76&z=12&output=embed"></iframe></div>
+          <div style="font-size:.8rem;color:var(--muted);font-weight:600;margin:-2px 0 8px">📍 35.47, −86.76 · <a href="https://www.google.com/maps/search/?api=1&query=35.47,-86.76" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+          <div class="pspec">Rich open <b>pasture + mature woods</b> with lake frontage, an existing brick-ranch residence (ready commons/manager house), and all utilities on site. Strong size + infrastructure for the money.</div>
+          <div class="pfit"><b>Verify:</b> Marshall is Central-Basin karst — rigorous well-yield testing is essential; Lewisburg is ~75–80 min (edge of window).</div>
+          <a class="psrc" href="https://www.mossyoakproperties.com/agent/davis-fleming/" target="_blank" rel="noopener">View on Mossy Oak ↗</a>
+          <div style="font-size:.76rem;color:var(--muted);margin-top:8px">📞 Davis Fleming / Josh Smith · Mossy Oak Properties TN — (615) 388-3091. New Lake, Lewisburg (Marshall Co.). LandWatch ID 424155261.</div>
+        </div>
+
+        <div class="prop">
+          <span class="badge-tier tier-new">#5 · Lowest price + home · ✓ Active</span>
+          <div class="ptop">
+            <div><div class="pname">106± ac with home · Bon Aqua</div><div class="ploc">NE Hickman County · ~45 min to Nashville (off I-40)</div></div>
+            <div class="deal">★★★★<span>value</span></div>
+          </div>
+          <div class="pprice">$559,000 <span>· 106.2 ac · ~$5,264/ac</span></div>
+          <div style="margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)"><iframe loading="lazy" style="width:100%;height:180px;border:0;display:block" src="https://maps.google.com/maps?q=35.95,-87.33&z=12&output=embed"></iframe></div>
+          <div style="font-size:.8rem;color:var(--muted);font-weight:600;margin:-2px 0 8px">📍 35.95, −87.33 · <a href="https://www.google.com/maps/search/?api=1&query=35.95,-87.33" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+          <div class="pspec">Lowest price per acre, drive-compliant NE Hickman (off I-40), <b>Highland-Rim water</b>, with a 3BR/3BA home + garage + pond already in place — a ready farm-manager house.</div>
+          <div class="pfit"><b>Verify (ranks it #5):</b> septic RISK — Dickson fragipan on a mostly-wooded tract; confirm enough open, fragipan-free ground for the ~6,000 gpd drainfield first.</div>
+          <a class="psrc" href="https://www.nashvillesmls.com/bon-aqua-real-estate.php" target="_blank" rel="noopener">Bon Aqua listings (RealTracs) ↗</a>
+          <div style="font-size:.76rem;color:var(--muted);margin-top:8px">📞 LandWatch/Land.com edge-blocks some connections — search <b>MLS 1839227</b> on Realtor.com, or call a Bon Aqua agent (Coble Realty 931-670-6692). 9588 Byrd Rd, Bon Aqua, TN 37025.</div>
+        </div>
+
+        <div class="prop">
+          <span class="badge-tier tier-top">#6 · Premium access · ⚠ Under contract</span>
+          <div class="ptop">
+            <div><div class="pname">125± ac on Leiper's Creek</div><div class="ploc">Williamsport · Maury County · 20 min Columbia / 35 min Franklin</div></div>
+            <div class="deal">★★★½<span>premium</span></div>
+          </div>
+          <div class="pprice">$1,945,000 <span>· 125.48 ac · ~$15,500/ac</span></div>
+          <div style="margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)"><iframe loading="lazy" style="width:100%;height:180px;border:0;display:block" src="https://maps.google.com/maps?q=35.72,-87.22&z=12&output=embed"></iframe></div>
+          <div style="font-size:.8rem;color:var(--muted);font-weight:600;margin:-2px 0 8px">📍 35.72, −87.22 · <a href="https://www.google.com/maps/search/?api=1&query=35.72,-87.22" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+          <div class="pspec"><b>Active Under Contract</b> (Jul 2025) — confirm availability first. Premium readiness: fertile creek-bottom fields + rolling hardwoods, year-round Leiper's Creek, <b>county water &amp; electric</b>, and 5,000+ ft of road frontage.</div>
+          <div class="pfit"><b>Verify:</b> at $1.95M, land basis hits the budget ceiling — confirm subdivision/cluster-septic soils.</div>
+          <a class="psrc" href="https://www.mcarthursanders.com/homes-for-sale/Leipers-Creek-Road-Williamsport-TN-38487-405554126" target="_blank" rel="noopener">View on McArthur Sanders ↗</a>
+          <div style="font-size:.76rem;color:var(--muted);margin-top:8px">📍 0 Leipers Creek Rd, Williamsport, TN 38487 (Maury Co.) — MLS 2891637.</div>
+        </div>
+
+        <div class="prop" style="grid-column:1/-1">
+          <span class="badge-tier tier-top">#7 · Turnkey, best water · ⚠ Confirm status</span>
+          <div class="ptop">
+            <div><div class="pname">90± ac turnkey farm — 1462 Highway 48 S</div><div class="ploc">Dickson County · ~48 min to Nashville</div></div>
+            <div class="deal">★★★<span>turnkey</span></div>
+          </div>
+          <div class="pprice">$2,695,000 <span>· 90 ac · ~$29,900/ac (incl. improvements)</span></div>
+          <div style="margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)"><iframe loading="lazy" style="width:100%;height:200px;border:0;display:block" src="https://maps.google.com/maps?q=36.03,-87.40&z=12&output=embed"></iframe></div>
+          <div style="font-size:.8rem;color:var(--muted);font-weight:600;margin:-2px 0 8px">📍 36.03, −87.40 · <a href="https://www.google.com/maps/search/?api=1&query=36.03,-87.40" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+          <div class="pspec">Turnkey in the <b>best well-water county</b>: a 1-ac spring-fed pond, a year-round creek, pasture + timber, a 3BR/2.5 home and a 30×72 powered shop. Above the raw-land budget, but the home/shop + water de-risk two gates. Showed off-market in one source — <b>confirm status</b>.</div>
+          <div class="pfit"><b>Verify:</b> price reflects the improvements; fold the premium into the pro forma and confirm a ~6,000 gpd drainfield fits the soils.</div>
+          <a class="psrc" href="https://coveyriseproperties.com/1462-highway-48-s-dickson-tn-37055/" target="_blank" rel="noopener">View on Covey Rise ↗</a>
+          <div style="font-size:.76rem;color:var(--muted);margin-top:8px">📍 1462 Highway 48 S, Dickson, TN 37055 · Tom Sullivan, Covey Rise (615) 519-2993. MLS 2680159.</div>
+        </div>
+
+        <div class="card" style="grid-column:1/-1;background:#f6f7f1">
+          <h3 style="font-size:1rem">Honorable mentions</h3>
+          <p style="font-size:.88rem"><b>179± ac, Lawrenceburg (Lawrence Co.) — $1,749,000</b> — 30 ac former row-crop fields, creek + pond, house + barn, CRP + cell-tower income; superb working-farm bones but ~87 mi / well past the 75-min window. <a href="https://www.whitetailproperties.com/hunting-land/tennessee/lawrence/multi-purpose-farm-with-creeks-house-fields-and-timber" target="_blank" rel="noopener">Whitetail Properties ↗</a> &nbsp;·&nbsp; <b>~100 ac near Duck River / Natchez Trace (Hickman Co.)</b> — Highland-Rim water and good parcel supply; confirm the NE-corner drive time and price. <a href="https://www.landwatch.com/tennessee-land-for-sale/hickman-county/farms-ranches" target="_blank" rel="noopener">LandWatch ↗</a></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GATE SCREENING -->
+  <section id="screen">
+    <div class="wrap">
+      <div class="kicker">Top-2 gate screening</div>
+      <h2 class="title">Do the best parcels clear the 3 gates?</h2>
+      <p class="lead">A desktop deep-screen of the two active front-runners — <b>Maury-105</b> and <b>Bon Aqua</b> — against the three deal-gates (water, soil/septic, FEMA flood) using USDA, USGS, TDEC and FEMA sources. <b>Both come back CONDITIONAL:</b> promising on paper, with make-or-break facts that only on-site work resolves. This is a desktop screen — it does not replace a test well, a TDEC soil consultant, or a FEMA determination.</p>
+      <div class="grid g2">
+
+        <div class="screen">
+          <div class="sh">
+            <div><div class="sname">106± ac + home · Bon Aqua</div><div class="sloc">NE Hickman · $559,000 · ~$5,264/ac</div></div>
+            <span class="vpill">Overall: Conditional</span>
+          </div>
+          <div class="gaterow"><span class="gname">Water</span><span class="gv gv-cond">Conditional</span><span class="gtxt">Western Highland Rim, ~68 gpm avg — but &lt;10% of area wells exceed 25 gpm and Hickman has ~110+ mapped sinkholes (karst yield/quality risk). Test well mandatory; the pond is non-potable.</span></div>
+          <div class="gaterow"><span class="gname">Soil /<br>septic</span><span class="gv gv-risk">Risk</span><span class="gtxt"><b>The binding gate.</b> Dickson fragipan (18–36 in) → 6,000 gpd forces an <b>engineered drip/LPP/mound</b> system; you need enough fragipan-free Mountview/Baxter on gentle slope — likely a minority of a mostly-wooded tract.</span></div>
+          <div class="gaterow"><span class="gname">Flood</span><span class="gv gv-pass">Pass</span><span class="gtxt">Uplands likely Zone X (rural Hickman may even be unmapped/Zone D); confirm on FEMA and exclude the pond/branch corridor from the buildable layout.</span></div>
+          <h5>Key flags</h5>
+          <div class="kf">🏠 <b>Home + garage + pond carry much of the $559K</b> — a ready commons/caretaker house, irrigation &amp; fire-flow. Raw land is genuinely cheap.</div>
+          <div class="kf">🚗 ~45 min to Nashville via I-40 (confirmed). <b>Top risk: the open-vs-wooded ratio</b> — both the septic envelope and the farm thesis depend on it.</div>
+          <h5>Order on-site (in this order)</h5>
+          <ol>
+            <li>TDEC soil consultant — Mountview/Baxter vs Dickson, depth-to-fragipan, enough &lt;15%-slope area for 2 fields + reserve. <b>This gates the deal.</b></li>
+            <li>Community test well + 24-hr pump test + quality panel (bacteria/nitrate given karst).</li>
+            <li>FEMA determination + an open-vs-wooded acreage survey.</li>
+          </ol>
+          <div class="src"><a href="https://www.usgs.gov/publications/ground-water-dickson-area-western-highland-rim-tennessee">USGS W. Highland Rim</a><a href="https://soilseries.sc.egov.usda.gov/OSD_Docs/D/DICKSON.html">Dickson fragipan OSD</a><a href="https://sinkholemaps.com/blog/hickman-county-sinkhole-tn/">Hickman sinkholes</a><a href="https://msc.fema.gov/portal/search">FEMA flood map</a></div>
+        </div>
+
+        <div class="screen">
+          <div class="sh">
+            <div><div class="sname">105± ac · Columbia (New Hwy 7)</div><div class="sloc">Maury · $1,590,000 · ~$15,100/ac · <b style="color:var(--green)">✓ Active</b></div></div>
+            <span class="vpill">Overall: Conditional</span>
+          </div>
+          <div class="gaterow"><span class="gname">Water</span><span class="gv gv-cond">Cond.+</span><span class="gtxt"><b>County water is at the road</b> — the big de-risk: 24 homes needn't gamble on a high-yield karst well. Basin/Rim-transition; a farm irrigation well stays optional.</span></div>
+          <div class="gaterow"><span class="gname">Soil /<br>septic</span><span class="gv gv-cond">Conditional</span><span class="gtxt">Prime Maury/Mountview farmland, but the Dickson fragipan (18–36 in) means the 6,000 gpd field needs careful siting on the deep phases + full reserve.</span></div>
+          <div class="gaterow"><span class="gname">Flood</span><span class="gv gv-pass">Likely pass</span><span class="gtxt">Upland tract; confirm the FEMA panel for any Duck-River-tributary branch (Knob/Cathey's Creek).</span></div>
+          <h5>Key flags</h5>
+          <div class="kf">🛣️ <b>Only ~650 ft of road frontage on 105 ac</b> — thin for a 24-lot subdivision; forces a long internal spine road and may trigger a second/emergency-access requirement. Test with a sketch plat early.</div>
+          <div class="kf">⚡ County water + electric + <b>fiber</b> at the road; ~15 min Columbia / ~30 Franklin / ~1 hr Nashville. Listed by Chuck Carlisle, USA Land Group.</div>
+          <h5>Order on-site (in this order)</h5>
+          <ol>
+            <li>TDEC soil-consultant large-flow eval — fields + reserve over the Dickson fragipan.</li>
+            <li>Frontage/access survey + a preliminary 24-lot plat vs Maury subdivision/road standards.</li>
+            <li>Water-utility capacity letter (24 taps at the road) + FEMA panel + karst/sinkhole check.</li>
+          </ol>
+          <div class="src"><a href="https://soilseries.sc.egov.usda.gov/OSD_Docs/M/MAURY.html">Maury soil OSD</a><a href="https://soilseries.sc.egov.usda.gov/OSD_Docs/M/MOUNTVIEW.html">Mountview OSD</a><a href="https://websoilsurvey.nrcs.usda.gov/app/">Web Soil Survey</a><a href="https://msc.fema.gov/portal/search">FEMA flood map</a></div>
+        </div>
+
+      </div>
+      <div class="callout amber" style="margin-top:18px"><b>Comparative takeaway:</b> both are CONDITIONAL, but the binding risk differs. <b>Maury-105</b> all but removes the water gate (county water at the road) — its make-or-break is the ~650 ft frontage / 24-lot access design plus drainfield siting. <b>Bon Aqua</b> is far cheaper with a house + pond, but its binding gate is harder: enough open, fragipan-free, gently-sloping ground for a 6,000 gpd engineered drainfield on a likely-wooded tract. <b>Net:</b> pressure-test Maury-105's frontage/plat first (cheap to check); pursue Bon Aqua only once a soil consultant confirms the open-acre septic envelope. Then apply the same 3-gate logic to Four Springs, Dickson-137, and Marshall-119 before any offer.</div>
+    </div>
+  </section>
+
+  <!-- DEEP DIVES -->
+  <section id="deep">
+    <div class="wrap">
+      <div class="kicker">Dimension deep-dives</div>
+      <h2 class="title">The research, dimension by dimension</h2>
+      <p class="lead">Each card distills one research agent's sourced findings and what it means for siting AgroVillage.</p>
+      <div class="grid g2">
+
+        <div class="dd">
+          <div class="hd"><span class="ic" style="background:var(--soil)">🌾</span><h3>Soil &amp; agricultural suitability</h3></div>
+          <div class="sum">Three soil regimes map onto AgroVillage's competing needs (deep tillable soil vs. percolating septic soil). The Outer Nashville Basin's deep, high-phosphorus Maury silt loam is the regional gold standard; the Inner Basin is shallow/rocky/low-P; the Highland Rim carries a water-perching fragipan.</div>
+          <ul>
+            <li><span class="b"></span><div><b>Maury silt loam is prime farmland</b> — <span class="fig">60–200+ in deep</span>, medium-high P; satisfies both farm and drainfield.</div></li>
+            <li><span class="b"></span><div><b>Inner Basin (Talbott/Mimosa)</b> — bedrock at <span class="fig">20–40 in</span>; great pasture, poor for tillage &amp; septic.</div></li>
+            <li><span class="b"></span><div><b>Highland Rim (Dickson)</b> — fragipan/perched water at <span class="fig">18–36 in</span> → engineered/drip septic.</div></li>
+            <li><span class="b"></span><div><b>Armour terraces</b> are the sweet spot — very deep, well-drained, farm + septic.</div></li>
+          </ul>
+          <div class="imp"><b>For AgroVillage:</b> require the commons drainfield footprint to land on Maury/Armour map units; run a USDA Web Soil Survey + perc/profile pits on every finalist before offer.</div>
+          <div class="src"><a href="https://soilseries.sc.egov.usda.gov/OSD_Docs/M/MAURY.html">USDA Maury OSD</a><a href="https://websoilsurvey.nrcs.usda.gov/app/">Web Soil Survey</a><a href="https://soilseries.sc.egov.usda.gov/OSD_Docs/A/ARMOUR.html">Armour OSD</a></div>
+        </div>
+
+        <div class="dd">
+          <div class="hd"><span class="ic" style="background:var(--water)">💧</span><h3>Water, wells &amp; rights</h3></div>
+          <div class="sum">Karst geology gives two opposite realities: strong Highland-Rim yields (~68 gpm avg, up to 300) vs. thin, high-TDS Central-Basin water. A 24-home well is a regulated Public Water System — the single most consequential finding.</div>
+          <ul>
+            <li><span class="b"></span><div><b>24-home well = Public Water System</b> (<span class="fig">≥15 connections</span>) — engineered, operated, monitored.</div></li>
+            <li><span class="b"></span><div><b>Likely &gt;10,000 gpd</b> → TCA 69-7-304 withdrawal registration.</div></li>
+            <li><span class="b"></span><div><b>Yield is county-dependent</b> — Highland Rim <span class="fig">~68 gpm</span> vs weak Central Basin.</div></li>
+            <li><span class="b"></span><div><b>Karst = rapid contamination paths</b> — site wellhead upgradient of septic/manure, deep casing.</div></li>
+          </ul>
+          <div class="imp"><b>For AgroVillage:</b> favor Highland-Rim counties; treat the well as a community utility from day one; a hydrogeologic test-well study is pre-purchase work, not post.</div>
+          <div class="src"><a href="https://www.tn.gov/environment/permit-permits/water-permits1/plans-review-and-approval-for-public-water-systems.html">TDEC PWS</a><a href="https://www.usgs.gov/publications/preliminary-delineation-and-description-regional-aquifers-tennessee-highland-rim">USGS Highland Rim</a><a href="https://www.drought.gov/states/tennessee">Drought.gov</a></div>
+        </div>
+
+        <div class="dd">
+          <div class="hd"><span class="ic" style="background:var(--green-d)">📜</span><h3>Zoning, septic &amp; Greenbelt</h3></div>
+          <div class="sum">Counties broadly permit a 24-lot rural subdivision — the gates are septic and lot-size rules, not zoning. Greenbelt protects the commons but the carved-out lots trigger rollback tax.</div>
+          <ul>
+            <li><span class="b"></span><div><b>Large-flow septic:</b> <span class="fig">&gt;3,000 gpd splits into 2+ fields</span>; treatment → SOP + certified operator.</div></li>
+            <li><span class="b"></span><div><b>5+ lot subdivisions</b> get full state SSDS scrutiny (no waivers).</div></li>
+            <li><span class="b"></span><div><b>Greenbelt needs 15 ac</b> — survives only on the commons; home lots trigger <span class="fig">3-yr rollback</span>.</div></li>
+            <li><span class="b"></span><div><b>Conservation-subdivision ordinances</b> in Williamson &amp; Maury legally enable the lots-around-commons model.</div></li>
+          </ul>
+          <div class="imp"><b>For AgroVillage:</b> engage a TDEC-certified soil scientist + civil engineer at LOI; structure as a conservation subdivision; file Greenbelt by March 15; budget rollback.</div>
+          <div class="src"><a href="https://www.law.cornell.edu/regulations/tennessee/Tenn-Comp-R-Regs-0400-48-01-.15">TDEC 0400-48-01-.15</a><a href="https://comptroller.tn.gov/boards/state-board-of-equalization/sboe-services/greenbelt0.html">TN Greenbelt</a></div>
+        </div>
+
+        <div class="dd">
+          <div class="hd"><span class="ic" style="background:var(--olive)">🎓</span><h3>Schools &amp; homeschool</h3></div>
+          <div class="sum">Public quality varies sharply (Williamson best; rural target counties weak) — but it matters less because the buyer base is heavily homeschooling and TN's law is among the most flexible nationally.</div>
+          <ul>
+            <li><span class="b"></span><div><b>TN homeschool law is frictionless</b> — independent NOI or near-zero-burden Category IV umbrella; TCAP only in grades 5/7/9.</div></li>
+            <li><span class="b"></span><div><b>Dense classical-Christian ecosystem</b> — Agathos (Columbia), Franklin Classical, co-ops (SHARE).</div></li>
+            <li><span class="b"></span><div><b>Voucher ($7,295)</b> funds private school but <span class="fig">NOT homeschool</span>.</div></li>
+            <li><span class="b"></span><div><b>Columbia State</b> (5 campuses) for dual enrollment.</div></li>
+          </ul>
+          <div class="imp"><b>For AgroVillage:</b> don't overpay for a Williamson address the homeschool cohort won't use; do verify a co-op/umbrella within ~30 min of the parcel.</div>
+          <div class="src"><a href="https://www.tn.gov/education/families/school-options/home-schooling-in-tn.html">TN Homeschool Law</a><a href="https://agathosschool.com/">Agathos</a><a href="https://www.tn.gov/education/efs.html">Ed Freedom Scholarship</a></div>
+        </div>
+
+        <div class="dd">
+          <div class="hd"><span class="ic" style="background:var(--teal)">🛣️</span><h3>Amenities &amp; access</h3></div>
+          <div class="sum">The I-65 South (Maury/Marshall) and I-40 West (Dickson) corridors are the strongest fits. The binding constraint is the market-access gradient, not connectivity — fiber is arriving fast and Starlink backstops everywhere.</div>
+          <ul>
+            <li><span class="b"></span><div><b>Drive times:</b> Columbia <span class="fig">~57 min</span>, Dickson <span class="fig">~48 min</span>, Centerville ~81 (out of window).</div></li>
+            <li><span class="b"></span><div><b>Rural fiber surging</b> — United/MTE building 6,500+ Maury locations; Starlink ($120/mo) as backstop.</div></li>
+            <li><span class="b"></span><div><b>Hospitals:</b> Maury Regional 255 beds (neither it nor Williamson is a Level-I trauma center → Vanderbilt).</div></li>
+            <li><span class="b"></span><div><b>Sales channel:</b> Nashville Farmers Market (350+ days, tiny fees); <span class="fig">Franklin closed to new vendors until 2027</span>.</div></li>
+          </ul>
+          <div class="imp"><b>For AgroVillage:</b> the Franklin closure pushes near-term revenue to the Nashville market + DTC, reinforcing a sub-60-min site; screen the parcel's drive time, not the county seat's.</div>
+          <div class="src"><a href="https://www.nashvillefarmersmarket.org/apply-farmers-market">Nashville Farmers Market</a><a href="https://united.net/in-the-news/maury-countys-24-4-million-broadband-construction-project-to-bring-high-speed-fiber-internet-to-6500-homes-and-businesses/">United fiber</a></div>
+        </div>
+
+        <div class="dd">
+          <div class="hd"><span class="ic" style="background:var(--wheat);color:#5a3d00">🏦</span><h3>Taxes &amp; cost of living</h3></div>
+          <div class="sum">Structurally tax-advantaged: no earned-income tax, Hall investment tax repealed 2021, low effective property tax with a 25% farm assessment ratio and Greenbelt use-value. COL ~10–12% below US average.</div>
+          <ul>
+            <li><span class="b"></span><div><b>0% income tax</b> (wages &amp; investment income) — a real recruiting asset for the affluent buyer.</div></li>
+            <li><span class="b"></span><div><b>Effective property tax <span class="fig">0.35–0.61%</span></b> + 25% assessment ratio + Greenbelt.</div></li>
+            <li><span class="b"></span><div><b>Sales tax 9.25–9.75%</b> (groceries 4% state) — adds to the build cost; check farm-equipment exemptions.</div></li>
+            <li><span class="b"></span><div><b>Explosive in-migration</b> (Wilson +~15%, Maury +14% since 2020) — demand tailwind, land-price headwind.</div></li>
+          </ul>
+          <div class="imp"><b>For AgroVillage:</b> pick by land price, not tax rate (all counties are low-tax); the differentiator is $/acre and rollback exposure.</div>
+          <div class="src"><a href="https://www.tn.gov/revenue/taxes/hall-income-tax.html">Hall tax repeal</a><a href="https://www.mtas.tennessee.edu/reference/greenbelt-law">Greenbelt law</a><a href="https://propertytaxbystate.com/tennessee">Property tax</a></div>
+        </div>
+
+        <div class="dd">
+          <div class="hd"><span class="ic" style="background:var(--water)">🌪️</span><h3>Climate &amp; natural hazards</h3></div>
+          <div class="sum">Climate is a strong YES (zone 7a–7b, ~190–200-day season, ~50 in/yr). The governing hazard is tornadoes/severe storms — design-it-in, not a deal-breaker. Flooding is parcel-specific and avoidable.</div>
+          <ul>
+            <li><span class="b"></span><div><b>Zone 7a–7b, ~190–200 frost-free days</b> — double/triple cropping viable.</div></li>
+            <li><span class="b"></span><div><b>Tornadoes are the #1 hazard</b> — Dixie-Alley edge; <span class="fig">2 deadly outbreaks in 4 yrs</span> (2020, 2023).</div></li>
+            <li><span class="b"></span><div><b>Flooding is avoidable</b> — keep all lots, well, septic &amp; array out of FEMA Zone A/AE.</div></li>
+            <li><span class="b"></span><div><b>Drought intermittent &amp; mild</b> — water security is well/pond design, not rainfall.</div></li>
+          </ul>
+          <div class="imp"><b>For AgroVillage:</b> FEMA-rated storm shelters (a selling point + grant-eligible) and hail/wind-rated construction for homes, barns &amp; the solar array; FEMA-floodplain screen every parcel.</div>
+          <div class="src"><a href="https://www.weather.gov/ohx/20231209">NWS Dec-2023 outbreak</a><a href="https://www.fema.gov/flood-maps/products-tools/national-risk-index">FEMA Risk Index</a></div>
+        </div>
+
+        <div class="dd">
+          <div class="hd"><span class="ic" style="background:var(--green-l)">🏡</span><h3>Comparable communities</h3></div>
+          <div class="sum">A deep but cautionary bench. AgroVillage is an unusual hybrid — farm-dominant like The Farm, but micro-scale &amp; fee-simple like cohousing — which is both its differentiator and its financial risk.</div>
+          <ul>
+            <li><span class="b"></span><div><b>The Farm (Summertown)</b> — 1,750 ac; over-extension on land+debt → 1983 collapse. Lesson: match scale to carrying capacity.</div></li>
+            <li><span class="b"></span><div><b>Burns Village (Dickson)</b> — best living analog; took years to fill <span class="fig">8/14</span> founder spots.</div></li>
+            <li><span class="b"></span><div><b>Proven agrihoods invert the ratio</b> — small farm amenity in a large home base (Serenbe 25 ac / 1,200 homes).</div></li>
+            <li><span class="b"></span><div><b>~90% of intentional communities never launch</b> — killed by land, money, governance — not farm P&amp;L.</div></li>
+          </ul>
+          <div class="imp"><b>For AgroVillage:</b> revenue must lean on DTC + Nashville market (not 24 households); nail the LLC + fee-simple + HOA structure before raising capital; over-recruit the family pipeline.</div>
+          <div class="src"><a href="https://burnsvillagefarm.com/faq-burns">Burns Village</a><a href="https://americas.uli.org/wp-content/uploads/ULI-Documents/Agrihoods-Final.pdf">ULI Agrihoods</a><a href="https://communityfinders.com/why-intentional-communities-fail/">Why communities fail</a></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RISKS -->
+  <section id="risks">
+    <div class="wrap">
+      <div class="kicker">Risk register</div>
+      <h2 class="title">The real risks — water, septic, supply, governance</h2>
+      <p class="lead">Not budget or climate. These are the items that actually threaten siting and execution; treat the first five as pre-LOI work.</p>
+      <div class="risks">
+        <div class="risk"><span class="n">1</span><p><b>Parcel supply is binding.</b> Only a handful of contiguous, tillable ~100-ac tracts exist per county at a time, and exurban competition (Rutherford/Wilson were TN's #2/#3 fastest-growing in 2025) clears them fast. Run alerts across 6–8 counties and move quickly.</p></div>
+        <div class="risk"><span class="n">2</span><p><b>Septic permittability is the true deal-gate.</b> At ~6,000 gpd, treatment/drip + a TDEC State Operating Permit, a 180-day pre-submission lead, a certified operator, and indefinite O&amp;M are the likely outcome. Many cheap Inner-Basin / Highland-Rim parcels will fail or sharply raise cost.</p></div>
+        <div class="risk"><span class="n">3</span><p><b>Water is a regulated PWS.</b> Engineer-stamped plans, Wellhead Protection Plan, certified operator, SDWA monitoring, plus withdrawal registration. Central-Basin parcels risk a well that can't serve 24 homes — fatal if not test-drilled before purchase.</p></div>
+        <div class="risk"><span class="n">4</span><p><b>Karst contamination.</b> The same limestone creates rapid surface-to-well pathways; the farm's manure, inputs, and 6,000 gpd septic can spike the drinking well after heavy rain unless the wellhead is sited hydrologically upgradient with deep grouted casing.</p></div>
+        <div class="risk"><span class="n">5</span><p><b>Greenbelt rollback.</b> Subdividing 60 acres into 24 sub-15-acre lots triggers rollback tax (current + 2 prior years) on those lots; only the ~40-ac commons keeps Greenbelt. File by March 15 and model it in the pro forma.</p></div>
+        <div class="risk"><span class="n">6</span><p><b>Soil/water geographic conflict.</b> Best farm soil (Outer Basin) and best well water (Highland Rim) are largely in different places; the winning parcel sits on the transition or Armour terraces — county reputation breaks down at 100-ac scale.</p></div>
+        <div class="risk"><span class="n">7</span><p><b>Natural hazards.</b> Dixie-Alley-edge tornadoes mandate FEMA-rated shelters and wind/hail-rated construction (esp. the solar array). Keep all lots, the well, and the drainfield out of FEMA Zone A/AE.</p></div>
+        <div class="risk"><span class="n">8</span><p><b>Drive-time window.</b> The cheapest counties (Hickman ~81 min to seat, Lewis, Giles, Lawrence ~85–90 min) edge past 75 min — screen the parcel's drive to the downtown Nashville market, not the county seat.</p></div>
+        <div class="risk"><span class="n">9</span><p><b>Execution beyond land.</b> ~90% of intentional communities never launch — killed by land, money, governance. Recruiting 24 aligned families is the slowest variable; nail the LLC + fee-simple + HOA/covenant structure before raising capital.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM LINE -->
+  <section>
+    <div class="wrap">
+      <div class="bottomline">
+        <h3>Bottom line</h3>
+        <p>Middle Tennessee within ~75 minutes of Nashville is a sound home for AgroVillage — zero income tax, low Greenbelt-able property tax, a 7a–7b/200-day/50-inch climate ideal for the diversified farm, and a deep classical-Christian/homeschool buyer ecosystem all line up. But success is determined parcel-by-parcel, not county-by-county, by three gates: a Highland-Rim-quality community well, a permittable engineered cluster septic on Class I–III soil with reserve area, and the scarce supply of contiguous ~100-acre tillable+pasturable tracts. The best single bet is <b>rural western/southwestern Maury County</b> — the only place that wins on premium farm-and-septic soil, sub-60-minute Nashville access, and buyer ecosystem at once — with <b>Dickson</b> (best water, 48-min access) and <b>NE Hickman</b> (best parcel supply) as fallbacks; Williamson/Wilson/Rutherford are priced out for the land buy. Plan a corrected ~$1.0–1.8M raw basis, keep ~$450K–$1.4M for the well, microgrid, SOP-permitted septic, and commons, run standing alerts across six counties and move fast — and treat test-well drilling, per-parcel soil/perc work, FEMA-floodplain screening, and the LLC/HOA/Greenbelt structure as pre-LOI work, because the real risks are water, septic, supply, and governance — not budget or climate.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="method">
+  <div class="wrap">
+    <h4>Methodology</h4>
+    <div class="method">
+      <span><b>12</b> agents</span>
+      <span><b>9</b> research dimensions</span>
+      <span><b>2</b> adversarial verifiers (pricing + regulatory)</span>
+      <span><b>1</b> synthesis</span>
+      <span><b>157</b> live web lookups</span>
+      <span><b>~540K</b> tokens</span>
+    </div>
+    <p class="disc">Produced by a multi-agent incubator workflow (research → verify → synthesize) over live 2025–2026 web sources, evaluated against the AgroVillage proposal (24-family, ~100-acre cooperative homestead). The verifiers corrected two material items from the initial framing: large-parcel pricing runs above the often-cited ~$8K/ac figure (~$1.0–1.8M raw basis), and there is no 5,000-gpd septic SOP threshold (the binding tiers are 750 and 3,000 gpd, with treatment/drip triggering a State Operating Permit). Figures are research estimates for decision support — not a substitute for parcel-specific appraisal, a hydrogeologic/test-well study, TDEC pre-application opinions, on-site soil/perc work, FEMA floodplain determination, and county assessor/planning-commission confirmation before any offer. Sources are linked inline within each dimension above.</p>
+  </div>
+</footer>
+
+</body>
+</html>

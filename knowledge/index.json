@@ -1,5 +1,27 @@
 [
   {
+    "path": "knowledge/proposals/agrovillage-24-family-homestead.md",
+    "type": "proposal",
+    "title": "AgroVillage — 24-Family Cooperative Sustainable Homestead on 100 Acres",
+    "domain": "sustainable-homestead",
+    "confidence": 0.74,
+    "status": "scored",
+    "date": "2026-05-23",
+    "revenue_model": "hybrid",
+    "effort_level": "funded_venture"
+  },
+  {
+    "path": "knowledge/proposals/bloomfolio-completeness.md",
+    "type": "proposal",
+    "title": "Bloomfolio Completeness Roadmap — Distribution, Regulatory Intelligence, and Premium Features to Reach $5K MRR",
+    "domain": "homeschool-compliance",
+    "confidence": 0.85,
+    "status": "draft",
+    "date": "2026-04-26",
+    "revenue_model": "saas",
+    "effort_level": "solo_month"
+  },
+  {
     "path": "knowledge/proposals/freshstack.md",
     "type": "proposal",
     "title": "FreshStack — Vertical Farm-to-Restaurant Produce Subscription Platform",
@@ -9,6 +31,157 @@
     "date": "2026-04-16",
     "revenue_model": "marketplace",
     "effort_level": "small_team_quarter"
+  },
+  {
+    "path": "knowledge/proposals/safeword.md",
+    "type": "proposal",
+    "title": "SafeWord — Privacy-First Kink Community Platform with Integrated Consent, Events, and Commerce",
+    "domain": "kink-bdsm",
+    "confidence": 0.65,
+    "status": "draft",
+    "date": "2026-04-22",
+    "revenue_model": "hybrid",
+    "effort_level": "small_team_quarter"
+  },
+  {
+    "path": "knowledge/research/kink-bdsm/competitors.md",
+    "type": "research_dossier",
+    "title": "Kink & BDSM — Competitive Landscape Analysis",
+    "domain": "kink-bdsm",
+    "confidence": 0.62,
+    "status": "complete",
+    "date": "2026-04-22",
+    "dimension": "competitors"
+  },
+  {
+    "path": "knowledge/research/kink-bdsm/demographics.md",
+    "type": "research_dossier",
+    "title": "Kink & BDSM — Demographics & User Profiles",
+    "domain": "kink-bdsm",
+    "confidence": 0.55,
+    "status": "complete",
+    "date": "2026-04-22",
+    "dimension": "demographics"
+  },
+  {
+    "path": "knowledge/research/kink-bdsm/market_size.md",
+    "type": "research_dossier",
+    "title": "Kink & BDSM — Total Addressable Market & Growth Trajectory",
+    "domain": "kink-bdsm",
+    "confidence": 0.62,
+    "status": "complete",
+    "date": "2026-04-22",
+    "dimension": "market_size"
+  },
+  {
+    "path": "knowledge/research/kink-bdsm/regulatory.md",
+    "type": "research_dossier",
+    "title": "Kink & BDSM — Regulatory & Legal Landscape",
+    "domain": "kink-bdsm",
+    "confidence": 0.7,
+    "status": "complete",
+    "date": "2026-04-22",
+    "dimension": "regulatory"
+  },
+  {
+    "path": "knowledge/research/kink-bdsm/social_sentiment.md",
+    "type": "research_dossier",
+    "title": "Kink & BDSM — Social Sentiment & Community Attitudes",
+    "domain": "kink-bdsm",
+    "confidence": 0.72,
+    "status": "complete",
+    "date": "2026-04-22",
+    "dimension": "social_sentiment"
+  },
+  {
+    "path": "knowledge/research/kink-bdsm/supply_chain.md",
+    "type": "research_dossier",
+    "title": "Kink & BDSM — Supply Chain, Distribution & Service Delivery",
+    "domain": "kink-bdsm",
+    "confidence": 0.68,
+    "status": "complete",
+    "date": "2026-04-22",
+    "dimension": "supply_chain"
+  },
+  {
+    "path": "knowledge/research/kink-bdsm/tech_landscape.md",
+    "type": "research_dossier",
+    "title": "Kink & BDSM — Technology Landscape & Platform Analysis",
+    "domain": "kink-bdsm",
+    "confidence": 0.72,
+    "status": "complete",
+    "date": "2026-04-22",
+    "dimension": "tech_landscape"
+  },
+  {
+    "path": "knowledge/research/sustainable-homestead/competitors.md",
+    "type": "research_dossier",
+    "title": "Sustainable Homestead — Competitive Landscape of Co-Living Models",
+    "domain": "sustainable-homestead",
+    "confidence": 0.72,
+    "status": "complete",
+    "date": "2026-05-23",
+    "dimension": "competitors"
+  },
+  {
+    "path": "knowledge/research/sustainable-homestead/demographics.md",
+    "type": "research_dossier",
+    "title": "Sustainable Homestead — Target Buyer Demographics & Adjacent Markets",
+    "domain": "sustainable-homestead",
+    "confidence": 0.68,
+    "status": "complete",
+    "date": "2026-05-23",
+    "dimension": "demographics"
+  },
+  {
+    "path": "knowledge/research/sustainable-homestead/market_size.md",
+    "type": "research_dossier",
+    "title": "Sustainable Homestead — Demand Market & Output Market Sizing",
+    "domain": "sustainable-homestead",
+    "confidence": 0.72,
+    "status": "complete",
+    "date": "2026-05-23",
+    "dimension": "market_size"
+  },
+  {
+    "path": "knowledge/research/sustainable-homestead/regulatory.md",
+    "type": "research_dossier",
+    "title": "Sustainable Homestead — Regulatory Landscape (Tennessee vs Texas)",
+    "domain": "sustainable-homestead",
+    "confidence": 0.78,
+    "status": "complete",
+    "date": "2026-05-23",
+    "dimension": "regulatory"
+  },
+  {
+    "path": "knowledge/research/sustainable-homestead/social_sentiment.md",
+    "type": "research_dossier",
+    "title": "Sustainable Homestead — Public Sentiment & Cultural Momentum",
+    "domain": "sustainable-homestead",
+    "confidence": 0.74,
+    "status": "complete",
+    "date": "2026-05-23",
+    "dimension": "social_sentiment"
+  },
+  {
+    "path": "knowledge/research/sustainable-homestead/supply_chain.md",
+    "type": "research_dossier",
+    "title": "Sustainable Homestead — Supply Chain, Financing, and Off-Take Markets",
+    "domain": "sustainable-homestead",
+    "confidence": 0.74,
+    "status": "complete",
+    "date": "2026-05-23",
+    "dimension": "supply_chain"
+  },
+  {
+    "path": "knowledge/research/sustainable-homestead/tech_landscape.md",
+    "type": "research_dossier",
+    "title": "Sustainable Homestead — Engineering Systems & Cost Landscape",
+    "domain": "sustainable-homestead",
+    "confidence": 0.78,
+    "status": "complete",
+    "date": "2026-05-23",
+    "dimension": "tech_landscape"
   },
   {
     "path": "knowledge/research/vertical-farming/market_size.md",
@@ -29,4 +202,244 @@
     "status": "validated",
     "date": "2026-04-10",
     "signal_type": "pain_point"
+  },
+  {
+    "path": "knowledge/signals/SIG-0002.md",
+    "type": "signal",
+    "title": "Healthcare AI governance gap — 94% of payers adopt AI but only 21% of members use AI tools",
+    "domain": "healthcare",
+    "confidence": 0.62,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "market_gap"
+  },
+  {
+    "path": "knowledge/signals/SIG-0003.md",
+    "type": "signal",
+    "title": "Healthcare cost crisis — family premiums jumping 60-300% as ACA enhanced subsidies expire",
+    "domain": "healthcare",
+    "confidence": 0.58,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "pain_point"
+  },
+  {
+    "path": "knowledge/signals/SIG-0004.md",
+    "type": "signal",
+    "title": "Healthcare workforce shortage — projected 124K physician and 500K nurse shortfall driving care deserts",
+    "domain": "healthcare",
+    "confidence": 0.65,
+    "status": "validated",
+    "date": "2026-04-22",
+    "signal_type": "pain_point"
+  },
+  {
+    "path": "knowledge/signals/SIG-0005.md",
+    "type": "signal",
+    "title": "Healthcare AI compliance fragmentation — 43 states introduced 240+ AI bills in early 2026",
+    "domain": "healthcare",
+    "confidence": 0.55,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "regulatory_change"
+  },
+  {
+    "path": "knowledge/signals/SIG-0006.md",
+    "type": "signal",
+    "title": "Shadow AI surging in healthcare orgs — staff adopting AI tools without governance frameworks",
+    "domain": "healthcare",
+    "confidence": 0.48,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "competitor_weakness"
+  },
+  {
+    "path": "knowledge/signals/SIG-0007.md",
+    "type": "signal",
+    "title": "Digital health funding hit $14.2B in 2025 — AI-focused startups capturing 54% of total",
+    "domain": "healthcare",
+    "confidence": 0.63,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "trend"
+  },
+  {
+    "path": "knowledge/signals/SIG-0008.md",
+    "type": "signal",
+    "title": "Healthcare interoperability ranked #1 AI priority — 63% of organizations cite it as most appealing functionality",
+    "domain": "healthcare",
+    "confidence": 0.58,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "tech_enabler"
+  },
+  {
+    "path": "knowledge/signals/SIG-0009.md",
+    "type": "signal",
+    "title": "FetLife dominates kink social networking with 1.7-star rating — users report safety failures, locked accounts, and no viable alternative",
+    "domain": "kink-bdsm",
+    "confidence": 0.60,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "competitor_weakness"
+  },
+  {
+    "path": "knowledge/signals/SIG-0010.md",
+    "type": "signal",
+    "title": "Adult payment processing crisis — creators losing 7-19% to fees after mass deplatforming by Visa/Mastercard",
+    "domain": "kink-bdsm",
+    "confidence": 0.65,
+    "status": "validated",
+    "date": "2026-04-22",
+    "signal_type": "pain_point"
+  },
+  {
+    "path": "knowledge/signals/SIG-0011.md",
+    "type": "signal",
+    "title": "10% of U.S. population has engaged in BDSM — Gen Z identification doubled since 2015, driving mainstream normalization",
+    "domain": "kink-bdsm",
+    "confidence": 0.55,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "trend"
+  },
+  {
+    "path": "knowledge/signals/SIG-0012.md",
+    "type": "signal",
+    "title": "U.S. BDSM sex toys market at $1.5B growing 8% CAGR — global sextech projected to reach $240B by 2035",
+    "domain": "kink-bdsm",
+    "confidence": 0.62,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "market_gap"
+  },
+  {
+    "path": "knowledge/signals/SIG-0013.md",
+    "type": "signal",
+    "title": "Kink consent negotiation still relies on PDF checklists and spreadsheets — no modern digital tool has achieved adoption",
+    "domain": "kink-bdsm",
+    "confidence": 0.52,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "unmet_need"
+  },
+  {
+    "path": "knowledge/signals/SIG-0014.md",
+    "type": "signal",
+    "title": "Kink event and dungeon discovery is fragmented — no unified marketplace for 50K+ annual U.S. convention attendees",
+    "domain": "kink-bdsm",
+    "confidence": 0.48,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "market_gap"
+  },
+  {
+    "path": "knowledge/signals/SIG-0015.md",
+    "type": "signal",
+    "title": "Kink-aware therapy demand rising but practitioner discovery is broken — no verified directory connects patients to qualified therapists",
+    "domain": "kink-bdsm",
+    "confidence": 0.50,
+    "status": "raw",
+    "date": "2026-04-22",
+    "signal_type": "unmet_need"
+  },
+  {
+    "path": "knowledge/signals/SIG-0016.md",
+    "type": "signal",
+    "title": "10+ states pushing new homeschool restrictions in 2026 — regulatory wave creating compliance confusion and urgency",
+    "domain": "homeschool-compliance",
+    "confidence": 0.65,
+    "status": "validated",
+    "date": "2026-04-26",
+    "signal_type": "regulatory_change"
+  },
+  {
+    "path": "knowledge/signals/SIG-0017.md",
+    "type": "signal",
+    "title": "Connecticut homeschool bill HB5468 passes House 96-53 — rewriting 276-year-old education law with new oversight model",
+    "domain": "homeschool-compliance",
+    "confidence": 0.70,
+    "status": "validated",
+    "date": "2026-04-26",
+    "signal_type": "regulatory_change"
+  },
+  {
+    "path": "knowledge/signals/SIG-0018.md",
+    "type": "signal",
+    "title": "Ohio and North Carolina proposing digital attendance submission and random compliance audits for homeschoolers in 2026",
+    "domain": "homeschool-compliance",
+    "confidence": 0.55,
+    "status": "raw",
+    "date": "2026-04-26",
+    "signal_type": "regulatory_change"
+  },
+  {
+    "path": "knowledge/signals/SIG-0019.md",
+    "type": "signal",
+    "title": "18+ states now offer Education Savings Accounts — families receiving ESA funds face new tracking and compliance burdens",
+    "domain": "homeschool-compliance",
+    "confidence": 0.60,
+    "status": "raw",
+    "date": "2026-04-26",
+    "signal_type": "market_gap"
+  },
+  {
+    "path": "knowledge/signals/SIG-0020.md",
+    "type": "signal",
+    "title": "Homeschool portfolio assembly overwhelms parents — procrastination cycle leads to panic near evaluation deadlines",
+    "domain": "homeschool-compliance",
+    "confidence": 0.55,
+    "status": "raw",
+    "date": "2026-04-26",
+    "signal_type": "pain_point"
+  },
+  {
+    "path": "knowledge/signals/SIG-0021.md",
+    "type": "signal",
+    "title": "Homeschool transcripts face college admission barriers — 'official' submission rules and credibility concerns persist",
+    "domain": "homeschool-compliance",
+    "confidence": 0.50,
+    "status": "raw",
+    "date": "2026-04-26",
+    "signal_type": "pain_point"
+  },
+  {
+    "path": "knowledge/signals/SIG-0022.md",
+    "type": "signal",
+    "title": "Blue Folder emerges as homeschool compliance competitor — auto-generates checklists, tracks attendance, publishes state guides",
+    "domain": "homeschool-compliance",
+    "confidence": 0.55,
+    "status": "raw",
+    "date": "2026-04-26",
+    "signal_type": "competitor_weakness"
+  },
+  {
+    "path": "knowledge/signals/SIG-0023.md",
+    "type": "signal",
+    "title": "Homeschool co-op management tools fragmented — no dominant platform for parent-led volunteer groups",
+    "domain": "homeschool-compliance",
+    "confidence": 0.45,
+    "status": "raw",
+    "date": "2026-04-26",
+    "signal_type": "market_gap"
+  },
+  {
+    "path": "knowledge/signals/SIG-0024.md",
+    "type": "signal",
+    "title": "Homeschool curriculum market growing at 12.8% CAGR to $7.2B by 2033 — AI education startups exploding but consolidation imminent",
+    "domain": "homeschool-compliance",
+    "confidence": 0.62,
+    "status": "raw",
+    "date": "2026-04-26",
+    "signal_type": "trend"
+  },
+  {
+    "path": "knowledge/signals/SIG-0025.md",
+    "type": "signal",
+    "title": "AI curriculum recommendation and tutoring tools entering homeschool space — SmartPath, Synthesis Tutor, Humy gaining traction",
+    "domain": "homeschool-compliance",
+    "confidence": 0.50,
+    "status": "raw",
+    "date": "2026-04-26",
+    "signal_type": "tech_enabler"
   }]

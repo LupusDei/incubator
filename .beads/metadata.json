@@ -3,5 +3,6 @@
   "backend": "dolt",
   "dolt_mode": "server",
   "dolt_database": "incubator",
-  "project_id": "56ae404a-b223-4394-8d3c-56691c185e3a"
+  "project_id": "56ae404a-b223-4394-8d3c-56691c185e3a",
+  "dolt_server_port": 17009
 }

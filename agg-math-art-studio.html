@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Mathematician's Art Studio · A Workshop for Ages 3+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#ff5d6c; --coral:#ff8a5b; --yellow:#ffd23f; --green:#3ec98a; --teal:#2bc4c9;
+    --blue:#4d8dff; --purple:#9b6cff; --pink:#ff7eb6;
+    --ink:#2b2d42; --muted:#6b7280; --paper:#fff;
+    --shadow:0 4px 0 rgba(43,45,66,.06), 0 12px 30px rgba(43,45,66,.12);
+    --shadow-sm:0 2px 0 rgba(43,45,66,.05), 0 6px 16px rgba(43,45,66,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito',sans-serif;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(900px 500px at 10% -5%, #fff3c9 0%, transparent 55%),
+      radial-gradient(900px 500px at 95% 5%, #d9ecff 0%, transparent 55%),
+      linear-gradient(180deg,#fffdf6,#f3f8ff 60%,#fdf0f6);
+    min-height:100vh;overflow-x:hidden}
+  h1,h2,h3,.fred{font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:.01em}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;text-align:center;padding:54px 0 38px;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;opacity:.6;filter:blur(2px);z-index:0;animation:float 7s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(8deg)}}
+  .shape{position:absolute;z-index:0;opacity:.85;animation:float 6s ease-in-out infinite}
+  .hero .inner{position:relative;z-index:2}
+  .kicker{display:inline-block;background:#fff;border:2px solid #ffe08a;color:#c98a00;
+    font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:7px 16px;border-radius:999px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+  .hero h1{font-size:2.9rem;font-weight:700;line-height:1.05;margin-bottom:14px}
+  .hero h1 .a{color:var(--red)}.hero h1 .b{color:var(--blue)}.hero h1 .c{color:var(--green)}
+  .hero p{font-size:1.12rem;color:var(--muted);max-width:54ch;margin:0 auto;font-weight:600}
+  .agechips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .agechips span{background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem;
+    box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:8px}
+  @media(max-width:600px){.hero h1{font-size:2.1rem}}
+
+  /* ---------- SECTION TITLES ---------- */
+  section{padding:30px 0}
+  .sec-head{text-align:center;margin-bottom:26px}
+  .sec-head .tag{font-weight:800;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--purple)}
+  .sec-head h2{font-size:1.9rem;margin-top:6px}
+  .sec-head p{color:var(--muted);font-weight:600;max-width:60ch;margin:6px auto 0}
+
+  /* ---------- BIG IDEA STRIP ---------- */
+  .ideas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:760px){.ideas{grid-template-columns:repeat(2,1fr)}}
+  .idea{background:#fff;border-radius:20px;padding:20px 16px;text-align:center;box-shadow:var(--shadow-sm);
+    border:2px solid #f0f2f7;transition:transform .2s}
+  .idea:hover{transform:translateY(-4px) rotate(-1deg)}
+  .idea .emo{font-size:2rem;display:block;margin-bottom:6px}
+  .idea b{font-family:'Fredoka';font-size:1.05rem;display:block}
+  .idea small{color:var(--muted);font-weight:600;font-size:.82rem}
+
+  /* ---------- HOW / MATERIALS ---------- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .panel{background:#fff;border-radius:24px;padding:26px 28px;box-shadow:var(--shadow);border:2px solid #f0f2f7}
+  .panel h3{font-size:1.3rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .panel h3 .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;color:#fff}
+  .checks{list-style:none;display:grid;gap:9px}
+  .checks li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.96rem}
+  .checks li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:7px;background:#e6f9ef;color:var(--green);
+    display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:2px}
+  .tips{list-style:none;display:grid;gap:11px}
+  .tips li{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:.95rem}
+  .tips li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:#7a5a00;
+    display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:.85rem}
+
+  /* ---------- PLAYGROUND (interactive) ---------- */
+  .play{background:linear-gradient(150deg,#fff,#fbfdff);border:2px dashed #cfe0ff;border-radius:26px;
+    padding:26px;box-shadow:var(--shadow)}
+  .play .ph{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .play .ph .pill{background:var(--blue);color:#fff;font-weight:800;font-size:.68rem;letter-spacing:.1em;
+    text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .play h3{font-size:1.35rem}
+  .play .desc{color:var(--muted);font-weight:600;margin-bottom:16px}
+  .play-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:820px){.play-grid{grid-template-columns:1fr}}
+  .demo{background:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow-sm);border:2px solid #f0f2f7}
+  .demo .dt{font-family:'Fredoka';font-weight:600;font-size:1.05rem;margin-bottom:4px}
+  .demo .dd{color:var(--muted);font-weight:600;font-size:.85rem;margin-bottom:12px}
+
+  .btn{font-family:'Fredoka';font-weight:600;border:none;border-radius:14px;padding:11px 18px;font-size:.95rem;
+    cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 4px 0 rgba(43,45,66,.12);transition:transform .12s,filter .15s}
+  .btn:hover{filter:brightness(1.05)}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(43,45,66,.12)}
+  .btn.ghost{background:#fff;color:var(--ink);border:2px solid #e6eaf2;box-shadow:0 3px 0 rgba(43,45,66,.06)}
+  .btn.red{background:var(--red)}.btn.green{background:var(--green)}.btn.purple{background:var(--purple)}.btn.yellow{background:var(--yellow);color:#7a5a00}
+
+  /* counting demo */
+  #countStage{position:relative;height:180px;background:#0e1430;border-radius:16px;overflow:hidden;cursor:pointer;
+    background-image:radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,.5),transparent),radial-gradient(2px 2px at 70% 60%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 50% 80%,rgba(255,255,255,.4),transparent)}
+  .cdot{position:absolute;border-radius:50%;transform:translate(-50%,-50%);animation:popdot .4s cubic-bezier(.2,.9,.3,1.4) both;
+    box-shadow:0 0 14px rgba(255,255,255,.35)}
+  @keyframes popdot{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
+  .countbar{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+  .bignum{font-family:'Fredoka';font-weight:700;font-size:2.4rem;color:var(--blue);min-width:2ch;text-align:center}
+  .bignum.bump{animation:bump .3s ease}
+  @keyframes bump{50%{transform:scale(1.3)}}
+  .numword{font-weight:800;color:var(--muted);font-size:.9rem}
+
+  /* pattern demo */
+  #patternTrain{display:flex;gap:8px;flex-wrap:wrap;min-height:56px;background:#f6f8fc;border-radius:14px;padding:12px;align-items:center}
+  #patternTrain .empty{color:#b6bdca;font-weight:700;font-size:.9rem}
+  .ptok{width:40px;height:40px;flex:none;animation:slidein .3s ease both;display:grid;place-items:center}
+  @keyframes slidein{from{opacity:0;transform:translateX(-12px) scale(.6)}to{opacity:1;transform:none}}
+  .pal{display:flex;gap:8px;margin:12px 0}
+  .palbtn{width:48px;height:48px;border-radius:14px;border:none;cursor:pointer;display:grid;place-items:center;
+    box-shadow:0 4px 0 rgba(43,45,66,.12);transition:transform .12s}
+  .palbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(43,45,66,.12)}
+
+  /* symmetry demo */
+  #symWrap{position:relative;border-radius:16px;overflow:hidden;background:#fff;border:2px solid #eef1f7}
+  #symCanvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+  #symWrap .midline{position:absolute;top:0;bottom:0;left:50%;width:2px;background:repeating-linear-gradient(180deg,#cfd6e4,#cfd6e4 6px,transparent 6px,transparent 12px)}
+  #symWrap4{position:relative;border-radius:16px;overflow:hidden;background:#fff;border:2px solid #eef1f7}
+  #symCanvas4{display:block;width:100%;touch-action:none;cursor:crosshair}
+  #symWrap4 .midline{position:absolute;top:0;bottom:0;left:50%;width:2px;background:repeating-linear-gradient(180deg,#cfd6e4,#cfd6e4 6px,transparent 6px,transparent 12px)}
+  #symWrap4 .midline-h{position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,#cfd6e4,#cfd6e4 6px,transparent 6px,transparent 12px)}
+  #symWrap5{position:relative;border-radius:16px;overflow:hidden;border:2px solid #eef1f7;background:#fff;
+    background-image:repeating-radial-gradient(circle at 50% 50%,#eef2fb 0,#eef2fb 1px,transparent 1px,transparent 38px)}
+  #symCanvas5{display:block;width:100%;touch-action:none;cursor:crosshair}
+  #symWrap5 .center-dot,#symWrap6 .center-dot{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#cfd6e4;
+    transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(207,214,228,.3)}
+  #symWrap6{position:relative;border-radius:16px;overflow:hidden;border:2px solid #eef1f7;background:#fff;
+    background-image:repeating-linear-gradient(45deg,#eef2fb 0,#eef2fb 1px,transparent 1px,transparent 40px),repeating-linear-gradient(-45deg,#eef2fb 0,#eef2fb 1px,transparent 1px,transparent 40px)}
+  #symCanvas6{display:block;width:100%;touch-action:none;cursor:crosshair}
+  #symWrap7{position:relative;border-radius:16px;overflow:hidden;border:2px solid #eef1f7;background:#fff;
+    background-image:repeating-radial-gradient(circle at 50% 50%,#fbf3e6 0,#fbf3e6 1px,transparent 1px,transparent 44px)}
+  #symCanvas7{display:block;width:100%;touch-action:none;cursor:crosshair}
+  #symWrap7 .center-dot{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#cfd6e4;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(207,214,228,.3)}
+  .swatches{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+  .sw,.sw4,.sw5,.sw6,.sw7{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #e6eaf2;cursor:pointer;transition:transform .12s}
+  .sw:hover,.sw4:hover,.sw5:hover,.sw6:hover,.sw7:hover{transform:scale(1.12)}
+  .sw.active,.sw4.active,.sw5.active,.sw6.active,.sw7.active{transform:scale(1.28);box-shadow:0 0 0 3px var(--ink)}
+
+  /* ---------- EXERCISE CARDS ---------- */
+  .stations{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.stations{grid-template-columns:1fr}}
+  .station{background:#fff;border-radius:24px;box-shadow:var(--shadow);border:2px solid #f0f2f7;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .2s}
+  .station:hover{transform:translateY(-5px)}
+  .station .banner{padding:18px 22px;color:#fff;position:relative;overflow:hidden}
+  .station .banner .icon{font-size:2.2rem;position:absolute;right:18px;top:50%;transform:translateY(-50%);opacity:.9}
+  .station .num{font-family:'Fredoka';font-weight:700;font-size:.8rem;opacity:.85;letter-spacing:.1em}
+  .station .banner h3{font-size:1.35rem;margin-top:2px;max-width:14ch}
+  .station .concept{display:inline-block;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 11px;
+    font-weight:800;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+  .station .body{padding:20px 22px;flex:1;display:flex;flex-direction:column;gap:14px}
+  .station .meta{display:flex;gap:14px;font-weight:700;font-size:.8rem;color:var(--muted)}
+  .station .meta b{color:var(--ink)}
+  .steps{list-style:none;counter-reset:s;display:grid;gap:9px}
+  .steps li{counter-increment:s;display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:.93rem}
+  .steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:#eef2ff;color:var(--blue);
+    display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:.82rem}
+  .hidden-math{background:#f6fbf4;border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:10px 14px;
+    font-weight:600;font-size:.86rem}
+  .hidden-math b{color:var(--green)}
+  .ptip{background:#fff6e6;border-left:4px solid var(--yellow);border-radius:0 12px 12px 0;padding:10px 14px;
+    font-weight:600;font-size:.86rem}
+  .ptip b{color:#c98a00}
+
+  /* ---------- VOCAB ---------- */
+  .vocab{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .word{background:#fff;border-radius:14px;padding:10px 16px;font-family:'Fredoka';font-weight:600;font-size:1rem;
+    box-shadow:var(--shadow-sm);border:2px solid #f0f2f7}
+  .word small{display:block;font-family:'Nunito';font-weight:600;color:var(--muted);font-size:.74rem}
+
+  footer{text-align:center;padding:40px 22px 56px;color:var(--muted);font-weight:700}
+  footer .heart{color:var(--red)}
+  footer .demo-note{margin-top:8px;font-size:.82rem;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <svg class="shape" style="left:6%;top:30px;width:54px;animation-delay:.2s" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#ff5d6c"/></svg>
+  <svg class="shape" style="left:84%;top:18px;width:60px;animation-delay:1s" viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="16" fill="#4d8dff"/></svg>
+  <svg class="shape" style="left:14%;top:150px;width:46px;animation-delay:.6s" viewBox="0 0 100 100"><polygon points="50,8 92,90 8,90" fill="#ffd23f"/></svg>
+  <svg class="shape" style="left:80%;top:160px;width:50px;animation-delay:1.4s" viewBox="0 0 100 100"><polygon points="50,5 61,39 97,39 68,61 79,95 50,74 21,95 32,61 3,39 39,39" fill="#3ec98a"/></svg>
+  <div class="inner wrap">
+    <span class="kicker">A Math + Art Workshop · Ages 3+</span>
+    <h1>Little Mathematician's<br><span class="a">Art</span> <span class="b">Studio</span> <span class="c">🎨</span></h1>
+    <p>Six playful, hands-on art projects that secretly teach counting, patterns, shapes, and symmetry — designed for curious little hands.</p>
+    <div class="agechips">
+      <span>🧒 Built for 3½-year-olds</span>
+      <span>⏱️ 10–15 min each</span>
+      <span>🖐️ Hands-on &amp; messy-friendly</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- BIG IDEAS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">The Big Idea</div>
+        <h2>Math is hiding inside the art</h2>
+        <p>At this age, "math" isn't worksheets — it's noticing, sorting, counting, and spotting patterns. Every project below grows one of these four superpowers.</p>
+      </div>
+      <div class="ideas">
+        <div class="idea"><span class="emo">🔢</span><b>Counting</b><small>One dot, two dots, three!</small></div>
+        <div class="idea"><span class="emo">🔁</span><b>Patterns</b><small>What comes next?</small></div>
+        <div class="idea"><span class="emo">🔷</span><b>Shapes</b><small>Round, pointy, square</small></div>
+        <div class="idea"><span class="emo">🦋</span><b>Symmetry</b><small>The same on both sides</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW + MATERIALS -->
+  <section>
+    <div class="wrap two">
+      <div class="panel">
+        <h3><span class="ic" style="background:var(--yellow);color:#7a5a00">🧰</span> Studio supply box</h3>
+        <ul class="checks">
+          <li>Washable paint, finger paints &amp; chunky crayons</li>
+          <li>Big paper, paper plates &amp; cardboard scraps</li>
+          <li>Sponges, corks, or cut potatoes for stamping</li>
+          <li>Pom-poms, buttons, pasta &amp; stickers (counting bits)</li>
+          <li>Pre-cut shapes: circles, squares, triangles</li>
+          <li>Glue stick &amp; kid-safe scissors (adult helps)</li>
+          <li>A wipe-clean mat or old tablecloth 😄</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><span class="ic" style="background:var(--green)">🌟</span> How to run the workshop</h3>
+        <ul class="tips">
+          <li><span class="n">1</span><div><b>Follow his lead.</b> 10–15 minutes is plenty. If he's into it, keep going; if not, stop and try later.</div></li>
+          <li><span class="n">2</span><div><b>Talk out loud.</b> Narrate the math: "One… two… <i>three</i> red dots!" Words matter more than worksheets.</div></li>
+          <li><span class="n">3</span><div><b>Process over product.</b> A blobby mess full of counting is a win. Don't fix his art.</div></li>
+          <li><span class="n">4</span><div><b>Ask, don't tell.</b> "Which is bigger?" "What comes next?" Let him guess — even wrong guesses build thinking.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PLAYGROUND -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">Try It Together</div>
+        <h2>Play with the math right here ✨</h2>
+        <p>Sit with your little one and tap along. These on-screen toys preview three of the projects below.</p>
+      </div>
+      <div class="play">
+        <div class="ph"><span class="pill">Interactive</span></div>
+        <div class="play-grid">
+          <!-- counting -->
+          <div class="demo">
+            <div class="dt">🔢 Tap the night sky to count stars</div>
+            <div class="dd">Each tap adds a glowing star and counts up. One-to-one counting!</div>
+            <div id="countStage"></div>
+            <div class="countbar">
+              <div><span class="bignum" id="countNum">0</span> <span class="numword" id="countWord">tap to start</span></div>
+              <button class="btn ghost" id="countClear">Clear sky</button>
+            </div>
+          </div>
+          <!-- pattern -->
+          <div class="demo">
+            <div class="dt">🔁 Build a repeating pattern train</div>
+            <div class="dd">Tap shapes to make a pattern — red, blue, red, blue… what comes next?</div>
+            <div id="patternTrain"><span class="empty">Your pattern train appears here →</span></div>
+            <div class="pal">
+              <button class="palbtn" style="background:var(--red)" data-shape="circle" data-color="#ff5d6c"></button>
+              <button class="palbtn" style="background:var(--blue)" data-shape="square" data-color="#4d8dff"></button>
+              <button class="palbtn" style="background:var(--green)" data-shape="triangle" data-color="#3ec98a"></button>
+              <button class="palbtn" style="background:var(--yellow)" data-shape="star" data-color="#ffd23f"></button>
+            </div>
+            <button class="btn ghost" id="patternClear">Clear train</button>
+          </div>
+          <!-- symmetry -->
+          <div class="demo" style="grid-column:1/-1">
+            <div class="dt">🦋 Paint a symmetrical butterfly</div>
+            <div class="dd">Draw on the left — watch it mirror to the right, exactly the same. That's symmetry!</div>
+            <div id="symWrap"><canvas id="symCanvas" width="760" height="240"></canvas><div class="midline"></div></div>
+            <div class="swatches">
+              <span style="font-weight:800;font-size:.82rem;color:var(--muted)">Paint:</span>
+              <span class="sw active" style="background:#ff5d6c" data-c="#ff5d6c"></span>
+              <span class="sw" style="background:#4d8dff" data-c="#4d8dff"></span>
+              <span class="sw" style="background:#3ec98a" data-c="#3ec98a"></span>
+              <span class="sw" style="background:#ffd23f" data-c="#ffd23f"></span>
+              <span class="sw" style="background:#9b6cff" data-c="#9b6cff"></span>
+              <button class="btn ghost" id="symClear" style="margin-left:auto;padding:8px 14px;font-size:.85rem">Wipe wings</button>
+            </div>
+          </div>
+          <!-- four-quadrant kaleidoscope -->
+          <div class="demo" style="grid-column:1/-1">
+            <div class="dt">❄️ Paint a four-way kaleidoscope</div>
+            <div class="dd">Now draw in one corner — it mirrors into <b>all four</b> corners at once, like a snowflake! Symmetry going two ways: left↔right <i>and</i> top↔bottom.</div>
+            <div id="symWrap4"><canvas id="symCanvas4" width="760" height="460"></canvas><div class="midline"></div><div class="midline-h"></div></div>
+            <div class="swatches">
+              <span style="font-weight:800;font-size:.82rem;color:var(--muted)">Paint:</span>
+              <span class="sw4 active" style="background:#9b6cff" data-c="#9b6cff"></span>
+              <span class="sw4" style="background:#ff5d6c" data-c="#ff5d6c"></span>
+              <span class="sw4" style="background:#4d8dff" data-c="#4d8dff"></span>
+              <span class="sw4" style="background:#3ec98a" data-c="#3ec98a"></span>
+              <span class="sw4" style="background:#ffd23f" data-c="#ffd23f"></span>
+              <button class="btn ghost" id="symClear4" style="margin-left:auto;padding:8px 14px;font-size:.85rem">Wipe canvas</button>
+            </div>
+          </div>
+          <!-- concentric circles -->
+          <div class="demo" style="grid-column:1/-1">
+            <div class="dt">🎯 Paint concentric circles</div>
+            <div class="dd">Draw near the middle for tiny circles, far out for big ones — every stroke becomes a full ring around the center dot. Round and round!</div>
+            <div id="symWrap5"><canvas id="symCanvas5" width="760" height="520"></canvas><div class="center-dot"></div></div>
+            <div class="swatches">
+              <span style="font-weight:800;font-size:.82rem;color:var(--muted)">Paint:</span>
+              <span class="sw5 active" style="background:#2bc4c9" data-c="#2bc4c9"></span>
+              <span class="sw5" style="background:#ff5d6c" data-c="#ff5d6c"></span>
+              <span class="sw5" style="background:#4d8dff" data-c="#4d8dff"></span>
+              <span class="sw5" style="background:#3ec98a" data-c="#3ec98a"></span>
+              <span class="sw5" style="background:#ffd23f" data-c="#ffd23f"></span>
+              <span class="sw5" style="background:#9b6cff" data-c="#9b6cff"></span>
+              <button class="btn ghost" id="symClear5" style="margin-left:auto;padding:8px 14px;font-size:.85rem">Wipe canvas</button>
+            </div>
+          </div>
+          <!-- concentric diamonds -->
+          <div class="demo" style="grid-column:1/-1">
+            <div class="dt">💎 Paint a diamond pattern</div>
+            <div class="dd">Just like the circles — but diamonds! Draw near the middle for little diamonds, far out for big ones. Each stroke makes a nested diamond around the center.</div>
+            <div id="symWrap6"><canvas id="symCanvas6" width="760" height="520"></canvas><div class="center-dot"></div></div>
+            <div class="swatches">
+              <span style="font-weight:800;font-size:.82rem;color:var(--muted)">Paint:</span>
+              <span class="sw6 active" style="background:#ff7eb6" data-c="#ff7eb6"></span>
+              <span class="sw6" style="background:#ff5d6c" data-c="#ff5d6c"></span>
+              <span class="sw6" style="background:#ffd23f" data-c="#ffd23f"></span>
+              <span class="sw6" style="background:#3ec98a" data-c="#3ec98a"></span>
+              <span class="sw6" style="background:#4d8dff" data-c="#4d8dff"></span>
+              <span class="sw6" style="background:#9b6cff" data-c="#9b6cff"></span>
+              <button class="btn ghost" id="symClear6" style="margin-left:auto;padding:8px 14px;font-size:.85rem">Wipe canvas</button>
+            </div>
+          </div>
+          <!-- concentric stars -->
+          <div class="demo" style="grid-column:1/-1">
+            <div class="dt">⭐ Paint a star pattern</div>
+            <div class="dd">Same magic, now with stars! Draw close to the middle for tiny stars, far out for giant ones — each stroke makes a five-pointed star around the center.</div>
+            <div id="symWrap7"><canvas id="symCanvas7" width="760" height="520"></canvas><div class="center-dot"></div></div>
+            <div class="swatches">
+              <span style="font-weight:800;font-size:.82rem;color:var(--muted)">Paint:</span>
+              <span class="sw7 active" style="background:#ffd23f" data-c="#ffd23f"></span>
+              <span class="sw7" style="background:#ff8a5b" data-c="#ff8a5b"></span>
+              <span class="sw7" style="background:#ff5d6c" data-c="#ff5d6c"></span>
+              <span class="sw7" style="background:#ff7eb6" data-c="#ff7eb6"></span>
+              <span class="sw7" style="background:#3ec98a" data-c="#3ec98a"></span>
+              <span class="sw7" style="background:#4d8dff" data-c="#4d8dff"></span>
+              <span class="sw7" style="background:#9b6cff" data-c="#9b6cff"></span>
+              <button class="btn ghost" id="symClear7" style="margin-left:auto;padding:8px 14px;font-size:.85rem">Wipe canvas</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXERCISE STATIONS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">The Projects</div>
+        <h2>Six studio stations 🎨</h2>
+        <p>Do them in any order. Each card has the steps, the hidden math, and a tip just for you.</p>
+      </div>
+      <div class="stations">
+
+        <!-- 1 -->
+        <div class="station">
+          <div class="banner" style="background:linear-gradient(135deg,#0e1430,#3a2a7a)">
+            <span class="icon">⭐</span>
+            <div class="num">PROJECT 1</div>
+            <h3>Counting Constellations</h3>
+            <span class="concept">Counting · 1-to-1</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>⏱️ <b>10 min</b></span><span>💪 <b>Easy</b></span><span>🎨 Dot painting</span></div>
+            <ol class="steps">
+              <li>Paint a dark blue or black sky on the paper. Let it dry a touch.</li>
+              <li>Dip a fingertip or cotton swab in white/yellow paint.</li>
+              <li>Press dots for stars — count each one out loud as you go.</li>
+              <li>Make little groups: "Here are <b>3</b> stars. Here are <b>2</b>." Connect them into a shape.</li>
+            </ol>
+            <div class="hidden-math"><b>Hidden math:</b> Touching each star once while saying one number = one-to-one correspondence, the root of all counting.</div>
+            <div class="ptip"><b>Your tip:</b> Stop at 5. Mastering 1–5 beats rushing to 20.</div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="station">
+          <div class="banner" style="background:linear-gradient(135deg,#ff5d6c,#ff8a5b)">
+            <span class="icon">🚂</span>
+            <div class="num">PROJECT 2</div>
+            <h3>Pattern Stamp Train</h3>
+            <span class="concept">Patterns · Sequencing</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>⏱️ <b>12 min</b></span><span>💪 <b>Easy</b></span><span>🎨 Stamping</span></div>
+            <ol class="steps">
+              <li>Pick two stamp colors — say red sponge &amp; blue cork.</li>
+              <li>Stamp a long line: red, blue, red, blue across the page.</li>
+              <li>Pause before each stamp: "What comes <b>next</b>?" Let him answer.</li>
+              <li>Level up to red-red-blue, or add a third color for ABC patterns.</li>
+            </ol>
+            <div class="hidden-math"><b>Hidden math:</b> Predicting "what comes next" is early algebra — recognizing and extending a rule.</div>
+            <div class="ptip"><b>Your tip:</b> Make a "mistake" on purpose so he can catch and fix it. Kids love being the teacher.</div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="station">
+          <div class="banner" style="background:linear-gradient(135deg,#4d8dff,#2bc4c9)">
+            <span class="icon">🤖</span>
+            <div class="num">PROJECT 3</div>
+            <h3>Shape Creatures</h3>
+            <span class="concept">Geometry · Shapes</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>⏱️ <b>15 min</b></span><span>💪 <b>Medium</b></span><span>🎨 Collage</span></div>
+            <ol class="steps">
+              <li>Lay out pre-cut circles, squares &amp; triangles.</li>
+              <li>Name each shape and trace its edges with a finger: "round… pointy."</li>
+              <li>Glue shapes into a creature — a triangle nose, circle eyes, square body.</li>
+              <li>Count the sides &amp; corners together: "A triangle has <b>3</b> corners!"</li>
+            </ol>
+            <div class="hidden-math"><b>Hidden math:</b> Sorting and naming shapes by their features builds geometric vocabulary and attribute-thinking.</div>
+            <div class="ptip"><b>Your tip:</b> Go on a "shape hunt" around the room afterward — windows are squares, plates are circles.</div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="station">
+          <div class="banner" style="background:linear-gradient(135deg,#9b6cff,#ff7eb6)">
+            <span class="icon">🦋</span>
+            <div class="num">PROJECT 4</div>
+            <h3>Mirror Butterflies</h3>
+            <span class="concept">Symmetry · Balance</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>⏱️ <b>10 min</b></span><span>💪 <b>Easy</b></span><span>🎨 Fold &amp; press</span></div>
+            <ol class="steps">
+              <li>Fold a paper in half, then open it flat.</li>
+              <li>Blob bright paint on <b>one</b> side only — dots, swirls, anything.</li>
+              <li>Fold and press, smoothing with flat hands. Slowly open it!</li>
+              <li>Marvel: "Look — the <b>same</b> on both sides!" Add a body to make a butterfly.</li>
+            </ol>
+            <div class="hidden-math"><b>Hidden math:</b> A fold line is a line of symmetry — both halves match. This is geometry &amp; spatial reasoning in disguise.</div>
+            <div class="ptip"><b>Your tip:</b> Try the on-screen butterfly painter above first, then do it with real paint.</div>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="station">
+          <div class="banner" style="background:linear-gradient(135deg,#3ec98a,#2bc4c9)">
+            <span class="icon">🐻</span>
+            <div class="num">PROJECT 5</div>
+            <h3>Big, Medium, Small</h3>
+            <span class="concept">Size · Ordering</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>⏱️ <b>12 min</b></span><span>💪 <b>Medium</b></span><span>🎨 Painting circles</span></div>
+            <ol class="steps">
+              <li>Paint three circles: one big, one medium, one small.</li>
+              <li>Line them up smallest → biggest, like a bear family.</li>
+              <li>Use the words a lot: "Papa is <b>biggest</b>, baby is <b>smallest</b>."</li>
+              <li>Mix them up and let him re-order them by size.</li>
+            </ol>
+            <div class="hidden-math"><b>Hidden math:</b> Ordering by size (seriation) and comparing "bigger/smaller" is the foundation of measurement.</div>
+            <div class="ptip"><b>Your tip:</b> Connect to real life — your shoe, his shoe, baby's shoe. Order them together.</div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="station">
+          <div class="banner" style="background:linear-gradient(135deg,#ffd23f,#ff8a5b);color:#5a3d00">
+            <span class="icon">🌈</span>
+            <div class="num">PROJECT 6</div>
+            <h3>Sorting Rainbow</h3>
+            <span class="concept">Sorting · Classifying</span>
+          </div>
+          <div class="body">
+            <div class="meta"><span>⏱️ <b>12 min</b></span><span>💪 <b>Easy</b></span><span>🎨 Gluing</span></div>
+            <ol class="steps">
+              <li>Draw big rainbow stripes as "homes" for each color.</li>
+              <li>Pour out mixed pom-poms or buttons.</li>
+              <li>Sort each one onto its matching color stripe.</li>
+              <li>Count how many live in each stripe: "Red has <b>4</b>!" Glue them down.</li>
+            </ol>
+            <div class="hidden-math"><b>Hidden math:</b> Grouping objects by a shared attribute (color) is classification — and counting each group adds data sense.</div>
+            <div class="ptip"><b>Your tip:</b> Ask "which color has the <i>most</i>?" to sneak in early comparing of quantities.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VOCAB -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tag">Bonus</div>
+        <h2>Talk like a little mathematician 🗣️</h2>
+        <p>Sprinkle these words into playtime. Hearing math language is how 3-year-olds learn it best.</p>
+      </div>
+      <div class="vocab">
+        <div class="word">More / Less <small>quantity</small></div>
+        <div class="word">Same / Different <small>matching</small></div>
+        <div class="word">Big / Small <small>size</small></div>
+        <div class="word">Round / Pointy <small>shape</small></div>
+        <div class="word">First / Next / Last <small>sequence</small></div>
+        <div class="word">One, Two, Three… <small>counting</small></div>
+        <div class="word">On top / Under <small>position</small></div>
+        <div class="word">Long / Short <small>length</small></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>Made with <span class="heart">♥</span> for one very curious 3½-year-old.</div>
+  <div class="demo-note">Little Mathematician's Art Studio · a printable, play-along workshop. Adult supervision required for paint &amp; scissors.</div>
+</footer>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+  const WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten',
+    'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+  const COLORS=['#ff5d6c','#ffd23f','#3ec98a','#4d8dff','#9b6cff','#ff7eb6','#2bc4c9','#ff8a5b'];
+
+  /* ---- COUNTING STARS ---- */
+  const stage=$('#countStage'); let count=0;
+  function setCount(n){
+    count=n; const num=$('#countNum'); num.textContent=n;
+    num.classList.remove('bump'); void num.offsetWidth; num.classList.add('bump');
+    $('#countWord').textContent = n===0 ? 'tap to start' : (WORDS[n]||n)+(n===1?' star':' stars');
+  }
+  stage.addEventListener('click',e=>{
+    if(count>=20) return;
+    const r=stage.getBoundingClientRect();
+    const x=e.clientX-r.left, y=e.clientY-r.top;
+    const d=document.createElement('div'); d.className='cdot';
+    const size=12+Math.random()*14;
+    d.style.cssText=`left:${x}px;top:${y}px;width:${size}px;height:${size}px;background:${COLORS[count%COLORS.length]}`;
+    stage.appendChild(d); setCount(count+1);
+  });
+  $('#countClear').addEventListener('click',()=>{stage.innerHTML='';setCount(0);});
+
+  /* ---- PATTERN TRAIN ---- */
+  const train=$('#patternTrain');
+  function shapeSVG(shape,color){
+    if(shape==='circle')return `<svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18" fill="${color}"/></svg>`;
+    if(shape==='square')return `<svg viewBox="0 0 40 40" width="40" height="40"><rect x="3" y="3" width="34" height="34" rx="7" fill="${color}"/></svg>`;
+    if(shape==='triangle')return `<svg viewBox="0 0 40 40" width="40" height="40"><polygon points="20,3 37,37 3,37" fill="${color}"/></svg>`;
+    return `<svg viewBox="0 0 40 40" width="40" height="40"><polygon points="20,2 25,15 39,15 27,24 32,38 20,29 8,38 13,24 1,15 15,15" fill="${color}"/></svg>`;
+  }
+  $$('.palbtn').forEach(b=>b.addEventListener('click',()=>{
+    const e=train.querySelector('.empty'); if(e)e.remove();
+    const t=document.createElement('span'); t.className='ptok';
+    t.innerHTML=shapeSVG(b.dataset.shape,b.dataset.color); train.appendChild(t);
+  }));
+  $('#patternClear').addEventListener('click',()=>{train.innerHTML='<span class="empty">Your pattern train appears here →</span>';});
+
+  /* ---- SYMMETRY PAINTER ---- */
+  const cv=$('#symCanvas'), ctx=cv.getContext('2d');
+  let painting=false, color='#ff5d6c';
+  $$('.sw').forEach(s=>s.addEventListener('click',()=>{
+    $$('.sw').forEach(x=>x.classList.remove('active')); s.classList.add('active'); color=s.dataset.c;
+  }));
+  function pos(e){
+    const r=cv.getBoundingClientRect(); const sx=cv.width/r.width, sy=cv.height/r.height;
+    const cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    const cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    return {x:cx*sx, y:cy*sy};
+  }
+  function blob(x,y){
+    const rad=9+Math.random()*5;
+    ctx.fillStyle=color;
+    ctx.beginPath(); ctx.arc(x,y,rad,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(cv.width-x,y,rad,0,7); ctx.fill(); // mirror
+  }
+  function draw(e){ if(!painting)return; e.preventDefault(); const p=pos(e); blob(p.x,p.y); }
+  cv.addEventListener('pointerdown',e=>{painting=true;draw(e);});
+  cv.addEventListener('pointermove',draw);
+  window.addEventListener('pointerup',()=>painting=false);
+  $('#symClear').addEventListener('click',()=>ctx.clearRect(0,0,cv.width,cv.height));
+
+  /* ---- FOUR-QUADRANT KALEIDOSCOPE ---- */
+  const cv4=$('#symCanvas4'), ctx4=cv4.getContext('2d');
+  let painting4=false, color4='#9b6cff';
+  $$('.sw4').forEach(s=>s.addEventListener('click',()=>{
+    $$('.sw4').forEach(x=>x.classList.remove('active')); s.classList.add('active'); color4=s.dataset.c;
+  }));
+  function pos4(e){
+    const r=cv4.getBoundingClientRect(); const sx=cv4.width/r.width, sy=cv4.height/r.height;
+    const cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    const cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    return {x:cx*sx, y:cy*sy};
+  }
+  function blob4(x,y){
+    const rad=9+Math.random()*5, W=cv4.width, H=cv4.height;
+    ctx4.fillStyle=color4;
+    [[x,y],[W-x,y],[x,H-y],[W-x,H-y]].forEach(p=>{ ctx4.beginPath(); ctx4.arc(p[0],p[1],rad,0,7); ctx4.fill(); });
+  }
+  function draw4(e){ if(!painting4)return; e.preventDefault(); const p=pos4(e); blob4(p.x,p.y); }
+  cv4.addEventListener('pointerdown',e=>{painting4=true;draw4(e);});
+  cv4.addEventListener('pointermove',draw4);
+  window.addEventListener('pointerup',()=>painting4=false);
+  $('#symClear4').addEventListener('click',()=>ctx4.clearRect(0,0,cv4.width,cv4.height));
+
+  /* ---- CONCENTRIC CIRCLES ---- */
+  const cv5=$('#symCanvas5'), ctx5=cv5.getContext('2d');
+  let painting5=false, color5='#2bc4c9';
+  $$('.sw5').forEach(s=>s.addEventListener('click',()=>{
+    $$('.sw5').forEach(x=>x.classList.remove('active')); s.classList.add('active'); color5=s.dataset.c;
+  }));
+  function pos5(e){
+    const r=cv5.getBoundingClientRect(); const sx=cv5.width/r.width, sy=cv5.height/r.height;
+    const cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    const cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    return {x:cx*sx, y:cy*sy};
+  }
+  function ring5(x,y){
+    const cx=cv5.width/2, cy=cv5.height/2;
+    const rr=Math.hypot(x-cx,y-cy);
+    const N=Math.max(10, Math.round(rr/5));      // more dabs for bigger rings = smooth circle
+    const rad=8+Math.random()*4;
+    ctx5.fillStyle=color5;
+    for(let i=0;i<N;i++){
+      const a=(i/N)*Math.PI*2;
+      ctx5.beginPath(); ctx5.arc(cx+rr*Math.cos(a), cy+rr*Math.sin(a), rad, 0, 7); ctx5.fill();
+    }
+  }
+  function draw5(e){ if(!painting5)return; e.preventDefault(); const p=pos5(e); ring5(p.x,p.y); }
+  cv5.addEventListener('pointerdown',e=>{painting5=true;draw5(e);});
+  cv5.addEventListener('pointermove',draw5);
+  window.addEventListener('pointerup',()=>painting5=false);
+  $('#symClear5').addEventListener('click',()=>ctx5.clearRect(0,0,cv5.width,cv5.height));
+
+  /* ---- CONCENTRIC DIAMONDS ---- */
+  const cv6=$('#symCanvas6'), ctx6=cv6.getContext('2d');
+  let painting6=false, color6='#ff7eb6';
+  $$('.sw6').forEach(s=>s.addEventListener('click',()=>{
+    $$('.sw6').forEach(x=>x.classList.remove('active')); s.classList.add('active'); color6=s.dataset.c;
+  }));
+  function pos6(e){
+    const r=cv6.getBoundingClientRect(); const sx=cv6.width/r.width, sy=cv6.height/r.height;
+    const cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    const cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    return {x:cx*sx, y:cy*sy};
+  }
+  function diamond6(x,y){
+    const cx=cv6.width/2, cy=cv6.height/2;
+    const m=Math.abs(x-cx)+Math.abs(y-cy);              // Manhattan distance = diamond "radius"
+    const verts=[[cx+m,cy],[cx,cy+m],[cx-m,cy],[cx,cy-m]];
+    const perEdge=Math.max(4, Math.round(m/6));
+    const rad=8+Math.random()*4;
+    ctx6.fillStyle=color6;
+    for(let e=0;e<4;e++){
+      const a=verts[e], b=verts[(e+1)%4];
+      for(let i=0;i<perEdge;i++){
+        const t=i/perEdge;
+        ctx6.beginPath(); ctx6.arc(a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, rad, 0, 7); ctx6.fill();
+      }
+    }
+  }
+  function draw6(e){ if(!painting6)return; e.preventDefault(); const p=pos6(e); diamond6(p.x,p.y); }
+  cv6.addEventListener('pointerdown',e=>{painting6=true;draw6(e);});
+  cv6.addEventListener('pointermove',draw6);
+  window.addEventListener('pointerup',()=>painting6=false);
+  $('#symClear6').addEventListener('click',()=>ctx6.clearRect(0,0,cv6.width,cv6.height));
+
+  /* ---- CONCENTRIC STARS ---- */
+  const cv7=$('#symCanvas7'), ctx7=cv7.getContext('2d');
+  let painting7=false, color7='#ffd23f';
+  $$('.sw7').forEach(s=>s.addEventListener('click',()=>{
+    $$('.sw7').forEach(x=>x.classList.remove('active')); s.classList.add('active'); color7=s.dataset.c;
+  }));
+  function pos7(e){
+    const r=cv7.getBoundingClientRect(); const sx=cv7.width/r.width, sy=cv7.height/r.height;
+    const cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    const cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    return {x:cx*sx, y:cy*sy};
+  }
+  function star7(x,y){
+    const cx=cv7.width/2, cy=cv7.height/2;
+    const R=Math.hypot(x-cx,y-cy);                       // outer radius = distance from center
+    const pts=5, inner=R*0.45, verts=[];
+    for(let i=0;i<pts*2;i++){
+      const rr=(i%2===0)?R:inner;
+      const a=-Math.PI/2 + i*Math.PI/pts;                // start pointing up
+      verts.push([cx+rr*Math.cos(a), cy+rr*Math.sin(a)]);
+    }
+    const perEdge=Math.max(3, Math.round(R/14));
+    const rad=8+Math.random()*4;
+    ctx7.fillStyle=color7;
+    for(let e=0;e<verts.length;e++){
+      const a=verts[e], b=verts[(e+1)%verts.length];
+      for(let i=0;i<perEdge;i++){
+        const t=i/perEdge;
+        ctx7.beginPath(); ctx7.arc(a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, rad, 0, 7); ctx7.fill();
+      }
+    }
+  }
+  function draw7(e){ if(!painting7)return; e.preventDefault(); const p=pos7(e); star7(p.x,p.y); }
+  cv7.addEventListener('pointerdown',e=>{painting7=true;draw7(e);});
+  cv7.addEventListener('pointermove',draw7);
+  window.addEventListener('pointerup',()=>painting7=false);
+  $('#symClear7').addEventListener('click',()=>ctx7.clearRect(0,0,cv7.width,cv7.height));
+})();
+</script>
+</body>
+</html>

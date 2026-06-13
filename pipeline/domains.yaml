@@ -25,9 +25,9 @@ domains:
     tags: [regulated, high-barrier, large-market]
     # State tracking (updated by orchestrator after each cycle)
     state:
-      current_stage: null  # null | discover | research | synthesize | score | complete
-      last_run: null       # ISO 8601 timestamp of last orchestrator run for this domain
-      run_count: 0         # Total number of orchestrator cycles for this domain
+      current_stage: discover  # null | discover | research | synthesize | score | complete
+      last_run: "2026-04-22T20:25:00Z"  # ISO 8601 timestamp of last orchestrator run for this domain
+      run_count: 1         # Total number of orchestrator cycles for this domain
       last_error: null     # Error message from last failed stage, null if clean
 
   - name: developer-tools
@@ -79,3 +79,24 @@ domains:
       last_run: null
       run_count: 0
       last_error: null
+
+  - name: kink-bdsm
+    priority: 1
+    enabled: true
+    tags: [adult, underserved, stigmatized, community-driven, low-barrier]
+    state:
+      current_stage: synthesize
+      last_run: "2026-04-22T21:50:00Z"
+      run_count: 3
+      last_error: null
+
+  - name: sustainable-homestead
+    priority: 1
+    enabled: true
+    tags: [real-estate, agriculture, intentional-community, off-grid, cooperative, high-capital]
+    state:
+      current_stage: score
+      last_run: "2026-05-23T16:47:00Z"
+      run_count: 1
+      last_error: null
+      notes: "User-provided opportunity premise. Skipped DISCOVER. Completed RESEARCH (7 dossiers, avg confidence 0.74) → SYNTHESIZE → SCORE in one cycle. Adjutant proposal 551df918-5c11-41b7-b0fc-342f7fd7cea5. Note: score_proposal MCP returned 'Auto-develop is not enabled for this project' — Adjutant integration limit, not a project blocker."

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2244 Baptist Branch Rd — Environmental Risk, In Context</title>
+<style>
+  :root{
+    --ink:#1c2620;
+    --ink-soft:#48584f;
+    --paper:#f6f3ec;
+    --card:#fffdf8;
+    --line:#e3ddd0;
+    --forest:#2f6b4f;
+    --forest-deep:#1f4736;
+    --amber:#c8852a;
+    --amber-soft:#f5e9d4;
+    --rust:#b04a37;
+    --rust-deep:#7e2f20;
+    --rust-soft:#f6e2dc;
+    --teal:#2b7d7a;
+    --teal-soft:#dcefee;
+    --green-ok:#3a9d6e;
+    --shadow:0 1px 2px rgba(28,38,32,.06),0 8px 28px rgba(28,38,32,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{background:linear-gradient(155deg,var(--forest-deep),var(--forest) 68%,#3f8160);
+    color:#f4f1e8;padding:54px 0 48px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;
+    background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%)}
+  .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#a8d6bf;font-weight:600;margin-bottom:14px}
+  header h1{font-size:2.1rem;line-height:1.15;font-weight:700;max-width:24ch}
+  header .sub{margin-top:14px;font-size:1.05rem;color:#d6e6dc;max-width:64ch}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;padding:6px 14px;font-size:.82rem;color:#eef5ef}
+
+  /* Verdict */
+  .verdict{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    margin:-30px auto 0;padding:26px 28px;position:relative;z-index:2;border-top:4px solid var(--forest)}
+  .verdict .tag{display:inline-block;background:var(--amber-soft);color:#7a4d12;font-size:.72rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:12px}
+  .verdict h2{font-size:1.32rem;margin-bottom:8px;letter-spacing:-.01em}
+  .verdict p{color:var(--ink-soft);max-width:80ch}
+  .verdict p+p{margin-top:10px}
+
+  /* Spectrum */
+  .spectrum-wrap{margin:30px 0 6px}
+  .spectrum{position:relative;height:18px;border-radius:999px;
+    background:linear-gradient(90deg,#3a9d6e 0%,#7bb36a 24%,#e0b94a 52%,#d07d3f 76%,#9e3320 100%);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.15)}
+  .baseline{position:absolute;top:-5px;height:28px;border-radius:6px;
+    background:rgba(31,71,54,.10);border:1px dashed rgba(31,71,54,.45)}
+  .baseline .blab{position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+    font-size:.66rem;font-weight:700;color:var(--forest-deep);white-space:nowrap}
+  .property{position:absolute;top:36px;height:14px;border-radius:7px;
+    background:linear-gradient(90deg,rgba(58,157,110,.85),rgba(200,133,42,.85));
+    border:1px solid rgba(28,38,32,.25)}
+  .property .plab{position:absolute;top:18px;left:50%;transform:translateX(-50%);
+    font-size:.66rem;font-weight:700;color:var(--ink);white-space:nowrap}
+  .aspir{position:absolute;top:-8px;height:34px;width:3px;background:var(--ink);border-radius:3px;
+    box-shadow:0 0 0 3px var(--card)}
+  .spectrum-labels{display:flex;justify-content:space-between;margin-top:78px;
+    font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .spectrum-labels .ok{color:var(--green-ok)}
+  .spectrum-labels .bad{color:var(--rust)}
+  .spectrum-note{margin-top:18px;font-size:.9rem;color:var(--ink-soft);max-width:84ch}
+  .spectrum-note strong{color:var(--ink)}
+
+  section{padding:46px 0 8px}
+  .kicker{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);font-weight:700;margin-bottom:8px}
+  h2.title{font-size:1.5rem;margin-bottom:6px;letter-spacing:-.01em}
+  .lead{color:var(--ink-soft);max-width:80ch;margin-bottom:24px}
+
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+  .card h3{font-size:1.02rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .card p{font-size:.92rem;color:var(--ink-soft)}
+  .card .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .stat{font-size:1.9rem;font-weight:800;color:var(--forest-deep);line-height:1;margin-bottom:6px}
+  .stat small{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+
+  /* PFAS feature (proportionate) */
+  .pfas{background:linear-gradient(160deg,#fff,#f7efe2);border:1px solid #ead9bd;border-radius:16px;
+    padding:26px 28px;box-shadow:var(--shadow)}
+  .pfas .badge{display:inline-block;background:var(--amber);color:#fff;font-size:.7rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:12px}
+  .pfas h3{font-size:1.2rem;margin-bottom:10px}
+  .pfas .why{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);margin-top:18px}
+  @media(max-width:760px){.pfas .why{grid-template-columns:1fr}}
+  .pfas .why div{background:rgba(255,255,255,.72);border:1px solid #ecdcc0;border-radius:10px;padding:14px 16px}
+  .pfas .why h4{font-size:.92rem;color:#7a4d12;margin-bottom:3px}
+  .pfas .why p{font-size:.86rem;color:#5a4d3a}
+
+  .ctable{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .ctable th,.ctable td{padding:13px 16px;text-align:left;font-size:.9rem;border-bottom:1px solid var(--line);vertical-align:top}
+  .ctable th{background:#eef0e9;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .ctable tr:last-child td{border-bottom:none}
+  .ctable td strong{color:var(--ink)}
+  .pill{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.04em}
+  .p-rad{background:var(--rust-soft);color:#8a2e1f}
+  .p-metal{background:var(--amber-soft);color:#7a4d12}
+  .p-chem{background:var(--teal-soft);color:#155f5c}
+
+  .risk{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .risk .head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:#eef0e9}
+  .risk .head h3{font-size:1.05rem}
+  .risk .ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:1rem;background:var(--forest);color:#fff}
+  .risk .body{padding:6px 20px 18px}
+  .row{padding:14px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .l{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+  .l.concern{color:var(--rust)}
+  .l.reality{color:var(--teal)}
+  .row p{font-size:.9rem;color:var(--ink-soft)}
+
+  .callout{border-radius:14px;padding:20px 22px;margin-top:8px;border:1px solid}
+  .callout.teal{background:var(--teal-soft);border-color:#bfe6e4}
+  .callout.amber{background:var(--amber-soft);border-color:#ecdab4}
+  .callout h3{font-size:1.05rem;margin-bottom:6px}
+  .callout p{font-size:.93rem;color:#33433c}
+
+  .checklist{display:grid;gap:12px}
+  .check{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .check .n{flex:none;width:28px;height:28px;border-radius:8px;background:var(--forest);color:#fff;
+    font-weight:700;display:grid;place-items:center;font-size:.85rem}
+  .check h4{font-size:.98rem;margin-bottom:2px}
+  .check p{font-size:.88rem;color:var(--ink-soft)}
+
+  footer{margin-top:48px;padding:30px 0 60px;border-top:1px solid var(--line);color:var(--ink-soft)}
+  footer h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);margin-bottom:12px}
+  footer ol{padding-left:20px;font-size:.82rem;line-height:1.9}
+  footer a{color:var(--forest-deep)}
+  .disclaimer{font-size:.78rem;color:#8a9089;margin-top:20px;font-style:italic;max-width:84ch}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Property Environmental Risk — In Context</div>
+    <h1>2244 Baptist Branch Rd: A Knowable Risk, Weighed Honestly</h1>
+    <p class="sub">A century of phosphate mining and an active chemical plant sit within ~10 miles of this land. That's real — but so is the fact that <strong>every property carries some environmental risk</strong>. This brief maps what's here, sets it against national baselines, and helps you decide with eyes open rather than walk away on reflex.</p>
+    <div class="meta-row">
+      <span class="chip">📍 Mt. Pleasant, Maury County, TN 38474</span>
+      <span class="chip">🏭 Active Cytec/Solvay plant + legacy phosphate complex within ~10 mi</span>
+      <span class="chip">🗓 Updated June 2026</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="verdict">
+    <span class="tag">Bottom line</span>
+    <h2>A manageable, testable risk profile — not a red flag, not a clean bill. Resolve the unknowns, then weigh it like any property.</h2>
+    <p>"No meaningful long-term health risk to the land or its people" is the right thing to aim for — but it's an <strong>aspiration, not a pass/fail line any real property clears.</strong> The honest comparison isn't this property versus a risk-free ideal; it's this property — where you've actually looked — versus alternatives whose risks you simply haven't measured yet. Radon sits under ~1 in 15 US homes in every state; PFAS turns up in roughly <strong>45% of US tap water</strong>. The relevant question is never "is there any risk?" but "is the risk here knowable, bounded, and acceptable relative to the next best option?"</p>
+    <p>On that test, this land scores reasonably. The dominant hazards — natural radon/radium and legacy heavy metals — are <strong>well-characterized, testable, and treatable</strong>, and the best local data (USGS, 20 Maury County wells) found radioactivity <strong>low and within legal limits</strong>. PFAS is the one genuinely open question, and it deserves a real answer — but it's a question you'd want answered <em>anywhere</em>, and a rural parcel starts with better odds than most suburbs. Verify the handful of unknowns below; if they come back clean or treatable, this is a sound buy, not a gamble.</p>
+
+    <div class="spectrum-wrap">
+      <div class="spectrum">
+        <div class="aspir" style="left:3%"></div>
+        <span style="position:absolute;left:3%;top:-30px;transform:translateX(-50%);font-size:.64rem;font-weight:700;color:var(--ink);white-space:nowrap">ASPIRATION: ~ZERO</span>
+        <div class="baseline" style="left:30%;width:34%"><span class="blab">Typical US property sits here</span></div>
+        <div class="property" style="left:18%;width:46%"><span class="plab">This property's likely range, after diligence</span></div>
+      </div>
+      <div class="spectrum-labels">
+        <span class="ok">◀ Lower risk</span>
+        <span class="bad">Higher / irreversible risk ▶</span>
+      </div>
+      <p class="spectrum-note">No property lives at the aspiration line — that's the point. A <strong>typical US home</strong> already carries baseline radon, trace PFAS, and other exposures. This property's realistic range (after testing) <strong>overlaps the normal band</strong>: it lands lower if the well tests clean and treatable, higher only if PFAS or on-parcel contamination shows up. Diligence narrows that bar to a point — and most of the bar is in ordinary territory.</p>
+    </div>
+  </div>
+</div>
+
+<!-- EVERY PLACE HAS RISKS -->
+<section id="context">
+  <div class="wrap">
+    <div class="kicker">Perspective · Every place has its risks</div>
+    <h2 class="title">This isn't unique — it's just measured</h2>
+    <p class="lead">The unsettling part of finding chemical ponds on a map is that you <em>saw</em> them. Most buyers never look. Here's the national backdrop that puts this property's profile in proportion.</p>
+    <div class="grid g3">
+      <div class="card"><div class="stat">~45%<small> of US tap water</small></div><h3>PFAS is nearly everywhere</h3><p>A 2023 USGS study estimates at least 45% of US tap water contains PFAS — ~75% in urban areas, ~25% rural. A country parcel like this <em>starts ahead</em> of most suburban homes.</p></div>
+      <div class="card"><div class="stat">1 in 15<small> US homes</small></div><h3>Radon is universal</h3><p>Elevated radon is found in every state and is the #2 cause of lung cancer. It's standard to test and cheaply mitigate — wherever you live, not just here.</p></div>
+      <div class="card"><div class="stat">Regulated<small> &amp; monitored</small></div><h3>This site is watched</h3><p>The active plant runs under an NPDES permit with TDEC oversight and a state-ordered PFAS investigation. Visibility and accountability beat the unknown, unmonitored risks elsewhere.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEMISTRY -->
+<section id="chemistry">
+  <div class="wrap">
+    <div class="kicker">What's actually here</div>
+    <h2 class="title">The contaminants, and where each lands</h2>
+    <p class="lead">Four signatures from a century of phosphate work and one active plant. Three are old, knowable, and treatable; one (PFAS) is the open question worth resolving.</p>
+    <table class="ctable">
+      <thead><tr><th>Source</th><th>Key constituents</th><th>Type</th><th>Practical read</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Brown-rock ore &amp; tailings</strong></td><td>Arsenic, lead, mercury, cadmium, beryllium, manganese, vanadium, selenium</td><td><span class="pill p-metal">Heavy metals</span></td><td>Localized to mined ground; a soil/water test settles it for this parcel. Treatable.</td></tr>
+        <tr><td><strong>Phosphate rock (natural)</strong></td><td>Uranium-238 series, radium-226, radon-222, polonium-210</td><td><span class="pill p-rad">Radioactive</span></td><td>Largely natural to the limestone — present region-wide. Radon mitigation is routine and cheap.</td></tr>
+        <tr><td><strong>Slag &amp; phosphogypsum</strong></td><td>Calcium silicate/sulfate + radium-226, cadmium, fluoride (~1%)</td><td><span class="pill p-rad">Radioactive</span> <span class="pill p-chem">Fluoride</span></td><td>Matters mainly if it was dumped or used as fill on the parcel — a records/Phase-I check confirms.</td></tr>
+        <tr><td><strong>Active-plant process &amp; discharge</strong></td><td>Surfactants, acrylamide monomers, ammonia/nitrate, possible PFAS</td><td><span class="pill p-chem">Process</span> <span class="pill p-metal">PFAS?</span></td><td>The one open item. Treated &amp; permitted discharge; PFAS use acknowledged, outfalls being sampled.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PFAS proportionate -->
+<section id="pfas">
+  <div class="wrap">
+    <div class="kicker">The open question</div>
+    <h2 class="title">PFAS — worth a clear answer, not a panic</h2>
+    <p class="lead">PFAS deserves respect: it persists, it accumulates, and its health-based goal is zero. But it's also the most common drinking-water contaminant in America. The right move is to <strong>measure it here</strong> — the same diligence you'd want on any property — and decide on facts.</p>
+    <div class="pfas">
+      <span class="badge">Open · being measured</span>
+      <h3>The Cytec/Solvay plant is unverified, not condemned.</h3>
+      <p style="color:var(--ink-soft);font-size:.95rem">The facility (7910 Mt Joy Rd) makes sulfosuccinate surfactants and acrylamide monomers. Its own review found no <em>historical</em> PFAS production but flagged a couple of in-use materials meeting EPA's PFAS definition — and the state has required outfall sampling. That's an open question moving toward an answer, not a proven plume. And remember the backdrop: PFAS shows up in ~45% of US tap water regardless, so a single panel on this well tells you where you actually stand versus the national average.</p>
+      <div class="why">
+        <div><h4>Why take it seriously</h4><p>It's persistent and bioaccumulative, with links to certain cancers and developmental effects — so you confirm it rather than assume.</p></div>
+        <div><h4>Why not to over-weight it</h4><p>It's nationally ubiquitous, the source here is monitored, and rural wells average lower than urban supplies.</p></div>
+        <div><h4>It's measurable</h4><p>A certified PFAS panel on the well (~$300–600) converts the unknown into a number you can compare to the 4 ppt limit.</p></div>
+        <div><h4>It's addressable</h4><p>If present at low levels, point-of-use treatment (RO / specialized media) reliably brings drinking water well under the limit.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISK MAPPING -->
+<section id="risk">
+  <div class="wrap">
+    <div class="kicker">Risk mapping</div>
+    <h2 class="title">The three pathways — concern and counterweight</h2>
+    <p class="lead">Both columns are true at once. That's why the answer is "verify," not "assume" — in either direction.</p>
+    <div class="grid g3">
+      <div class="risk">
+        <div class="head"><span class="ico">💧</span><h3>Groundwater</h3></div>
+        <div class="body">
+          <div class="row"><div class="l concern">The concern</div><p>Karst limestone moves water fast and unpredictably; a plume from the complex could travel.</p></div>
+          <div class="row"><div class="l reality">The counterweight</div><p>USGS found local radionuclides low and within limits; the parcel may sit upgradient, and surface flow generally drains toward creeks, not across 10 miles to you.</p></div>
+        </div>
+      </div>
+      <div class="risk">
+        <div class="head"><span class="ico">🌾</span><h3>Agriculture &amp; soil</h3></div>
+        <div class="body">
+          <div class="row"><div class="l concern">The concern</div><p>Legacy dust spread Pb/As/Cd; a homestead concentrates exposure through food and forage.</p></div>
+          <div class="row"><div class="l reality">The counterweight</div><p>Impacts are highly localized to mined parcels; un-mined ground here may be clean and phosphate-fertile. One soil panel settles it definitively.</p></div>
+        </div>
+      </div>
+      <div class="risk">
+        <div class="head"><span class="ico">🚰</span><h3>Well water</h3></div>
+        <div class="body">
+          <div class="row"><div class="l concern">The concern</div><p>Private wells are unregulated; natural radon/radium plus the PFAS question land on whoever drinks it.</p></div>
+          <div class="row"><div class="l reality">The counterweight</div><p>All of it is testable up front, and radon/metals are cheaply treatable. You'd test a well anywhere rural — here you simply know what to look for.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout teal" style="margin-top:24px"><h3>The balanced read</h3><p>Strip away the alarm of <em>seeing</em> the ponds and this is a normal rural-property due-diligence problem with an unusually clear target list. The serious-but-manageable hazards dominate; the one irreversible hazard (PFAS) is measurable and, at typical levels, treatable. Knowing exactly what to test for is an advantage most buyers never get.</p></div>
+    <div class="callout amber" style="margin-top:16px"><h3>Where to hold the line</h3><p>Balance isn't blindness. If the well shows PFAS meaningfully above the limit, or on-parcel slag/fill turns up, the calculus shifts and the alternatives become the smarter play. Aim high — just judge the actual numbers, not the map.</p></div>
+  </div>
+</section>
+
+<!-- DILIGENCE -->
+<section id="diligence">
+  <div class="wrap">
+    <div class="kicker">Decision framework</div>
+    <h2 class="title">Verify, then weigh — a proportionate checklist</h2>
+    <p class="lead">Each step turns an unknown into a fact for less than the cost of a home inspection. Make findings a purchase contingency, then decide on the numbers.</p>
+    <div class="checklist">
+      <div class="check"><span class="n">1</span><div><h4>Full well panel + PFAS</h4><p>Gross alpha, radium, radon, uranium, arsenic, lead, cadmium, fluoride, manganese, nitrate, bacteria — plus a certified PFAS panel. (~$400–800 total.) Compare PFAS to the 4 ppt limit, not to zero-panic.</p></div></div>
+      <div class="check"><span class="n">2</span><div><h4>Soil screen on use areas</h4><p>Test garden/pasture/orchard zones for lead, arsenic, cadmium. Clean here clears the agricultural pathway.</p></div></div>
+      <div class="check"><span class="n">3</span><div><h4>Indoor radon test</h4><p>A $15–30 kit. Routine everywhere; mitigation is inexpensive if needed.</p></div></div>
+      <div class="check"><span class="n">4</span><div><h4>Phase I ESA &amp; mining history</h4><p>Confirm the parcel was never mined, processed on, or used for slag/gypsum fill, and check flow direction relative to the complex.</p></div></div>
+      <div class="check"><span class="n">5</span><div><h4>Ask for the plant's outfall results</h4><p>The TDEC-required PFAS sampling adds real-world context on what's actually leaving the site.</p></div></div>
+      <div class="check"><span class="n">6</span><div><h4>Weigh against alternatives — proportionately</h4><p>If results are clean or treatable, this is a strong buy. If a serious, irreversible exceedance shows up, lean on the fact that you have other options. Either way, you're deciding on data.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h4>Sources</h4>
+    <ol>
+      <li><a href="https://www.usgs.gov/news/national-news-release/study-finds-least-45-nations-tap-water-has-one-or-more-types-pfas">USGS — At least 45% of US tap water contains PFAS (2023)</a></li>
+      <li><a href="https://www.epa.gov/radon/health-risk-radon">US EPA — Health Risk of Radon (≈1 in 15 homes; #2 cause of lung cancer)</a></li>
+      <li><a href="https://www.epa.gov/system/files/documents/2024-04/pfas-npdwr_fact-sheet_general_4.9.24v1.pdf">US EPA — PFAS Drinking Water Regulation (MCL 4 ppt; MCLG 0)</a></li>
+      <li><a href="https://www.mountpleasantwaterworks.com/your_water/water/pfas.php">Mount Pleasant Water Works — PFAS in Drinking Water</a></li>
+      <li><a href="https://www.tn.gov/environment/policy/pfas.html">TDEC — PFAS program &amp; statewide testing</a></li>
+      <li><a href="https://www.usgs.gov/publications/water-quality-well-construction-and-ground-water-level-data-investigation">USGS — Radionuclides in ground water, Hickman &amp; Maury counties (1989)</a></li>
+      <li><a href="https://tennesseeencyclopedia.net/entries/phosphate-mining-and-industry/">Tennessee Encyclopedia — Phosphate Mining and Industry</a></li>
+      <li><a href="https://brothermartin.wordpress.com/2010/09/12/short-term-gain-long-term-pain-mt-pleasant-tennessee/">Deep Green Perspective — "Short-Term Gain, Long-Term Pain: Mt. Pleasant, TN"</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Phosphogypsum">Phosphogypsum — composition &amp; regulation (Wikipedia)</a></li>
+      <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10505820/">"Forever chemicals: the persistent effects of PFAS on human health"</a></li>
+      <li><a href="https://www.redfin.com/TN/Mount-Pleasant/2244-Baptist-Branch-Rd-38474/home/109609619">Property listing — 2244 Baptist Branch Rd (location reference)</a></li>
+    </ol>
+    <p class="disclaimer">Informational only — not legal, environmental-engineering, or real-estate advice. National baselines (PFAS ~45% of tap water; radon ~1 in 15 homes) are used for context and do not represent measurements at this specific property. The favorable radionuclide data is from a 1989 USGS survey and predates PFAS monitoring. We could not visually confirm which specific ponds were observed. Before purchase, commission a licensed environmental professional (Phase I ESA) and accredited-lab well, soil, radon, and PFAS testing, and weigh the results proportionately against comparable available land.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,3544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroVillage — Incubator Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #FBF7F0;
+  --bg-card:   #FFFFFF;
+  --bg-deep:   #1F2A1A;
+  --bg-paper:  #F4EFE0;
+  --ink:       #161611;
+  --ink-soft:  #4A4A40;
+  --ink-mute:  #807870;
+  --rule:      #D4CDB8;
+  --rule-soft: #E5DECC;
+  --forest:    #2D4A24;
+  --forest-2:  #5C7A4F;
+  --forest-3:  #8FAE7F;
+  --clay:      #B85C38;
+  --clay-soft: #D08868;
+  --gold:      #C9A961;
+  --danger:    #A03A2C;
+  --warn:      #C97B2B;
+  --good:      #4A7C3E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  font-feature-settings: 'kern', 'liga';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.serif { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; }
+
+/* ───── Masthead ───── */
+.masthead { border-bottom: 1px solid var(--rule); }
+.masthead-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.brand { color: var(--forest); font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 16px; letter-spacing: 0; text-transform: none; font-weight: 500;}
+.masthead-meta { display: flex; gap: 24px; align-items: center; }
+.score-badge {
+  background: var(--forest);
+  color: var(--bg);
+  padding: 6px 10px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+}
+
+/* ───── Hero ───── */
+.hero {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 88px 32px 56px;
+}
+.hero-kicker {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--clay);
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--forest);
+}
+.hero-dek {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  font-weight: 300;
+  margin-bottom: 40px;
+  font-style: italic;
+  max-width: 720px;
+}
+.byline {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+.byline strong { color: var(--ink); font-weight: 600; }
+
+/* ───── Lede ───── */
+.lede-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+}
+.lede {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.lede::first-letter {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 86px;
+  font-weight: 600;
+  float: left;
+  line-height: 0.85;
+  padding: 6px 14px 0 0;
+  color: var(--forest);
+}
+
+/* ───── Stats ───── */
+.stats {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.stat {
+  background: var(--bg);
+  padding: 28px 24px;
+}
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.stat-value {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.stat-value.forest { color: var(--forest); }
+.stat-value.clay { color: var(--clay); }
+.stat-unit {
+  font-size: 13px;
+  color: var(--ink-mute);
+  line-height: 1.3;
+}
+
+/* ───── Sections ───── */
+section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 64px 32px;
+  border-top: 1px solid var(--rule);
+}
+section.narrow { max-width: 760px; }
+.section-kicker {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--clay);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 24px;
+  max-width: 760px;
+}
+.section-intro {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+
+/* ───── Three-column blocks ───── */
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+  margin-top: 28px;
+}
+.col {
+  border-left: 3px solid var(--forest);
+  padding-left: 20px;
+}
+.col-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--forest);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.col h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.col p {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ───── Chart cards ───── */
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  padding: 36px;
+  margin: 28px 0;
+}
+.chart-card.dark {
+  background: var(--bg-deep);
+  color: var(--bg-paper);
+  border: none;
+}
+.chart-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.chart-card.dark .chart-title { color: var(--bg-paper); }
+.chart-subtitle {
+  font-size: 13px;
+  color: var(--ink-mute);
+  margin-bottom: 28px;
+}
+.chart-card.dark .chart-subtitle { color: #B5B0A0; }
+.chart-note {
+  font-size: 13px;
+  color: var(--ink-mute);
+  margin-top: 20px;
+  font-style: italic;
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 14px;
+}
+
+/* ───── Tables ───── */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  margin: 16px 0;
+}
+table.data th {
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 700;
+  padding: 14px 16px 10px;
+  border-bottom: 2px solid var(--ink);
+}
+table.data th.num,
+table.data td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+table.data td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--ink);
+}
+table.data tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--ink);
+  border-bottom: none;
+  background: var(--bg-paper);
+}
+table.data .lbl { color: var(--ink-soft); }
+table.data .accent { color: var(--forest); font-weight: 600; }
+
+/* ───── TN vs TX comparison ───── */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin: 28px 0;
+}
+.compare-side {
+  background: var(--bg);
+  padding: 36px 32px;
+  position: relative;
+}
+.compare-side.winner {
+  background: var(--bg-paper);
+}
+.compare-side.winner::after {
+  content: 'PREFERRED';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  background: var(--forest);
+  color: white;
+  padding: 5px 10px;
+  font-weight: 700;
+}
+.compare-flag {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 4px;
+  line-height: 1;
+}
+.compare-loc {
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-bottom: 28px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+.compare-pts {
+  list-style: none;
+}
+.compare-pts li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+.compare-pts li:last-child { border-bottom: none; }
+.compare-pts .lbl { color: var(--ink-soft); flex: 1; }
+.compare-pts .val { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.compare-pts .val.win { color: var(--forest); }
+.compare-pts .val.lose { color: var(--clay); }
+
+/* ───── Risk cards ───── */
+.risks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+.risk {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  padding: 24px;
+  border-top: 4px solid var(--rule);
+}
+.risk.high { border-top-color: var(--danger); }
+.risk.med  { border-top-color: var(--warn); }
+.risk.low  { border-top-color: var(--good); }
+.risk-sev {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.risk.high .risk-sev { color: var(--danger); }
+.risk.med  .risk-sev { color: var(--warn); }
+.risk.low  .risk-sev { color: var(--good); }
+.risk-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+.risk-desc {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+.risk-mit {
+  font-size: 13px;
+  color: var(--ink);
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-soft);
+  line-height: 1.5;
+}
+.risk-mit-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--ink-mute);
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+/* ───── Pullquote ───── */
+.pullquote {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.3;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--forest);
+  padding: 36px 0 28px;
+  border-top: 4px solid var(--forest);
+  border-bottom: 1px solid var(--rule);
+  margin: 36px 0;
+  max-width: 760px;
+}
+.pullquote-attr {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-top: 16px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+/* ───── Verdict block ───── */
+.verdict {
+  background: var(--bg-deep);
+  color: var(--bg-paper);
+  padding: 64px 48px;
+  margin: 48px 0 0;
+}
+.verdict-label {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.verdict-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 600;
+  line-height: 1.08;
+  margin-bottom: 24px;
+  letter-spacing: -0.015em;
+}
+.verdict-body {
+  font-size: 17px;
+  line-height: 1.65;
+  color: #DAD3C0;
+  max-width: 720px;
+}
+.verdict-body strong { color: var(--bg-paper); }
+
+/* ───── Timeline ───── */
+.timeline {
+  display: grid;
+  gap: 14px;
+  margin-top: 32px;
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.tl-row:last-child { border-bottom: none; }
+.tl-mo {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--clay);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tl-content h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.tl-content p { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+.tl-gate {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--clay);
+  background: var(--bg-paper);
+  padding: 3px 8px;
+}
+
+/* ───── Footer ───── */
+footer {
+  max-width: 1080px;
+  margin: 64px auto 0;
+  padding: 56px 32px 80px;
+  border-top: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--ink-mute);
+  line-height: 1.75;
+}
+footer h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 18px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+footer ul { list-style: none; }
+footer li { padding: 3px 0; }
+footer code { font-family: 'JetBrains Mono', 'Menlo', monospace; font-size: 11.5px; color: var(--forest); }
+
+/* ───── Donut (CSS) ───── */
+.donut-wrap {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+@media (max-width: 720px) {
+  .donut-wrap { grid-template-columns: 1fr; justify-items: center; }
+}
+.donut {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  position: relative;
+}
+.donut::after {
+  content: '';
+  position: absolute;
+  inset: 30%;
+  background: var(--bg-card);
+  border-radius: 50%;
+}
+.donut-center {
+  position: absolute;
+  inset: 30%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.donut-center .big {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--forest);
+  line-height: 1;
+}
+.donut-center .lbl {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--ink-mute);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+.legend { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.legend-row {
+  display: grid;
+  grid-template-columns: 14px 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.legend-row:last-child { border-bottom: none; }
+.legend-swatch { width: 14px; height: 14px; border-radius: 2px; }
+.legend-name { color: var(--ink); }
+.legend-pct { color: var(--ink-mute); font-variant-numeric: tabular-nums; font-size: 13px; }
+.legend-val { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 64px; text-align: right; }
+
+/* ───── Diverging bars (per-family flow) ───── */
+.flow {
+  display: grid;
+  gap: 20px;
+  margin-top: 12px;
+}
+.flow-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 90px;
+  gap: 14px;
+  align-items: center;
+  font-size: 13.5px;
+}
+.flow-label { color: var(--ink-soft); }
+.flow-bar-track {
+  height: 22px;
+  background: var(--bg-paper);
+  position: relative;
+  overflow: hidden;
+}
+.flow-bar {
+  height: 100%;
+  background: var(--clay);
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 12px;
+  color: white;
+  font-weight: 600;
+}
+.flow-bar.save { background: var(--forest); }
+.flow-val { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.flow-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  margin-top: 28px;
+  border: 1px solid var(--rule);
+}
+.flow-tot {
+  background: var(--bg);
+  padding: 20px;
+  text-align: center;
+}
+.flow-tot.highlight { background: var(--bg-paper); }
+.flow-tot .lbl {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--ink-mute);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.flow-tot .val {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.flow-tot.highlight .val { color: var(--forest); font-size: 32px; }
+
+/* ───── Stacked financing bar ───── */
+.stack-bar {
+  height: 60px;
+  display: flex;
+  width: 100%;
+  border: 1px solid var(--rule);
+}
+.stack-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 0.04em;
+  padding: 0 8px;
+}
+.stack-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-mute);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───── Grouped vertical bars TN vs TX ───── */
+.grouped-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin-top: 16px;
+}
+.grp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.grp-bars {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  height: 200px;
+}
+.grp-bar {
+  width: 36px;
+  background: var(--forest);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 4px;
+  position: relative;
+}
+.grp-bar.tx { background: var(--clay); }
+.grp-val {
+  position: absolute;
+  top: -22px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.grp-flag {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: white;
+  font-weight: 700;
+}
+.grp-cat {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.grp-legend {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+  justify-content: center;
+  font-size: 13px;
+}
+.grp-legend-item { display: flex; align-items: center; gap: 8px; }
+.grp-legend-swatch { width: 14px; height: 14px; }
+
+/* ───── Radar (SVG) ───── */
+.radar-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+@media (max-width: 720px) {
+  .radar-wrap { grid-template-columns: 1fr; }
+}
+.radar-svg { width: 100%; height: auto; max-width: 420px; display: block; margin: 0 auto; }
+.score-table {
+  display: grid;
+  gap: 14px;
+}
+.score-row {
+  display: grid;
+  grid-template-columns: 1fr 50px 1fr;
+  gap: 14px;
+  align-items: center;
+  font-size: 14px;
+}
+.score-row .name { color: var(--ink); font-weight: 500; }
+.score-row .num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--forest);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.score-bar-track {
+  height: 6px;
+  background: var(--bg-paper);
+  position: relative;
+}
+.score-bar-fill {
+  height: 100%;
+  background: var(--forest);
+}
+
+/* ───── Misc ───── */
+.notch { color: var(--clay); font-weight: 700; }
+.muted { color: var(--ink-mute); }
+
+/* ───── Line chart (10-yr wealth) ───── */
+.line-chart { width: 100%; height: auto; }
+.line-chart .grid { stroke: #E5DECC; stroke-width: 0.5; }
+.line-chart .axis { stroke: #807870; stroke-width: 0.8; }
+.line-chart .label { font-family: 'Inter', sans-serif; font-size: 9px; fill: #807870; font-weight: 600; letter-spacing: 0.06em; }
+.line-chart .y-label { font-family: 'Inter', sans-serif; font-size: 8.5px; fill: #807870; font-variant-numeric: tabular-nums; }
+.line-chart .line-a { stroke: var(--forest); stroke-width: 2.2; fill: none; }
+.line-chart .line-b { stroke: var(--clay); stroke-width: 2.2; fill: none; stroke-dasharray: 5 3; }
+.line-chart .pt-a { fill: var(--forest); }
+.line-chart .pt-b { fill: var(--clay); }
+.line-chart .area-a { fill: var(--forest); fill-opacity: 0.08; }
+.line-legend { display: flex; gap: 28px; margin-top: 16px; font-size: 13px; flex-wrap: wrap; }
+.line-legend-item { display: flex; align-items: center; gap: 10px; }
+.line-legend-swatch { width: 28px; height: 3px; }
+.line-legend-swatch.dashed { background: repeating-linear-gradient(90deg, var(--clay) 0 5px, transparent 5px 8px); }
+
+/* ───── P&L stacked bars ───── */
+.pl-chart {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  align-items: end;
+  margin-top: 16px;
+  min-height: 280px;
+}
+.pl-col { display: flex; flex-direction: column; align-items: center; }
+.pl-stack { width: 56px; display: flex; flex-direction: column; align-items: stretch; }
+.pl-seg { color: white; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.pl-seg.rev { background: var(--forest); }
+.pl-seg.cogs { background: var(--forest-2); }
+.pl-seg.opex { background: var(--clay-soft); }
+.pl-seg.debt { background: var(--clay); }
+.pl-noi { font-family: 'Fraunces', Georgia, serif; font-size: 18px; font-weight: 600; color: var(--forest); margin-top: 12px; font-variant-numeric: tabular-nums; }
+.pl-noi.neg { color: var(--clay); }
+.pl-year { margin-top: 8px; font-size: 11px; letter-spacing: 0.12em; color: var(--ink-mute); font-weight: 700; text-transform: uppercase; }
+.pl-legend { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule-soft); font-size: 13px; }
+.pl-legend-item { display: flex; align-items: center; gap: 8px; }
+.pl-legend-swatch { width: 14px; height: 14px; }
+
+/* ───── Capital-call timeline ───── */
+.cc-timeline {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  margin-top: 16px;
+  align-items: end;
+  min-height: 200px;
+}
+.cc-q { display: flex; flex-direction: column; align-items: center; }
+.cc-bar {
+  width: 100%;
+  background: var(--forest);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6px;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+.cc-bar.equity { background: var(--forest); }
+.cc-bar.debt   { background: var(--forest-2); }
+.cc-bar.sponsor{ background: var(--gold); color: var(--ink); }
+.cc-bar.member { background: var(--clay-soft); }
+.cc-bar.indiv  { background: var(--clay); }
+.cc-q-label {
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+.cc-q-amt {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───── Enterprise budget rows ───── */
+.ent-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 90px 70px;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 13.5px;
+}
+.ent-row:last-child { border-bottom: none; }
+.ent-name { color: var(--ink); font-weight: 600; }
+.ent-bar-wrap {
+  position: relative;
+  height: 22px;
+  background: var(--bg-paper);
+}
+.ent-bar-rev {
+  position: absolute;
+  inset: 0;
+  background: var(--forest-3);
+}
+.ent-bar-net {
+  position: absolute;
+  inset: 0;
+  background: var(--forest);
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 11px;
+  color: white;
+  font-weight: 600;
+}
+.ent-pct { font-variant-numeric: tabular-nums; text-align: right; font-size: 12px; color: var(--ink-mute); }
+.ent-net { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; color: var(--ink); }
+
+/* ───── Sensitivity scenarios ───── */
+.scenarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.scen {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  padding: 22px;
+  border-left: 4px solid var(--clay);
+}
+.scen.high { border-left-color: var(--danger); }
+.scen.med  { border-left-color: var(--warn); }
+.scen.steady { border-left-color: var(--forest); }
+.scen-mult {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--clay);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.scen.high .scen-mult { color: var(--danger); }
+.scen.med .scen-mult { color: var(--warn); }
+.scen.steady .scen-mult { color: var(--forest); }
+.scen-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.scen-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
+/* ───── County scorecard ───── */
+table.scorecard {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 16px 0;
+}
+table.scorecard th {
+  text-align: center;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 700;
+  padding: 10px 4px;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+table.scorecard th:first-child,
+table.scorecard td:first-child { text-align: left; }
+table.scorecard td {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--rule-soft);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+table.scorecard td.name { font-weight: 600; color: var(--ink); }
+table.scorecard td.total { font-weight: 700; font-family: 'Fraunces', Georgia, serif; font-size: 17px; color: var(--forest); }
+table.scorecard .top { background: var(--bg-paper); }
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rule);
+}
+.dot.s5 { background: var(--forest); }
+.dot.s4 { background: var(--forest-2); }
+.dot.s3 { background: var(--forest-3); }
+.dot.s2 { background: var(--clay-soft); }
+.dot.s1 { background: var(--clay); }
+
+/* ───── Securities matrix ───── */
+.legal-callout {
+  background: var(--bg-paper);
+  border-left: 4px solid var(--clay);
+  padding: 24px 28px;
+  margin: 24px 0;
+}
+.legal-callout h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.legal-callout p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+.legal-callout .test {
+  font-family: 'JetBrains Mono', 'Menlo', monospace;
+  font-size: 12px;
+  background: var(--bg);
+  padding: 2px 6px;
+  color: var(--forest);
+  border-radius: 2px;
+}
+
+/* ───── Money split ───── */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 24px;
+}
+@media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
+
+/* ───── Recruitment funnel ───── */
+.funnel { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; }
+.funnel-row {
+  display: grid;
+  grid-template-columns: 240px 1fr 100px;
+  align-items: center;
+  gap: 14px;
+}
+.funnel-bar-track {
+  height: 34px;
+  background: var(--bg-paper);
+  position: relative;
+}
+.funnel-bar {
+  height: 100%;
+  background: var(--forest);
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  font-size: 11px;
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.funnel-row.bypass .funnel-bar { background: var(--gold); color: var(--ink); }
+.funnel-row.final .funnel-bar { background: var(--clay); }
+.funnel-stage { font-size: 13.5px; color: var(--ink); font-weight: 500; }
+.funnel-count {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--forest);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.funnel-row.bypass .funnel-count { color: var(--clay); }
+
+/* ───── Channel mix ───── */
+.channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.channel {
+  border: 1px solid var(--rule);
+  padding: 20px;
+  background: var(--bg-card);
+  border-top: 4px solid var(--forest);
+}
+.channel-pct {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--forest);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.channel-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.channel-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+
+/* ───── Vetting stage cards ───── */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+.stage {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  padding: 24px 22px 22px;
+  position: relative;
+}
+.stage-num {
+  position: absolute;
+  top: -14px;
+  left: 22px;
+  background: var(--forest);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Fraunces', Georgia, serif;
+}
+.stage-time {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--clay);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.stage-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.stage-body { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+.stage-pass {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 11px;
+  color: var(--ink-mute);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.stage-pass strong { color: var(--forest); font-weight: 700; }
+
+/* ───── Requirements grid ───── */
+.reqs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 24px;
+}
+.req-col { background: var(--bg); padding: 26px 24px; }
+.req-col.must { background: var(--bg-paper); }
+.req-col-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.req-col.must .req-col-label { color: var(--danger); }
+.req-col.strong .req-col-label { color: var(--clay); }
+.req-col.soft .req-col-label { color: var(--forest); }
+.req-col h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.req-list { list-style: none; padding: 0; }
+.req-list li {
+  padding: 9px 0 9px 18px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  position: relative;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.req-list li:last-child { border-bottom: none; }
+.req-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.req-col.must .req-list li::before { background: var(--danger); }
+.req-col.strong .req-list li::before { background: var(--clay); }
+.req-col.soft .req-list li::before { background: var(--forest); }
+
+/* ───── Hours bar chart ───── */
+.hours-chart { margin-top: 8px; }
+.hours-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 90px;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.hours-row:last-child { border-bottom: none; }
+.hours-row.total {
+  padding-top: 18px;
+  margin-top: 6px;
+  border-top: 2px solid var(--ink);
+  border-bottom: none;
+}
+.hours-name { font-size: 13.5px; color: var(--ink); }
+.hours-row.total .hours-name { font-weight: 700; }
+.hours-bar-track { height: 22px; background: var(--bg-paper); position: relative; }
+.hours-bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 11px;
+  color: white;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.hours-bar.founder { background: var(--forest); }
+.hours-bar.member { background: var(--forest-2); }
+.hours-bar.candidate { background: var(--clay); }
+.hours-bar.legal { background: var(--gold); color: var(--ink); }
+.hours-bar.total-bar { background: var(--bg-deep); }
+.hours-val { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; font-size: 14px; }
+.hours-row.total .hours-val { font-family: 'Fraunces', Georgia, serif; font-size: 20px; color: var(--forest); }
+
+/* ═════════ MOBILE RESPONSIVE PASS ═════════ */
+
+@media (max-width: 900px) {
+  /* Tablet: ease back on padding */
+  section { padding: 56px 24px; }
+  .hero { padding: 64px 24px 48px; }
+  .stats { padding: 0 24px 64px; }
+  footer { padding: 48px 24px 64px; }
+  .masthead-inner { padding: 16px 24px; }
+  .lede-wrap { padding: 20px 24px 56px; }
+}
+
+@media (max-width: 720px) {
+  /* Phone — major layout */
+  body { font-size: 16px; }
+  section { padding: 44px 20px; }
+  section.narrow { padding: 44px 20px; }
+  .hero { padding: 48px 20px 36px; }
+  .stats { padding: 0 20px 48px; }
+  .lede-wrap { padding: 16px 20px 44px; }
+  .masthead-inner { padding: 14px 20px; gap: 12px; flex-wrap: wrap; }
+  .masthead-meta { gap: 12px; }
+  footer { padding: 36px 20px 56px; }
+
+  /* Hero scale-down */
+  .hero h1 { font-size: 38px; line-height: 1.02; }
+  .hero-dek { font-size: 17px; }
+  .hero-kicker { font-size: 11px; margin-bottom: 20px; }
+  .byline { gap: 14px; font-size: 11px; padding-top: 16px; }
+
+  /* Lede drop-cap smaller */
+  .lede { font-size: 19px; line-height: 1.55; }
+  .lede::first-letter { font-size: 60px; padding: 4px 10px 0 0; }
+
+  /* Section titles */
+  .section-title { font-size: 28px; margin-bottom: 16px; }
+  .section-intro { font-size: 16.5px; margin-bottom: 28px; }
+  .section-kicker { font-size: 10.5px; margin-bottom: 12px; }
+
+  /* Stats */
+  .stat { padding: 22px 18px; }
+  .stat-value { font-size: 28px; }
+  .stat-label { font-size: 10px; margin-bottom: 10px; }
+
+  /* Chart cards */
+  .chart-card { padding: 22px 18px; }
+  .chart-title { font-size: 18px; }
+  .chart-subtitle { font-size: 12px; margin-bottom: 18px; }
+  .chart-note { font-size: 12px; }
+
+  /* Compare side */
+  .compare { grid-template-columns: 1fr; }
+  .compare-side { padding: 26px 22px; }
+  .compare-side.winner::after { top: 14px; right: 14px; font-size: 9px; padding: 4px 8px; }
+  .compare-flag { font-size: 24px; }
+
+  /* Grouped bars TN vs TX — keep all 4 visible but shrink */
+  .grouped-bars { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grp-bar { width: 28px; }
+  .grp-val { font-size: 11px; top: -20px; }
+
+  /* Donut */
+  .donut-wrap { grid-template-columns: 1fr; gap: 28px; justify-items: center; }
+  .donut { width: 200px; height: 200px; }
+  .donut-center .big { font-size: 24px; }
+  .legend { width: 100%; }
+  .legend-row { grid-template-columns: 12px 1fr auto; gap: 10px; padding: 8px 0; }
+  .legend-row .legend-pct { display: none; }
+  .legend-name { font-size: 13px; line-height: 1.35; }
+  .legend-val { font-size: 13px; min-width: 56px; }
+
+  /* Flow chart (per-family) */
+  .flow-row { grid-template-columns: 96px 1fr 70px; font-size: 12px; gap: 8px; }
+  .flow-bar { font-size: 11px; padding-left: 6px; }
+  .flow-totals { grid-template-columns: 1fr; }
+  .flow-tot { padding: 16px; }
+  .flow-tot .val { font-size: 22px; }
+  .flow-tot.highlight .val { font-size: 26px; }
+
+  /* Pull quote */
+  .pullquote { font-size: 22px; padding: 24px 0 20px; margin: 24px 0; }
+
+  /* Verdict */
+  .verdict { padding: 36px 22px; }
+  .verdict-title { font-size: 24px; }
+  .verdict-body { font-size: 15.5px; }
+
+  /* Risk cards */
+  .risks { grid-template-columns: 1fr; gap: 14px; }
+  .risk { padding: 20px; }
+
+  /* Three-col blocks */
+  .three-col { grid-template-columns: 1fr; gap: 22px; }
+  .col { padding-left: 16px; }
+  .col-num { font-size: 30px; }
+
+  /* P&L chart */
+  .pl-chart { gap: 6px; min-height: 220px; padding-bottom: 4px; }
+  .pl-stack { width: 100%; max-width: 56px; }
+  .pl-noi { font-size: 13px; margin-top: 8px; }
+  .pl-year { font-size: 10px; }
+  .pl-seg { font-size: 9px; }
+  .pl-legend { gap: 14px; font-size: 12px; }
+
+  /* Capital-call timeline */
+  .cc-timeline { grid-template-columns: repeat(4, 1fr); row-gap: 22px; min-height: auto; }
+  .cc-q-amt { font-size: 13px; }
+  .cc-q-label { font-size: 9px; }
+  .cc-bar { font-size: 10px; padding-top: 4px; }
+
+  /* Enterprise rows */
+  .ent-row { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
+  .ent-row > :first-child { font-size: 13px; }
+  .ent-bar-wrap { height: 18px; }
+  .ent-bar-net { font-size: 10px; }
+  .ent-pct, .ent-net { text-align: left; font-size: 12px; }
+
+  /* Score radar */
+  .radar-wrap { grid-template-columns: 1fr; gap: 28px; }
+  .radar-svg { max-width: 320px; }
+  .score-row { grid-template-columns: 1fr 44px 1fr; gap: 10px; font-size: 13px; }
+  .score-row .num { font-size: 20px; }
+
+  /* Line chart */
+  .line-chart { font-size: 11px; }
+  .line-legend { gap: 16px; font-size: 12px; }
+
+  /* Timeline */
+  .tl-row { grid-template-columns: 1fr; gap: 6px; }
+  .tl-mo { font-size: 12px; }
+  .tl-content h4 { font-size: 16px; }
+  .tl-content p { font-size: 13px; }
+
+  /* Sensitivity scenarios */
+  .scenarios { grid-template-columns: 1fr; gap: 12px; }
+  .scen { padding: 18px; }
+  .scen-mult { font-size: 26px; }
+
+  /* Legal callout */
+  .legal-callout { padding: 20px 22px; }
+  .legal-callout h4 { font-size: 16px; }
+
+  /* WIDE TABLES — horizontal-scroll wrapper */
+  table.data, table.scorecard {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    width: 100%;
+    max-width: 100%;
+  }
+  table.data thead, table.data tbody, table.data tfoot,
+  table.scorecard thead, table.scorecard tbody {
+    display: table;
+    width: max-content;
+    min-width: 100%;
+  }
+  table.data th, table.data td,
+  table.scorecard th, table.scorecard td {
+    padding: 10px 10px;
+    font-size: 12.5px;
+    white-space: normal;
+  }
+  table.data th { font-size: 9.5px; }
+  table.scorecard th { font-size: 8.5px; padding: 8px 3px; }
+  table.scorecard td { padding: 8px 3px; font-size: 11px; }
+  table.scorecard td.total { font-size: 14px; }
+  /* Scroll-hint indicator */
+  table.data::after,
+  table.scorecard::after {
+    content: '';
+    display: block;
+    height: 1px;
+  }
+
+  /* Stacked financing bar — labels can disappear on tiny segments */
+  .stack-bar { height: 50px; flex-wrap: wrap; }
+  .stack-seg { font-size: 10px; padding: 0 4px; min-width: 0; }
+
+  /* Recruitment funnel */
+  .funnel-row { grid-template-columns: 1fr 90px; gap: 8px; grid-template-rows: auto auto; }
+  .funnel-stage { grid-column: 1; grid-row: 1; font-size: 13px; font-weight: 600; }
+  .funnel-count { grid-column: 2; grid-row: 1; text-align: right; font-size: 18px; }
+  .funnel-bar-track { grid-column: 1 / -1; grid-row: 2; height: 24px; }
+  .funnel-bar { font-size: 10px; }
+
+  /* Channels */
+  .channels { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .channel { padding: 16px; border-top-width: 3px; }
+  .channel-pct { font-size: 26px; }
+  .channel-name { font-size: 14px; }
+
+  /* Stages */
+  .stages { grid-template-columns: 1fr; gap: 18px; margin-top: 28px; }
+  .stage { padding: 22px 20px 20px; }
+  .stage-name { font-size: 16px; }
+
+  /* Requirements */
+  .reqs { grid-template-columns: 1fr; }
+  .req-col { padding: 22px 22px; }
+
+  /* Hours */
+  .hours-row { grid-template-columns: 130px 1fr 70px; gap: 10px; }
+  .hours-name { font-size: 12.5px; }
+  .hours-row.total .hours-val { font-size: 17px; }
+  .hours-val { font-size: 12.5px; }
+}
+
+@media (max-width: 480px) {
+  /* Very small phone */
+  .hero h1 { font-size: 32px; }
+  .hero-dek { font-size: 16px; }
+  .stat-value { font-size: 24px; }
+  .section-title { font-size: 24px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .grouped-bars { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grp-bar { width: 22px; }
+  .grp-cat { font-size: 10px; }
+  .donut { width: 170px; height: 170px; }
+  .donut-center .big { font-size: 20px; }
+  .pl-chart { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .pl-stack { max-width: 38px; }
+  .cc-timeline { grid-template-columns: repeat(2, 1fr); }
+  .verdict { padding: 28px 18px; }
+  .verdict-title { font-size: 22px; }
+  .compare-pts li { font-size: 12.5px; padding: 9px 0; gap: 6px; }
+  .flow-row { grid-template-columns: 84px 1fr 60px; font-size: 11.5px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ──────── MASTHEAD ──────── -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">The Incubator · Dossier</div>
+    <div class="masthead-meta">
+      <span>Issue · 2026.05.23 · Expanded Edition</span>
+      <span class="score-badge">SCORE 68 / 100</span>
+    </div>
+  </div>
+</header>
+
+<!-- ──────── HERO ──────── -->
+<div class="hero">
+  <div class="hero-kicker">Real Estate · Agriculture · Intentional Community</div>
+  <h1>The <em>twenty-four-family</em> question.</h1>
+  <p class="hero-dek">Can a hundred acres, a careful governance structure, and the right loan stack turn a homestead dream into a real, equity-bearing home for two-dozen households? A research-backed look at AgroVillage.</p>
+  <div class="byline">
+    <span><strong>Expanded Brief</strong></span>
+    <span>7 dossiers · 153 sources</span>
+    <span>Avg. confidence <strong>0.74</strong></span>
+    <span>20 sections · 8 charts</span>
+    <span>Domain · <strong>sustainable-homestead</strong></span>
+  </div>
+</div>
+
+<!-- ──────── LEDE ──────── -->
+<div class="lede-wrap">
+  <p class="lede">Twenty-four families. One hundred rural acres within an hour of Nashville or Austin. Shared land, shared microgrid, shared cluster septic, shared barn — and a working farm that produces between four and seven hundred thousand dollars of food a year. Each family holds fee-simple title to a sub-parcel, an equal undivided interest in the commons, and a vote in a sociocratic governance circle. The total project costs roughly <span class="notch">$8 to $11 million</span>. Per-family cash equity is between <span class="notch">$15,000 and $25,000</span>, plus a standard home mortgage. Steady-state housing comes in at <span class="notch">$28,000 to $37,000 a year</span> — offset by <span class="notch">$15,000 to $25,000 in food, energy, and childcare savings</span>. The economics work. The governance is the hard part.</p>
+</div>
+
+<!-- ──────── STATS ──────── -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-label">Families</div>
+      <div class="stat-value">24</div>
+      <div class="stat-unit">founding households</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Acres</div>
+      <div class="stat-value">100</div>
+      <div class="stat-unit">~60 platted + ~40 commons</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Project Cost</div>
+      <div class="stat-value forest">$8 – 11M</div>
+      <div class="stat-unit">total, all-in</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Cash Equity</div>
+      <div class="stat-value forest">$15 – 25K</div>
+      <div class="stat-unit">per family, one-time</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Annual Savings</div>
+      <div class="stat-value forest">$15 – 25K</div>
+      <div class="stat-unit">per family, mature ops</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Farm Revenue</div>
+      <div class="stat-value clay">$400 – 700K</div>
+      <div class="stat-unit">gross / yr at maturity</div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── WHY NOW ──────── -->
+<section class="narrow">
+  <div class="section-kicker">Part I · Why now</div>
+  <h2 class="section-title">Three curves are converging.</h2>
+  <p class="section-intro">The case for AgroVillage doesn't rest on a single trend. It rests on the unusual stacking of demand, supply, and capability — each of which is moving fast enough on its own to matter.</p>
+
+  <div class="three-col">
+    <div class="col">
+      <div class="col-num">44%</div>
+      <h3>The homestead surge</h3>
+      <p>Of U.S. families planned to grow food in 2025. Backyard chicken-keeping has doubled since 2020 to <strong>13.4M households</strong>. 68% of millennials say they want to "ditch the grid."</p>
+    </div>
+    <div class="col">
+      <div class="col-num">+670K</div>
+      <h3>The rural reversal</h3>
+      <p>Net rural in-migrants 2021–2024 — flows have flipped positive for the first time in a generation. Tennessee is a top-five inbound state; Austin metro absorbs Hill Country families monthly.</p>
+    </div>
+    <div class="col">
+      <div class="col-num">305</div>
+      <h3>The supply gap</h3>
+      <p>Cohousing communities in the U.S., plus ~200 agrihoods. None deliver true co-ownership of a working farm with a 24-family equity structure. The category exists. The product doesn't.</p>
+    </div>
+  </div>
+
+  <blockquote class="pullquote">
+    "Forty percent of self-identified homesteaders started in the last three years. The pool is large, growing, and currently has nowhere structurally honest to land."
+    <span class="pullquote-attr">— Social-sentiment dossier · confidence 0.74</span>
+  </blockquote>
+</section>
+
+<!-- ──────── WHAT IT IS ──────── -->
+<section>
+  <div class="section-kicker">Part II · The product</div>
+  <h2 class="section-title">What twenty-four families are actually buying.</h2>
+  <p class="section-intro">Four bundled goods, each with its own legal structure, financing path, and operational logic.</p>
+
+  <div class="three-col" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+    <div class="col">
+      <div class="col-num">1</div>
+      <h3>A home on a 2–4 acre lot</h3>
+      <p>Fee-simple title. Individual mortgage. Individual homestead exemption. Right-of-first-refusal back to the co-op on resale.</p>
+    </div>
+    <div class="col">
+      <div class="col-num">2</div>
+      <h3>An equal share of the commons</h3>
+      <p>~40 acres held by an LLC. Pasture, orchard, market garden, ponds, barns, community building, shop. One vote per household in a sociocratic circle.</p>
+    </div>
+    <div class="col">
+      <div class="col-num">3</div>
+      <h3>Shared utility-grade infrastructure</h3>
+      <p>Community solar + battery microgrid. Shared well or rainwater system. Engineered cluster septic. Internet backbone. Operated as a member-owned utility.</p>
+    </div>
+    <div class="col">
+      <div class="col-num">4</div>
+      <h3>A working farm</h3>
+      <p>Paid farm manager. Market garden + pastured livestock + orchard + dairy herd-share + apiary. Member CSA share. Surplus sold at farmers markets and direct-to-consumer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── PER-FAMILY ECONOMICS ──────── -->
+<section>
+  <div class="section-kicker">Part III · The money, per family</div>
+  <h2 class="section-title">The household ledger.</h2>
+  <p class="section-intro">A household pays a real mortgage. Drives a real car. Pays real co-op dues. What they don't pay — and that's where the model earns its keep — is most of their grocery, utility, and childcare bill.</p>
+
+  <!-- Diverging flow chart -->
+  <div class="chart-card">
+    <div class="chart-title">Annual housing cost vs. annual savings, per family</div>
+    <div class="chart-subtitle">Steady-state, year 3+. Mid-range Tennessee scenario.</div>
+
+    <!-- Costs -->
+    <div style="font-size: 11px; letter-spacing: 0.16em; color: var(--clay); font-weight: 700; margin-top: 8px; margin-bottom: 8px;">COSTS</div>
+    <div class="flow">
+      <div class="flow-row">
+        <div class="flow-label">Mortgage P&amp;I</div>
+        <div class="flow-bar-track"><div class="flow-bar" style="width: 87%;">$22,200</div></div>
+        <div class="flow-val">$22,200</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-label">Co-op dues</div>
+        <div class="flow-bar-track"><div class="flow-bar" style="width: 27%;">$7,000</div></div>
+        <div class="flow-val">$7,000</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-label">Insurance</div>
+        <div class="flow-bar-track"><div class="flow-bar" style="width: 9%;">$2,400</div></div>
+        <div class="flow-val">$2,400</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-label">Property tax</div>
+        <div class="flow-bar-track"><div class="flow-bar" style="width: 4%;">$1,000</div></div>
+        <div class="flow-val">$1,000</div>
+      </div>
+    </div>
+
+    <!-- Savings -->
+    <div style="font-size: 11px; letter-spacing: 0.16em; color: var(--forest); font-weight: 700; margin-top: 28px; margin-bottom: 8px;">SAVINGS</div>
+    <div class="flow">
+      <div class="flow-row">
+        <div class="flow-label">Food / CSA share</div>
+        <div class="flow-bar-track"><div class="flow-bar save" style="width: 35%;">$9,000</div></div>
+        <div class="flow-val">$9,000</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-label">Patronage div.</div>
+        <div class="flow-bar-track"><div class="flow-bar save" style="width: 17%;">$4,400</div></div>
+        <div class="flow-val">$4,400</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-label">Childcare swap</div>
+        <div class="flow-bar-track"><div class="flow-bar save" style="width: 14%;">$3,500</div></div>
+        <div class="flow-val">$3,500</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-label">Electricity</div>
+        <div class="flow-bar-track"><div class="flow-bar save" style="width: 7%;">$1,800</div></div>
+        <div class="flow-val">$1,800</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-label">Heat &amp; water</div>
+        <div class="flow-bar-track"><div class="flow-bar save" style="width: 5%;">$1,300</div></div>
+        <div class="flow-val">$1,300</div>
+      </div>
+    </div>
+
+    <!-- Totals -->
+    <div class="flow-totals">
+      <div class="flow-tot">
+        <div class="lbl">Gross housing</div>
+        <div class="val">$32,600</div>
+      </div>
+      <div class="flow-tot">
+        <div class="lbl">Annual savings</div>
+        <div class="val">– $20,000</div>
+      </div>
+      <div class="flow-tot highlight">
+        <div class="lbl">Net effective cost</div>
+        <div class="val">$12,600</div>
+      </div>
+    </div>
+
+    <p class="chart-note">Sources: tech_landscape (utility costs), market_size (food benchmark), supply_chain (mortgage assumption: $300K @ 6.25% 30-yr fixed). Numbers are mid-range steady-state; year-1 net cost runs ~$5K higher before farm dividend kicks in.</p>
+  </div>
+</section>
+
+<!-- ──────── PER-HOME BUILD ──────── -->
+<section>
+  <div class="section-kicker">Detail · The $300,000 home</div>
+  <h2 class="section-title">Where the per-home build dollars go.</h2>
+  <p class="section-intro">Vertical construction is the largest single line item per family. Mid-range Tennessee scenario: a 2,200 sq-ft, three-bedroom stick-frame home with mini-split heat pump, slab foundation, modest finishes. Owner-builder shaves 10–18%; alternative builds (SIPs, ICF) shift the curve but rarely the total.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Per-home cost stack · $300,000 mid-range build</div>
+    <div class="chart-subtitle">2,200 sq-ft · 3 BR / 2 BA · stick-frame · slab · Tennessee 2026 labor + materials</div>
+
+    <div class="donut-wrap">
+      <div class="donut" style="background: conic-gradient(
+        var(--forest)     0deg 132deg,
+        var(--forest-2) 132deg 192deg,
+        var(--forest-3) 192deg 256.8deg,
+        var(--clay)     256.8deg 307.2deg,
+        var(--clay-soft) 307.2deg 350.4deg,
+        var(--gold)     350.4deg 360deg);">
+        <div class="donut-center">
+          <div class="big">$300K</div>
+          <div class="lbl">per home</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--forest);"></div>
+          <div class="legend-name">Shell — foundation, framing, roof, windows, siding, insulation</div>
+          <div class="legend-pct">36.7%</div>
+          <div class="legend-val">$110K</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--forest-2);"></div>
+          <div class="legend-name">Kitchen + 2 bathrooms</div>
+          <div class="legend-pct">16.7%</div>
+          <div class="legend-val">$50K</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--forest-3);"></div>
+          <div class="legend-name">Mechanical systems — plumbing, electrical, HVAC mini-split</div>
+          <div class="legend-pct">18.0%</div>
+          <div class="legend-val">$54K</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--clay);"></div>
+          <div class="legend-name">Soft costs — permits, fees, surveys, builder profit</div>
+          <div class="legend-pct">14.0%</div>
+          <div class="legend-val">$42K</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--clay-soft);"></div>
+          <div class="legend-name">Interior finishes — drywall, paint, flooring, trim</div>
+          <div class="legend-pct">12.0%</div>
+          <div class="legend-val">$36K</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--gold);"></div>
+          <div class="legend-name">Lot prep — clearing, grading, drainage</div>
+          <div class="legend-pct">2.7%</div>
+          <div class="legend-val">$8K</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="chart-note">Adders not in the $300K baseline: solar/microgrid connection (~$3K — covered by LLC), well-water connection (~$2K — covered by LLC), Starlink/wifi (~$0.5K), driveway extension if &gt;200 ft (~$5K). TX Hill Country mid-range run $300–450K — foundation premium on limestone bedrock plus a higher all-in labor rate.</p>
+  </div>
+</section>
+
+<!-- ──────── 10-YEAR WEALTH TRAJECTORY ──────── -->
+<section>
+  <div class="section-kicker">Deeper · The 10-year picture</div>
+  <h2 class="section-title">A decade of net worth, side by side.</h2>
+  <p class="section-intro">Two families. Same starting net worth, same household income, same number of kids. One buys into AgroVillage TN; one buys a comparable $450K Williamson County home. Where do they each land at year 10?</p>
+
+  <div class="chart-card">
+    <div class="chart-title">10-year household net worth · AgroVillage vs. comparable suburban</div>
+    <div class="chart-subtitle">$300K starting net worth · $200K HHI · family of 4 · Tennessee mid-range</div>
+
+    <svg class="line-chart" viewBox="0 0 620 290" xmlns="http://www.w3.org/2000/svg" aria-label="10-year wealth comparison line chart">
+      <!-- Gridlines -->
+      <line class="grid" x1="40" y1="40"  x2="600" y2="40"/>
+      <line class="grid" x1="40" y1="73.3" x2="600" y2="73.3"/>
+      <line class="grid" x1="40" y1="106.6" x2="600" y2="106.6"/>
+      <line class="grid" x1="40" y1="140" x2="600" y2="140"/>
+      <line class="grid" x1="40" y1="173.3" x2="600" y2="173.3"/>
+      <line class="grid" x1="40" y1="206.6" x2="600" y2="206.6"/>
+      <line class="grid" x1="40" y1="240" x2="600" y2="240"/>
+
+      <!-- Axes -->
+      <line class="axis" x1="40" y1="240" x2="600" y2="240"/>
+      <line class="axis" x1="40" y1="40"  x2="40"  y2="240"/>
+
+      <!-- Y axis labels -->
+      <text class="y-label" x="32" y="44"   text-anchor="end">$900K</text>
+      <text class="y-label" x="32" y="110.6" text-anchor="end">$700K</text>
+      <text class="y-label" x="32" y="177.3" text-anchor="end">$500K</text>
+      <text class="y-label" x="32" y="244" text-anchor="end">$300K</text>
+
+      <!-- X axis labels -->
+      <text class="label" x="40"  y="262" text-anchor="middle">Y0</text>
+      <text class="label" x="148" y="262" text-anchor="middle">Y2</text>
+      <text class="label" x="256" y="262" text-anchor="middle">Y4</text>
+      <text class="label" x="364" y="262" text-anchor="middle">Y6</text>
+      <text class="label" x="472" y="262" text-anchor="middle">Y8</text>
+      <text class="label" x="580" y="262" text-anchor="middle">Y10</text>
+
+      <!-- Suburban line (clay, dashed) -->
+      <path class="line-b" d="M40,240 L94,231.6 L148,221.6 L202,210 L256,196.6 L310,181.6 L364,165 L418,146.6 L472,128.3 L526,108.3 L580,86.6"/>
+
+      <!-- AgroVillage area + line (forest) -->
+      <path class="area-a" d="M40,240 L94,235 L148,228.3 L202,216.6 L256,201.6 L310,183.3 L364,161.6 L418,138.3 L472,113.3 L526,86.6 L580,56.6 L580,240 L40,240 Z"/>
+      <path class="line-a" d="M40,240 L94,235 L148,228.3 L202,216.6 L256,201.6 L310,183.3 L364,161.6 L418,138.3 L472,113.3 L526,86.6 L580,56.6"/>
+
+      <!-- AgroVillage data points -->
+      <circle class="pt-a" cx="40"  cy="240" r="3"/>
+      <circle class="pt-a" cx="148" cy="228.3" r="3"/>
+      <circle class="pt-a" cx="256" cy="201.6" r="3"/>
+      <circle class="pt-a" cx="364" cy="161.6" r="3"/>
+      <circle class="pt-a" cx="472" cy="113.3" r="3"/>
+      <circle class="pt-a" cx="580" cy="56.6" r="4"/>
+
+      <!-- Suburban data points -->
+      <circle class="pt-b" cx="40"  cy="240" r="3"/>
+      <circle class="pt-b" cx="148" cy="221.6" r="3"/>
+      <circle class="pt-b" cx="256" cy="196.6" r="3"/>
+      <circle class="pt-b" cx="364" cy="165" r="3"/>
+      <circle class="pt-b" cx="472" cy="128.3" r="3"/>
+      <circle class="pt-b" cx="580" cy="86.6" r="4"/>
+
+      <!-- Endpoint labels -->
+      <text x="586" y="50" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#2D4A24">$850K</text>
+      <text x="586" y="90" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#B85C38">$760K</text>
+
+      <!-- Crossover annotation -->
+      <line x1="310" y1="183.3" x2="310" y2="280" stroke="#807870" stroke-width="0.5" stroke-dasharray="2 2"/>
+      <text x="310" y="280" font-family="Inter, sans-serif" font-size="9" fill="#807870" text-anchor="middle" font-weight="600">CROSSOVER · Y5</text>
+    </svg>
+
+    <div class="line-legend">
+      <div class="line-legend-item">
+        <div class="line-legend-swatch" style="background: var(--forest);"></div>
+        <span>AgroVillage household · $300K → $850K</span>
+      </div>
+      <div class="line-legend-item">
+        <div class="line-legend-swatch dashed"></div>
+        <span>Suburban control · $300K → $760K</span>
+      </div>
+    </div>
+
+    <p class="chart-note">AgroVillage trails for the first ~5 years (LLC equity is illiquid; the smaller home appreciates from a smaller base) then crosses over once the Year-3 refi liquidity event lands and annual $20K savings compounds. By Y10 the gap is ~$90K — modest in pure-dollar terms, but the AgroVillage family also carries food sovereignty, community, and grid independence that don't show up on a balance sheet.</p>
+  </div>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Year</th>
+        <th class="num">AgroVillage net worth</th>
+        <th class="num">Suburban net worth</th>
+        <th class="num">Δ (AgV − Sub)</th>
+        <th>Key event</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Y0</td><td class="num">$300K</td><td class="num">$300K</td><td class="num">—</td><td class="lbl">Both families close; AgV ties up $25K LLC equity</td></tr>
+      <tr><td>Y1</td><td class="num">$315K</td><td class="num">$325K</td><td class="num">−$10K</td><td class="lbl">Construction phase; no farm income yet</td></tr>
+      <tr><td>Y2</td><td class="num">$335K</td><td class="num">$355K</td><td class="num">−$20K</td><td class="lbl">Move-in; first co-op dues; minimal farm rev</td></tr>
+      <tr><td>Y3</td><td class="num">$370K</td><td class="num">$390K</td><td class="num">−$20K</td><td class="lbl"><strong>Refi liquidity event</strong>; farm at $400K gross</td></tr>
+      <tr><td>Y4</td><td class="num">$415K</td><td class="num">$430K</td><td class="num">−$15K</td><td class="lbl">Savings compound; orchard begins bearing</td></tr>
+      <tr class="top"><td><strong>Y5</strong></td><td class="num">$470K</td><td class="num">$475K</td><td class="num accent">≈ 0</td><td class="lbl"><strong>Crossover</strong>; vesting cliff matures</td></tr>
+      <tr><td>Y6</td><td class="num">$535K</td><td class="num">$525K</td><td class="num accent">+$10K</td><td class="lbl">AgV pulls ahead</td></tr>
+      <tr><td>Y8</td><td class="num">$680K</td><td class="num">$635K</td><td class="num accent">+$45K</td><td class="lbl">Farm at steady-state $650K gross</td></tr>
+      <tr><td>Y10</td><td class="num">$850K</td><td class="num">$760K</td><td class="num accent">+$90K</td><td class="lbl">10-year wealth premium · plus lifestyle</td></tr>
+    </tbody>
+  </table>
+
+  <p class="section-intro" style="margin-top: 28px; font-size: 16px;">Assumptions: 3% annual home appreciation, 6.25% mortgage rate, 6% return on invested savings. AgV family invests $20K/yr (the savings number) starting Y2. Suburban family invests $10K/yr (less excess cash flow due to higher cost of living). Both face same property-tax escalation. Both ignore the value of <em>food quality, community, and grid resilience</em> — which is precisely why the suburban control catches more pure-dollar tailwind from a larger appreciating asset, yet the AgroVillage family is the one most surveyed homesteaders say they'd still choose.</p>
+</section>
+
+<!-- ──────── PROJECT COST ──────── -->
+<section>
+  <div class="section-kicker">Part IV · The money, total project</div>
+  <h2 class="section-title">Where the LLC's $2.6 million goes.</h2>
+  <p class="section-intro">The "LLC capital" is the upfront raise before any family closes on a home. Vertical home construction — another $6–8.4M across 24 families — is financed individually by each household.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">LLC capital outlay — Tennessee mid-scenario</div>
+    <div class="chart-subtitle">Total: $2.65M raised before any family construction loan closes</div>
+
+    <div class="donut-wrap">
+      <div class="donut" style="background: conic-gradient(
+        var(--forest)      0deg 81.5deg,
+        var(--forest-2)   81.5deg 136deg,
+        var(--forest-3)   136deg 224.3deg,
+        var(--clay)       224.3deg 299deg,
+        var(--clay-soft) 299deg 339.7deg,
+        var(--gold)      339.7deg 360deg);">
+        <div class="donut-center">
+          <div class="big">$2.65M</div>
+          <div class="lbl">LLC capital</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--forest);"></div>
+          <div class="legend-name">Land — 100 acres</div>
+          <div class="legend-pct">22.6%</div>
+          <div class="legend-val">$600K</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--forest-2);"></div>
+          <div class="legend-name">Soft costs &amp; legal</div>
+          <div class="legend-pct">15.1%</div>
+          <div class="legend-val">$400K</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--forest-3);"></div>
+          <div class="legend-name">Site infrastructure</div>
+          <div class="legend-pct">24.5%</div>
+          <div class="legend-val">$650K</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--clay);"></div>
+          <div class="legend-name">Shared facilities</div>
+          <div class="legend-pct">20.8%</div>
+          <div class="legend-val">$550K</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--clay-soft);"></div>
+          <div class="legend-name">Microgrid</div>
+          <div class="legend-pct">11.3%</div>
+          <div class="legend-val">$300K</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-swatch" style="background: var(--gold);"></div>
+          <div class="legend-name">Operating reserve</div>
+          <div class="legend-pct">5.7%</div>
+          <div class="legend-val">$150K</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="chart-note">Plus ~$7.2M of individual vertical construction across 24 families at $300K avg. Grand total project cost: ~$9.85M mid-scenario.</p>
+  </div>
+
+  <!-- The full table -->
+  <table class="data" style="margin-top: 28px;">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th class="num">Tennessee (low–high)</th>
+        <th class="num">Texas Hill Country (low–high)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="lbl">Land — 100 acres</td><td class="num">$500K – $700K</td><td class="num">$800K – $1.2M</td></tr>
+      <tr><td class="lbl">Soft costs (legal, survey, plat, Reg D)</td><td class="num">$300K – $500K</td><td class="num">$400K – $600K</td></tr>
+      <tr><td class="lbl">Site infrastructure (roads, water, cluster septic)</td><td class="num">$500K – $800K</td><td class="num">$700K – $1.1M</td></tr>
+      <tr><td class="lbl">Shared facilities (barn, community bldg., kitchen)</td><td class="num">$400K – $700K</td><td class="num">$400K – $700K</td></tr>
+      <tr><td class="lbl">Community microgrid (solar + battery)</td><td class="num">$200K – $400K</td><td class="num">$180K – $360K</td></tr>
+      <tr><td class="lbl">Working capital reserve</td><td class="num">$100K – $200K</td><td class="num">$100K – $200K</td></tr>
+      <tr><td class="accent">LLC capital subtotal</td><td class="num accent">$2.0M – $3.3M</td><td class="num accent">$2.6M – $4.2M</td></tr>
+      <tr><td class="lbl">Vertical construction · 24 homes × $250–450K</td><td class="num">$6.0M – $8.4M</td><td class="num">$7.2M – $10.8M</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>Grand total project</td><td class="num">$8.0M – $11.7M</td><td class="num">$9.8M – $15.0M</td></tr>
+    </tfoot>
+  </table>
+</section>
+
+<!-- ──────── CAPITAL-CALL SCHEDULE ──────── -->
+<section>
+  <div class="section-kicker">Schedule · When the money arrives</div>
+  <h2 class="section-title">Phased capital, not a single lump sum.</h2>
+  <p class="section-intro">Twenty-four families don't write one big check. They commit progressively, in five capital events over thirty months. Each event has a defined trigger, a defined dollar amount, and a defined go/no-go gate. This is the actual ledger by quarter.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">LLC capital arriving by quarter · TN mid-scenario</div>
+    <div class="chart-subtitle">Cumulative raise reaches $2.65M LLC capital plus $7.2M individual mortgages over 8 quarters</div>
+
+    <div class="cc-timeline">
+      <div class="cc-q">
+        <div class="cc-bar sponsor" style="height: 15%;">$150K</div>
+        <div class="cc-q-label">Q1 · M0–3</div>
+        <div class="cc-q-amt">$150K</div>
+      </div>
+      <div class="cc-q">
+        <div class="cc-bar member" style="height: 12%;">$120K</div>
+        <div class="cc-q-label">Q2 · M3–6</div>
+        <div class="cc-q-amt">$120K</div>
+      </div>
+      <div class="cc-q">
+        <div class="cc-bar equity" style="height: 50%;">$500K</div>
+        <div class="cc-q-label">Q3 · M6–9</div>
+        <div class="cc-q-amt">$500K</div>
+      </div>
+      <div class="cc-q">
+        <div class="cc-bar debt" style="height: 75%;">$750K</div>
+        <div class="cc-q-label">Q4 · M9–12</div>
+        <div class="cc-q-amt">$750K</div>
+      </div>
+      <div class="cc-q">
+        <div class="cc-bar debt" style="height: 65%;">$650K</div>
+        <div class="cc-q-label">Q5 · M12–15</div>
+        <div class="cc-q-amt">$650K</div>
+      </div>
+      <div class="cc-q">
+        <div class="cc-bar member" style="height: 28%;">$280K</div>
+        <div class="cc-q-label">Q6 · M15–18</div>
+        <div class="cc-q-amt">$280K</div>
+      </div>
+      <div class="cc-q">
+        <div class="cc-bar indiv" style="height: 100%;">$3.6M</div>
+        <div class="cc-q-label">Q7 · M18–24</div>
+        <div class="cc-q-amt">$3.6M</div>
+      </div>
+      <div class="cc-q">
+        <div class="cc-bar indiv" style="height: 100%;">$3.6M</div>
+        <div class="cc-q-label">Q8 · M24–30</div>
+        <div class="cc-q-amt">$3.6M</div>
+      </div>
+    </div>
+
+    <div class="line-legend" style="margin-top: 28px;">
+      <div class="line-legend-item"><div class="line-legend-swatch" style="background: var(--gold); height: 14px;"></div>Sponsor / founder runway</div>
+      <div class="line-legend-item"><div class="line-legend-swatch" style="background: var(--clay-soft); height: 14px;"></div>Member earnest &amp; equity calls</div>
+      <div class="line-legend-item"><div class="line-legend-swatch" style="background: var(--forest); height: 14px;"></div>Member equity (close)</div>
+      <div class="line-legend-item"><div class="line-legend-swatch" style="background: var(--forest-2); height: 14px;"></div>Debt — Farm Credit + FSA + seller carry</div>
+      <div class="line-legend-item"><div class="line-legend-swatch" style="background: var(--clay); height: 14px;"></div>Individual construction-to-perm mortgages</div>
+    </div>
+  </div>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th>Trigger</th>
+        <th class="num">From members</th>
+        <th class="num">From lenders</th>
+        <th class="num">From sponsor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="accent">Founders runway</td>
+        <td class="lbl">Pre-LLC formation; founder F&amp;F or HNW sponsor</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">$150K</td>
+      </tr>
+      <tr>
+        <td class="accent">Founders earnest</td>
+        <td class="lbl">LOI signed; $5K refundable × 24 families</td>
+        <td class="num">$120K</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+      </tr>
+      <tr>
+        <td class="accent">Land close · 1st equity call</td>
+        <td class="lbl">Site selected; financing committed; $20K × 24</td>
+        <td class="num">$480K</td>
+        <td class="num">—</td>
+        <td class="num">$70K (eq)</td>
+      </tr>
+      <tr>
+        <td class="accent">Land close · debt funding</td>
+        <td class="lbl">Farm Credit + FSA + seller carry close concurrently</td>
+        <td class="num">—</td>
+        <td class="num">$2,200,000</td>
+        <td class="num">—</td>
+      </tr>
+      <tr>
+        <td class="accent">Infrastructure 2nd call</td>
+        <td class="lbl">Plat recorded; cluster septic permitted; $10K × 24</td>
+        <td class="num">$240K</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+      </tr>
+      <tr>
+        <td class="accent">Vertical construction</td>
+        <td class="lbl">Q2-Q4 staggered individual closings</td>
+        <td class="num">$7.2M*</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td>Cumulative project capital</td><td></td><td class="num">$8.04M</td><td class="num">$2.20M</td><td class="num">$0.22M</td></tr>
+    </tfoot>
+  </table>
+
+  <p class="chart-note" style="margin-top: 16px;">*Each family's $300K construction-to-perm flows directly from their lender to the builder; not held by the LLC. <strong>Hard refund stop</strong>: Any family who withdraws before plat-recording (Month 12) gets their earnest + first-call equity returned in full minus deal-specific legal costs. Past plat-recording, capital converts to non-refundable LLC equity subject to RoFR.</p>
+</section>
+
+<!-- ──────── FINANCING STACK ──────── -->
+<section>
+  <div class="section-kicker">Part V · The financing stack</div>
+  <h2 class="section-title">How the loans actually layer.</h2>
+  <p class="section-intro">Five tranches, three lenders, one carefully drafted operating agreement. The key insight: <strong>treat the land as agricultural collateral, not residential</strong>. Farm Credit and USDA FSA underwrite at materially better terms than any commercial bank.</p>
+
+  <div class="chart-card dark">
+    <div class="chart-title" style="color: var(--bg-paper);">LLC capital — $2.65M financing stack</div>
+    <div class="chart-subtitle">Tennessee scenario, Year 0–1</div>
+
+    <div class="stack-bar" style="border-color: rgba(255,255,255,0.15); margin-top: 16px;">
+      <div class="stack-seg" style="background: var(--forest); width: 53%;">Farm Credit 80% LTV · $1.4M</div>
+      <div class="stack-seg" style="background: var(--forest-2); width: 23%;">FSA Joint @ 3.75% · $600K</div>
+      <div class="stack-seg" style="background: var(--clay); width: 17%;">Member equity · $450K</div>
+      <div class="stack-seg" style="background: var(--clay-soft); width: 7%;">Seller carry · $200K</div>
+    </div>
+    <div class="stack-scale" style="color: #B5B0A0;">
+      <span>$0</span><span>$662K</span><span>$1.32M</span><span>$1.98M</span><span>$2.65M</span>
+    </div>
+
+    <div style="margin-top: 32px;">
+      <table class="data" style="color: var(--bg-paper);">
+        <thead>
+          <tr style="border-bottom-color: var(--gold);">
+            <th style="color: var(--gold);">Tranche</th>
+            <th style="color: var(--gold);">Lender / source</th>
+            <th class="num" style="color: var(--gold);">Amount</th>
+            <th class="num" style="color: var(--gold);">Rate / term</th>
+          </tr>
+        </thead>
+        <tbody style="color: var(--bg-paper);">
+          <tr><td style="color: #DAD3C0;">First-position mortgage</td><td style="color: #DAD3C0;">Farm Credit Mid-America</td><td class="num">$1,400,000</td><td class="num">~6.5% · 20-yr amort</td></tr>
+          <tr><td style="color: #DAD3C0;">Joint Financing layer</td><td style="color: #DAD3C0;">USDA FSA Direct Farm Ownership</td><td class="num">$600,000</td><td class="num">3.75% · 40 yr</td></tr>
+          <tr><td style="color: #DAD3C0;">Founding member equity</td><td style="color: #DAD3C0;">24 × $18,750 cash</td><td class="num">$450,000</td><td class="num">non-redeemable, vesting</td></tr>
+          <tr><td style="color: #DAD3C0;">Seller-carry second</td><td style="color: #DAD3C0;">Land seller</td><td class="num">$200,000</td><td class="num">~7% · 7-yr balloon</td></tr>
+        </tbody>
+        <tfoot>
+          <tr style="background: rgba(201,169,97,0.12);"><td style="color: var(--bg-paper);">Total LLC capital</td><td></td><td class="num" style="color: var(--bg-paper);">$2,650,000</td><td></td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <p class="chart-note" style="color: #B5B0A0; border-top-color: rgba(255,255,255,0.15);">Year 3 liquidity event: after subdivision plat is recorded, each family carves out their lot via partial release of lien and refinances into either a conventional 30-year mortgage or a USDA 502 Guaranteed loan. This converts the LLC's illiquid asset into 24 individually-mortgaged homes — and returns most of the founder/sponsor risk capital.</p>
+  </div>
+</section>
+
+<!-- ──────── 5-YEAR PRO FORMA ──────── -->
+<section>
+  <div class="section-kicker">Pro forma · The five-year P&amp;L</div>
+  <h2 class="section-title">From cash-out to cash flow positive.</h2>
+  <p class="section-intro">The LLC runs three years of negative operating income before turning. That's not optional — it's the build-out cycle. The Year-3 inflection comes from two things firing in the same quarter: the farm reaches commercial scale, and the subdivision plat unlocks individual mortgages (which de-loads the LLC's debt service).</p>
+
+  <div class="chart-card">
+    <div class="chart-title">LLC operating profile · Years 1 – 5</div>
+    <div class="chart-subtitle">All figures in $K · Tennessee mid-scenario · steady state at Y5</div>
+
+    <div class="pl-chart">
+      <!-- Year 1 -->
+      <div class="pl-col">
+        <div class="pl-stack" style="height: 60px;">
+          <div class="pl-seg rev" style="height: 60px;">$50K rev</div>
+        </div>
+        <div class="pl-noi neg">−$130K</div>
+        <div class="pl-year">Y1</div>
+      </div>
+      <!-- Year 2 -->
+      <div class="pl-col">
+        <div class="pl-stack" style="height: 100px;">
+          <div class="pl-seg rev" style="height: 100px;">$150K rev</div>
+        </div>
+        <div class="pl-noi neg">−$140K</div>
+        <div class="pl-year">Y2</div>
+      </div>
+      <!-- Year 3 -->
+      <div class="pl-col">
+        <div class="pl-stack" style="height: 200px;">
+          <div class="pl-seg rev" style="height: 200px;">$400K rev</div>
+        </div>
+        <div class="pl-noi">+$140K</div>
+        <div class="pl-year">Y3</div>
+      </div>
+      <!-- Year 4 -->
+      <div class="pl-col">
+        <div class="pl-stack" style="height: 240px;">
+          <div class="pl-seg rev" style="height: 240px;">$550K rev</div>
+        </div>
+        <div class="pl-noi">+$260K</div>
+        <div class="pl-year">Y4</div>
+      </div>
+      <!-- Year 5 -->
+      <div class="pl-col">
+        <div class="pl-stack" style="height: 280px;">
+          <div class="pl-seg rev" style="height: 280px;">$650K rev</div>
+        </div>
+        <div class="pl-noi">+$340K</div>
+        <div class="pl-year">Y5</div>
+      </div>
+    </div>
+
+    <div class="pl-legend">
+      <div class="pl-legend-item"><div class="pl-legend-swatch" style="background: var(--forest);"></div>Revenue (farm + dues + interim CSA)</div>
+      <div class="pl-legend-item"><div class="pl-legend-swatch" style="background: var(--forest-3);"></div>Net Operating Income</div>
+    </div>
+  </div>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>$K</th>
+        <th class="num">Y1</th>
+        <th class="num">Y2</th>
+        <th class="num">Y3</th>
+        <th class="num">Y4</th>
+        <th class="num">Y5</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="accent">Revenue — farm gross</td><td class="num">$30</td><td class="num">$130</td><td class="num">$380</td><td class="num">$510</td><td class="num">$600</td></tr>
+      <tr><td class="lbl">Revenue — co-op dues (24 × $7K)</td><td class="num">$170</td><td class="num">$170</td><td class="num">$170</td><td class="num">$170</td><td class="num">$170</td></tr>
+      <tr><td class="lbl">Revenue — interim CSA / member produce</td><td class="num">$20</td><td class="num">$20</td><td class="num">$20</td><td class="num">$40</td><td class="num">$50</td></tr>
+      <tr><td><strong>Total revenue</strong></td><td class="num">$220</td><td class="num">$320</td><td class="num">$570</td><td class="num">$720</td><td class="num">$820</td></tr>
+      <tr><td class="lbl">— Farm COGS &amp; labor (~50%)</td><td class="num">$30</td><td class="num">$110</td><td class="num">$220</td><td class="num">$290</td><td class="num">$340</td></tr>
+      <tr><td class="lbl">— Operating expense (insurance, repairs, prop tax, utilities)</td><td class="num">$110</td><td class="num">$120</td><td class="num">$130</td><td class="num">$135</td><td class="num">$140</td></tr>
+      <tr><td class="lbl">— Debt service (Farm Credit + FSA)</td><td class="num">$210</td><td class="num">$220</td><td class="num">$80</td><td class="num">$35</td><td class="num">$0</td></tr>
+      <tr><td><strong>Total expense</strong></td><td class="num">$350</td><td class="num">$450</td><td class="num">$430</td><td class="num">$460</td><td class="num">$480</td></tr>
+      <tr class="top"><td class="accent">Net Operating Income</td><td class="num accent">−$130</td><td class="num accent">−$140</td><td class="num accent">+$140</td><td class="num accent">+$260</td><td class="num accent">+$340</td></tr>
+      <tr><td class="lbl">Distributed to members (50% positive NOI)</td><td class="num">—</td><td class="num">—</td><td class="num">$70</td><td class="num">$130</td><td class="num">$170</td></tr>
+      <tr><td class="lbl">Per-family patronage dividend</td><td class="num">—</td><td class="num">—</td><td class="num">$2.9K</td><td class="num">$5.4K</td><td class="num">$7.1K</td></tr>
+      <tr><td class="lbl">Reserve / reinvested capex (50% positive NOI)</td><td class="num">—</td><td class="num">—</td><td class="num">$70</td><td class="num">$130</td><td class="num">$170</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>Cumulative reserve at year end</td><td class="num">$150</td><td class="num">$10</td><td class="num">$80</td><td class="num">$210</td><td class="num">$380</td></tr>
+    </tfoot>
+  </table>
+
+  <p class="chart-note" style="margin-top: 20px;"><strong>The Year-3 inflection:</strong> debt service collapses from $220K → $80K → $0 because individual home refinances release portions of the LLC's first-position mortgage. Each closed home pays off ~$60K of principal at the partial-release-of-lien event, retiring most of the $1.4M Farm Credit note by Year 5. The remaining 40 acres of commons + shared infrastructure carries a small residual mortgage payable from dues. <strong>By Year 5, the operating co-op is self-sustaining</strong> — generating $7K/family in distributions while reserving $170K/yr for capex and farm reinvestment.</p>
+</section>
+
+<!-- ──────── FOUNDER / SPONSOR RETURN ──────── -->
+<section>
+  <div class="section-kicker">Returns · The founder math</div>
+  <h2 class="section-title">What the sponsor actually earns.</h2>
+  <p class="section-intro">A homestead co-op is not a venture-scale exit. It's closer to a small real-estate development carry plus a residual operating equity position. The math has to honestly reflect that — anyone telling a sponsor they'll 10x is selling something else.</p>
+
+  <div class="split">
+    <div class="chart-card" style="margin: 0;">
+      <div class="chart-title">Sponsor 10-year cash flow</div>
+      <div class="chart-subtitle">$269K total at risk · Tennessee mid-scenario</div>
+      <table class="data" style="font-size: 13.5px;">
+        <thead>
+          <tr><th>Year</th><th class="num">Cash in</th><th class="num">Cash out</th><th class="num">Cumulative</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Y0</td><td class="num">$0</td><td class="num">−$150K</td><td class="num">−$150K</td></tr>
+          <tr><td>Y1</td><td class="num">$0</td><td class="num">−$70K</td><td class="num">−$220K</td></tr>
+          <tr><td>Y2</td><td class="num">$50K</td><td class="num">−$50K</td><td class="num">−$220K</td></tr>
+          <tr class="top"><td>Y3</td><td class="num accent">$340K</td><td class="num">−$10K</td><td class="num accent">+$110K</td></tr>
+          <tr><td>Y4</td><td class="num">$20K</td><td class="num">−$5K</td><td class="num">+$125K</td></tr>
+          <tr><td>Y5</td><td class="num">$25K</td><td class="num">−$5K</td><td class="num">+$145K</td></tr>
+          <tr><td>Y6–Y10</td><td class="num">$165K</td><td class="num">−$25K</td><td class="num">+$285K</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td>10-yr total</td><td class="num">$600K</td><td class="num">−$315K</td><td class="num accent">+$285K</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div>
+      <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.2; margin-bottom: 16px;">Three return components.</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 14px 0; border-bottom: 1px solid var(--rule-soft);"><strong style="color: var(--forest);">1 · Development carry</strong> — $200–300K paid at Year-3 refi from spread between LLC-funded infrastructure cost and the sub-lot purchase price each family pays. Compensates founder for 24+ months of full-time work on $0 salary.</li>
+        <li style="padding: 14px 0; border-bottom: 1px solid var(--rule-soft);"><strong style="color: var(--forest);">2 · Retained equity (5–10% of LLC)</strong> — sponsor holds residual interest in the operating commons + farm. Generates pro-rata patronage dividend + appreciation on commons land. ~$2–4K/yr in dividends after Y3.</li>
+        <li style="padding: 14px 0;"><strong style="color: var(--forest);">3 · Playbook / replication option</strong> — the founder learns to do this once at scale. If executed publicly and well, v2 of the model (a second cooperative) has 10× easier recruiting + warm financing. This is the actual asymmetric upside.</li>
+      </ul>
+
+      <div class="legal-callout" style="margin-top: 24px;">
+        <h4>10-year IRR estimate · 12 – 18%</h4>
+        <p>Comparable to a successful boutique real-estate development. Below venture returns; above index funds; competitive with private real-estate syndication. The sponsor's downside is the $219K runway losing 100%; upside is a $285K nominal return plus the v2 option. <strong>Recommend: only attempt with mission alignment.</strong> Pure-financial sponsors will hate this.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── TN vs TX ──────── -->
+<section>
+  <div class="section-kicker">Part VI · The location decision</div>
+  <h2 class="section-title">Tennessee vs. Texas, by the numbers.</h2>
+  <p class="section-intro">Both states are workable. Both are growing. But on net, Tennessee wins — driven by cheaper underground infrastructure, broader USDA 502 eligibility, and a cleaner subdivision exemption. Texas wins on building-code permissiveness and rainwater law; those advantages don't outweigh the geologic costs.</p>
+
+  <div class="compare">
+    <div class="compare-side winner">
+      <div class="compare-flag">Tennessee</div>
+      <div class="compare-loc">~75 min from Nashville</div>
+      <ul class="compare-pts">
+        <li><span class="lbl">Land · per acre</span><span class="val win">$5–7K</span></li>
+        <li><span class="lbl">Well · average</span><span class="val win">$8,900</span></li>
+        <li><span class="lbl">Septic per home (cluster)</span><span class="val win">$3–6K</span></li>
+        <li><span class="lbl">Construction · per home</span><span class="val win">$250–350K</span></li>
+        <li><span class="lbl">Subdivision · 5-acre exemption</span><span class="val win">Yes</span></li>
+        <li><span class="lbl">USDA 502 coverage</span><span class="val win">~90% of state</span></li>
+        <li><span class="lbl">Annual rainfall</span><span class="val">49 in</span></li>
+        <li><span class="lbl">Raw milk · herd-share</span><span class="val win">Legal since 2009</span></li>
+      </ul>
+    </div>
+
+    <div class="compare-side">
+      <div class="compare-flag">Texas</div>
+      <div class="compare-loc">Hill Country · ~75 min from Austin</div>
+      <ul class="compare-pts">
+        <li><span class="lbl">Land · per acre</span><span class="val lose">$8–12K</span></li>
+        <li><span class="lbl">Well · average (limestone)</span><span class="val lose">$16–25K</span></li>
+        <li><span class="lbl">Septic per home (aerobic)</span><span class="val lose">$17–26K</span></li>
+        <li><span class="lbl">Construction · per home</span><span class="val lose">$300–450K</span></li>
+        <li><span class="lbl">Building code (rural unincorp.)</span><span class="val win">None enforced</span></li>
+        <li><span class="lbl">Rainwater statute</span><span class="val win">Explicit · tax-exempt</span></li>
+        <li><span class="lbl">Annual rainfall</span><span class="val">34 in</span></li>
+        <li><span class="lbl">Right-to-Farm shield</span><span class="val win">Strongest in U.S. · SB 1035</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Grouped bars -->
+  <div class="chart-card">
+    <div class="chart-title">Per-home build-stack costs · TN vs TX</div>
+    <div class="chart-subtitle">Tennessee runs lower across all underground systems due to clay vs. Hill Country limestone.</div>
+
+    <div class="grouped-bars">
+      <div class="grp">
+        <div class="grp-bars">
+          <div class="grp-bar"    style="height: 33%;"><div class="grp-val" style="color: var(--forest);">$6K</div><div class="grp-flag">TN</div></div>
+          <div class="grp-bar tx" style="height: 100%;"><div class="grp-val" style="color: var(--clay);">$10K</div><div class="grp-flag">TX</div></div>
+        </div>
+        <div class="grp-cat">Land / acre</div>
+      </div>
+      <div class="grp">
+        <div class="grp-bars">
+          <div class="grp-bar"    style="height: 36%;"><div class="grp-val" style="color: var(--forest);">$8.9K</div><div class="grp-flag">TN</div></div>
+          <div class="grp-bar tx" style="height: 100%;"><div class="grp-val" style="color: var(--clay);">$20K</div><div class="grp-flag">TX</div></div>
+        </div>
+        <div class="grp-cat">Well</div>
+      </div>
+      <div class="grp">
+        <div class="grp-bars">
+          <div class="grp-bar"    style="height: 19%;"><div class="grp-val" style="color: var(--forest);">$4.5K</div><div class="grp-flag">TN</div></div>
+          <div class="grp-bar tx" style="height: 100%;"><div class="grp-val" style="color: var(--clay);">$21K</div><div class="grp-flag">TX</div></div>
+        </div>
+        <div class="grp-cat">Septic / home</div>
+      </div>
+      <div class="grp">
+        <div class="grp-bars">
+          <div class="grp-bar"    style="height: 80%;"><div class="grp-val" style="color: var(--forest);">$300K</div><div class="grp-flag">TN</div></div>
+          <div class="grp-bar tx" style="height: 100%;"><div class="grp-val" style="color: var(--clay);">$375K</div><div class="grp-flag">TX</div></div>
+        </div>
+        <div class="grp-cat">Construction / home</div>
+      </div>
+    </div>
+
+    <div class="grp-legend">
+      <div class="grp-legend-item"><div class="grp-legend-swatch" style="background: var(--forest);"></div>Tennessee · mid-range</div>
+      <div class="grp-legend-item"><div class="grp-legend-swatch" style="background: var(--clay);"></div>Texas · mid-range</div>
+    </div>
+
+    <p class="chart-note">Hill Country imposes a 30–60% premium on every below-grade system. The single biggest gotcha: 15–30% of wells in karst zones require hydrofracking or re-drill — a real budget risk that TN clay doesn't carry.</p>
+  </div>
+</section>
+
+<!-- ──────── THE FARM ──────── -->
+<section>
+  <div class="section-kicker">Part VII · The farm</div>
+  <h2 class="section-title">A working operation, not "farm view."</h2>
+  <p class="section-intro">A paid manager. Five enterprises. Diversified across crops, livestock, and value-add. Modeled on Fortier (market garden) and Salatin (pastured livestock) enterprise budgets that have run profitably for two decades.</p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Enterprise</th>
+        <th>Allocation</th>
+        <th class="num">Gross / yr</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="accent">Intensive market garden</td><td class="lbl">3–5 acres</td><td class="num">$240K – $400K</td><td class="lbl">Fortier model · $80–120K/acre</td></tr>
+      <tr><td class="accent">Pastured livestock</td><td class="lbl">10–15 acres rotated</td><td class="num">$80K – $160K</td><td class="lbl">Salatin model · poultry, pork, beef, sheep</td></tr>
+      <tr><td class="accent">Dairy herd-share</td><td class="lbl">4–6 cows</td><td class="num">$30K – $60K</td><td class="lbl">TN herd-share legal since 2009</td></tr>
+      <tr><td class="accent">Orchard (yr 4+)</td><td class="lbl">2–3 acres</td><td class="num">$15K – $40K</td><td class="lbl">Apple, pear, peach, paw-paw, berries</td></tr>
+      <tr><td class="accent">Apiary &amp; specialty</td><td class="lbl">20–40 hives</td><td class="num">$35K – $60K</td><td class="lbl">Honey, beeswax, value-add</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>Gross / yr at maturity</td><td></td><td class="num">$400K – $720K</td><td></td></tr>
+    </tfoot>
+  </table>
+
+  <p class="section-intro" style="margin-top: 28px;">After 50–65% COGS, labor, capex amortization, and marketing, the farm nets <strong>$140K–$280K/yr</strong> — split roughly half to capex reserve and half as patronage dividend (~$2,900–$5,800 per family) or member CSA discount. <strong>The farm is the long-term differentiator, not the primary income engine.</strong></p>
+</section>
+
+<!-- ──────── ENTERPRISE BUDGETS ──────── -->
+<section>
+  <div class="section-kicker">Detail · The farm, by enterprise</div>
+  <h2 class="section-title">Seven enterprises, one shared ledger.</h2>
+  <p class="section-intro">Each farm enterprise stands on its own P&amp;L. Diversification isn't a buzzword — it's a hedge against any single product failing in any single year. The intensive market garden carries the operation; everything else compounds margin on top.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Per-enterprise revenue and net contribution · Year 5 steady state</div>
+    <div class="chart-subtitle">Net is shaded; gross revenue is the full bar. Sorted by net contribution.</div>
+
+    <div class="ent-row" style="font-size: 10px; letter-spacing: 0.12em; color: var(--ink-mute); font-weight: 700; padding: 6px 0; border-bottom: 2px solid var(--ink); text-transform: uppercase;">
+      <div>Enterprise</div>
+      <div>Revenue → net (shaded)</div>
+      <div style="text-align: right;">Margin</div>
+      <div style="text-align: right;">Net</div>
+    </div>
+
+    <div class="ent-row">
+      <div class="ent-name">Market garden · 3 ac</div>
+      <div class="ent-bar-wrap">
+        <div class="ent-bar-rev" style="width: 100%;"></div>
+        <div class="ent-bar-net" style="width: 45%;">net</div>
+      </div>
+      <div class="ent-pct">45%</div>
+      <div class="ent-net">$135K</div>
+    </div>
+
+    <div class="ent-row">
+      <div class="ent-name">Pastured chicken</div>
+      <div class="ent-bar-wrap">
+        <div class="ent-bar-rev" style="width: 45%;"></div>
+        <div class="ent-bar-net" style="width: 12.7%;">net</div>
+      </div>
+      <div class="ent-pct">28%</div>
+      <div class="ent-net">$38K</div>
+    </div>
+
+    <div class="ent-row">
+      <div class="ent-name">Orchard · 2 ac (Y7+)</div>
+      <div class="ent-bar-wrap">
+        <div class="ent-bar-rev" style="width: 13.3%;"></div>
+        <div class="ent-bar-net" style="width: 8%;">net</div>
+      </div>
+      <div class="ent-pct">60%</div>
+      <div class="ent-net">$24K</div>
+    </div>
+
+    <div class="ent-row">
+      <div class="ent-name">Beef + sheep</div>
+      <div class="ent-bar-wrap">
+        <div class="ent-bar-rev" style="width: 18.7%;"></div>
+        <div class="ent-bar-net" style="width: 8%;">net</div>
+      </div>
+      <div class="ent-pct">43%</div>
+      <div class="ent-net">$24K</div>
+    </div>
+
+    <div class="ent-row">
+      <div class="ent-name">Dairy herd-share</div>
+      <div class="ent-bar-wrap">
+        <div class="ent-bar-rev" style="width: 16%;"></div>
+        <div class="ent-bar-net" style="width: 5.3%;">net</div>
+      </div>
+      <div class="ent-pct">33%</div>
+      <div class="ent-net">$16K</div>
+    </div>
+
+    <div class="ent-row">
+      <div class="ent-name">Pastured pork</div>
+      <div class="ent-bar-wrap">
+        <div class="ent-bar-rev" style="width: 16%;"></div>
+        <div class="ent-bar-net" style="width: 3.7%;">net</div>
+      </div>
+      <div class="ent-pct">23%</div>
+      <div class="ent-net">$11K</div>
+    </div>
+
+    <div class="ent-row">
+      <div class="ent-name">Apiary · 30 hives</div>
+      <div class="ent-bar-wrap">
+        <div class="ent-bar-rev" style="width: 5%;"></div>
+        <div class="ent-bar-net" style="width: 3.3%;">net</div>
+      </div>
+      <div class="ent-pct">67%</div>
+      <div class="ent-net">$10K</div>
+    </div>
+
+    <p class="chart-note">Totals: <strong>$642K gross revenue</strong> · <strong>$258K net at maturity</strong>. The market garden alone delivers 52% of net contribution. Animal enterprises diversify customer relationships (eggs &amp; pork pull DTC subscribers who later convert to CSA) but are not where the marginal labor hour pays back fastest.</p>
+  </div>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Enterprise</th>
+        <th class="num">Units</th>
+        <th class="num">Gross</th>
+        <th class="num">Inputs</th>
+        <th class="num">Labor</th>
+        <th class="num">Net</th>
+        <th>Channel</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="accent">Market garden</td><td class="num">3 ac × $100K</td><td class="num">$300K</td><td class="num">$60K</td><td class="num">$105K</td><td class="num">$135K</td><td class="lbl">CSA + farmers mkt + restaurant</td></tr>
+      <tr><td class="accent">Pastured layers</td><td class="num">500 hens</td><td class="num">$72K</td><td class="num">$40K</td><td class="num">$12K</td><td class="num">$20K</td><td class="lbl">DTC weekly + farmers mkt</td></tr>
+      <tr><td class="accent">Pastured broilers</td><td class="num">2,500/yr</td><td class="num">$63K</td><td class="num">$33K</td><td class="num">$12K</td><td class="num">$18K</td><td class="lbl">Pre-order share batches</td></tr>
+      <tr><td class="accent">Orchard (Y7+)</td><td class="num">2 ac mature</td><td class="num">$40K</td><td class="num">$8K</td><td class="num">$8K</td><td class="num">$24K</td><td class="lbl">U-pick + value-add jam/cider</td></tr>
+      <tr><td class="accent">Beef</td><td class="num">10 head</td><td class="num">$35K</td><td class="num">$14K</td><td class="num">$7K</td><td class="num">$14K</td><td class="lbl">Whole/half/quarter direct</td></tr>
+      <tr><td class="accent">Sheep / lamb</td><td class="num">30 head</td><td class="num">$21K</td><td class="num">$8K</td><td class="num">$3K</td><td class="num">$10K</td><td class="lbl">Whole/half direct + ethnic mkt</td></tr>
+      <tr><td class="accent">Pastured pork</td><td class="num">40 hogs</td><td class="num">$48K</td><td class="num">$26K</td><td class="num">$11K</td><td class="num">$11K</td><td class="lbl">Half/whole pre-order + bacon DTC</td></tr>
+      <tr><td class="accent">Dairy herd-share</td><td class="num">50 shares × $80/mo</td><td class="num">$48K</td><td class="num">$14K</td><td class="num">$18K</td><td class="num">$16K</td><td class="lbl">Member herd-share boarding</td></tr>
+      <tr><td class="accent">Apiary</td><td class="num">30 hives</td><td class="num">$15K</td><td class="num">$3K</td><td class="num">$2K</td><td class="num">$10K</td><td class="lbl">Honey jars + wax DTC</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>Year-5 totals</td><td></td><td class="num">$642K</td><td class="num">$206K</td><td class="num">$178K</td><td class="num">$258K</td><td></td></tr>
+    </tfoot>
+  </table>
+
+  <p class="section-intro" style="margin-top: 24px; font-size: 16px;">Channel mix at maturity: <strong>~55% direct-to-consumer</strong> (member CSA, farm-stand pickup, Barn2Door online, weekly mailing list orders) · <strong>~30% farmers markets</strong> (Nashville Farmers' Market, Franklin, 12 South, Richland Park) · <strong>~15% restaurant accounts</strong> (3–5 farm-to-table accounts in Nashville). Dairy is exclusively herd-share members. Beekeeping output runs through the value-add channel — honey doesn't compete with dollar-store honey on price.</p>
+</section>
+
+<!-- ──────── GOVERNANCE ──────── -->
+<section class="narrow">
+  <div class="section-kicker">Part VIII · Governance</div>
+  <h2 class="section-title">Why sociocracy + LLC.</h2>
+  <p class="section-intro">Of every intentional-community failure pattern in the literature, two dominate: founder collapse at the 20-year mark, and consensus breakdown past 25 households. The fix is structural and known.</p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Scales past 24?</th>
+        <th>Survives founder?</th>
+        <th>Equity-bearing?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Pure consensus (Quaker)</td><td class="lbl">No — breaks ~25</td><td class="lbl">Sometimes</td><td class="lbl">No</td></tr>
+      <tr><td>Charismatic founder</td><td class="lbl">Yes, briefly</td><td class="lbl">No — Farm TN 1983 collapse</td><td class="lbl">No</td></tr>
+      <tr><td>Income-sharing (Twin Oaks)</td><td class="lbl">Yes</td><td class="lbl">Yes — 58 yrs</td><td class="lbl">No</td></tr>
+      <tr><td>HOA + consensus</td><td class="lbl">Yes</td><td class="lbl">Mixed</td><td class="lbl">Indirectly</td></tr>
+      <tr><td class="accent">Sociocracy + LLC / CLT</td><td class="accent">Yes</td><td class="accent">Yes — empirically</td><td class="accent">Yes</td></tr>
+    </tbody>
+  </table>
+
+  <blockquote class="pullquote">
+    "Sociocracy's small-circle consent model layered on an LLC or community land trust is the configuration with the strongest empirical track record. It is also what newer cohousing communities are explicitly migrating toward."
+    <span class="pullquote-attr">— Competitors dossier · 17 sources · confidence 0.72</span>
+  </blockquote>
+</section>
+
+<!-- ──────── SECURITIES & LEGAL ──────── -->
+<section>
+  <div class="section-kicker">Legal · The securities architecture</div>
+  <h2 class="section-title">Twenty-four people pooling money is a regulatory event.</h2>
+  <p class="section-intro">The moment 24 families pool capital into a single entity expecting any kind of return from "the efforts of others," the SEC's <em>Howey</em> test pings. This is the most consequential and most overlooked structuring decision. Get it wrong and the project is unwound by enforcement; get it right and you have a clean, replicable template.</p>
+
+  <div class="legal-callout">
+    <h4>The Howey four-factor test</h4>
+    <p>An arrangement is a security if: <span class="test">(1) investment of money</span> <span class="test">(2) in a common enterprise</span> <span class="test">(3) with expectation of profit</span> <span class="test">(4) derived from the efforts of others</span>. AgroVillage triggers (1) and (2) trivially. The defense lives entirely in (3) and (4) — which is where <em>Forman</em> applies.</p>
+  </div>
+
+  <div class="legal-callout" style="border-left-color: var(--forest); background: var(--bg-paper);">
+    <h4>The Forman safe harbor (U.S. v. United Housing Foundation, 1975)</h4>
+    <p>SCOTUS held that purchases of shares in a housing cooperative — where the primary motivation is residence rather than profit — are NOT securities. The opinion turned on whether "the prospect of capital appreciation" or "income features" were the dominant economic reality. For AgroVillage, the operating agreement and offering documents must establish primary use (housing + food production) as the motivation, with any income features explicitly secondary.</p>
+  </div>
+
+  <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600; margin: 36px 0 16px; color: var(--ink);">Legal entity options, ranked.</h3>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Structure</th>
+        <th>How it works</th>
+        <th>Securities risk</th>
+        <th>Tax treatment</th>
+        <th>Used by</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="accent">LLC + Reg D 506(b)</td><td class="lbl">Members hold LLC interests; offer under Reg D safe harbor</td><td class="lbl">Low (within safe harbor)</td><td class="lbl">Pass-through K-1</td><td class="lbl">Most recent equity-bearing communities</td></tr>
+      <tr><td class="accent">Tenancy in Common (TIC)</td><td class="lbl">Each family owns undivided fractional interest in whole property</td><td class="lbl">Low (real-estate, not security)</td><td class="lbl">Each owner files own return</td><td class="lbl">Family compounds, small co-ops</td></tr>
+      <tr><td class="accent">Housing Cooperative</td><td class="lbl">State-chartered cooperative under co-op statute</td><td class="lbl">Low (Forman explicit)</td><td class="lbl">Subchapter T</td><td class="lbl">Urban cohousing, NYC co-ops</td></tr>
+      <tr><td class="accent">Community Land Trust</td><td class="lbl">Nonprofit holds land; members lease 99-yr ground leases for homes</td><td class="lbl">Very low (no equity in land)</td><td class="lbl">501(c)(3) for trust</td><td class="lbl">Earthaven (partially), Agrarian Trust</td></tr>
+      <tr><td class="lbl">Series LLC</td><td class="lbl">Master LLC with separate "series" per family/asset</td><td class="lbl">Medium (untested at scale)</td><td class="lbl">Per-series K-1</td><td class="lbl">TX only; available 2024+; experimental</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600; margin: 36px 0 16px; color: var(--ink);">Recommended stack: LLC + Reg D 506(b) + use-membership documentation.</h3>
+
+  <div class="three-col">
+    <div class="col">
+      <div class="col-num">1</div>
+      <h3>LLC operating agreement</h3>
+      <p>Member-managed, with sociocratic circles defined in the agreement. Vesting cliff (5-yr), right-of-first-refusal on resale, capital-call enforcement, expulsion protocol. ~$40–80K legal budget for custom drafting.</p>
+    </div>
+    <div class="col">
+      <div class="col-num">2</div>
+      <h3>Reg D 506(b) offering</h3>
+      <p>Up to 35 non-accredited "sophisticated" investors; unlimited accredited. No general solicitation. Form D filing within 15 days of first sale. State notice filings (blue sky) in each member's state. ~$15–25K legal + filings.</p>
+    </div>
+    <div class="col">
+      <div class="col-num">3</div>
+      <h3>Use-membership documentation</h3>
+      <p>Every member signs a parallel use-agreement specifying: primary purpose is housing + family food production; any income features are incidental; member commits to residence and labor participation. This is the Forman defense in writing.</p>
+    </div>
+  </div>
+
+  <p class="section-intro" style="margin-top: 32px; font-size: 16px;">Additional structural compliance: <strong>FSA "beginning farmer" qualification</strong> requires one LLC member to be the operating principal with 3+ years of farm management experience. <strong>USDA 502 individual loans</strong> require borrower household income under ~$120K for family of 1–4; this is the binding constraint on which families can use the 502 path (vs. conventional). <strong>State-by-state blue-sky filings</strong> add ~$200–500 per state where a member resides. <strong>Solicitation discipline</strong>: no public Substack posts saying "join our investment opportunity" — frame all marketing as housing + lifestyle, not investment.</p>
+</section>
+
+<!-- ──────── RISKS ──────── -->
+<section>
+  <div class="section-kicker">Part IX · What can kill this</div>
+  <h2 class="section-title">The honest risk register.</h2>
+  <p class="section-intro">Three risks are flagged high-severity. Each has a known mitigation — but each represents a real project-ender if it goes uncontrolled.</p>
+
+  <div class="risks">
+    <div class="risk high">
+      <div class="risk-sev">High · Technical</div>
+      <div class="risk-title">Cluster-septic permit denial</div>
+      <p class="risk-desc">24 homes × 250 gpd = 6,000 gpd, exceeding the 5,000-gpd OSSF threshold in both TN (TDEC) and TX (TCEQ). Engineered cluster permit required. TX limestone adds a 30–60% surcharge.</p>
+      <div class="risk-mit"><span class="risk-mit-label">Mitigation</span>Engage TDEC/TCEQ engineer in Month 0. Design two parallel sub-5,000-gpd clusters as fallback. Pre-application meeting before earnest goes hard.</div>
+    </div>
+
+    <div class="risk high">
+      <div class="risk-sev">High · Execution</div>
+      <div class="risk-title">20-year founder-handoff collapse</div>
+      <p class="risk-desc">Charismatic-founder communities reliably implode at the generational handoff. The Farm TN went from 1,600 to 225 members in the 1983 "Changeover." Founder's Syndrome is the #1 long-term failure mode.</p>
+      <div class="risk-mit"><span class="risk-mit-label">Mitigation</span>Sociocracy from inception, term limits on circle leaders, formal succession plan in operating agreement, founder explicitly off the operations team by Year 5.</div>
+    </div>
+
+    <div class="risk high">
+      <div class="risk-sev">High · Execution</div>
+      <div class="risk-title">$219K founder pre-LLC runway</div>
+      <p class="risk-desc">Risk capital before the LLC exists: founder living expenses + earnest money + securities legal + marketing tour. Most would-be founders can't self-finance this — bottleneck for most projects of this type.</p>
+      <div class="risk-mit"><span class="risk-mit-label">Mitigation</span>Identify mission-aligned single-family sponsor (HNW LP) willing to underwrite founder runway for sponsor equity carry. Or co-founder pair sharing the burn.</div>
+    </div>
+
+    <div class="risk med">
+      <div class="risk-sev">Medium · Regulatory</div>
+      <div class="risk-title">Securities law / Howey trip</div>
+      <p class="risk-desc">If 24 families "invest" in a "common enterprise" expecting profit from "others' efforts," it may be deemed an unregistered security. Misclassification is project-ending.</p>
+      <div class="risk-mit"><span class="risk-mit-label">Mitigation</span>Invoke Forman doctrine (memberships for personal use, not profit). Reg D 506(b) safe harbor. Securities attorney engaged in Month 0.</div>
+    </div>
+
+    <div class="risk med">
+      <div class="risk-sev">Medium · Market</div>
+      <div class="risk-title">Family attrition pre-close</div>
+      <p class="risk-desc">No clean precedent for 24-family land-co-ownership; we're creating the category. LOI-to-close fall-off is hard to predict.</p>
+      <div class="risk-mit"><span class="risk-mit-label">Mitigation</span>Over-recruit 50% (target 36–40 signed LOIs). Refundable $5K earnest at LOI. Rigorous vetting on values, finances, and conflict history.</div>
+    </div>
+
+    <div class="risk med">
+      <div class="risk-sev">Medium · Technical</div>
+      <div class="risk-title">§25D solar credit expired 2025-12-31</div>
+      <p class="risk-desc">30% federal residential solar credit gone. Microgrid pro-forma needs rework on $200–400K of capex sensitivity.</p>
+      <div class="risk-mit"><span class="risk-mit-label">Mitigation</span>Architect as LLC-owned commercial microgrid eligible for §48 commercial ITC (still active). Sell power to homes at retail-equivalent.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── CRISIS-TRIGGER SENSITIVITY ──────── -->
+<section>
+  <div class="section-kicker">Sensitivity · Crisis triggers and demand</div>
+  <h2 class="section-title">How fast does demand pop?</h2>
+  <p class="section-intro">The baseline demand model — 0.005–0.01% conversion of a 250–500K household pool — assumes a steady macro environment. It is also wrong, because the macro environment has not been steady in a generation. Five crisis triggers can compress the demand timeline materially. Two are already firing.</p>
+
+  <div class="scenarios">
+    <div class="scen high">
+      <div class="scen-mult">2–3×</div>
+      <div class="scen-title">Grocery inflation +30% sustained 18 months</div>
+      <p class="scen-desc">Already firing. Food prices up 30% since Jan 2020; 16% U.S. food insecurity Nov 2025. Egg, beef, dairy spikes in 2025 hit exactly the substitution categories homesteaders are best at. Addressable pool grows 2–3×; conversion timeline compresses from 18mo to 9mo.</p>
+    </div>
+
+    <div class="scen high">
+      <div class="scen-mult">3–5×</div>
+      <div class="scen-title">ERCOT major grid failure</div>
+      <p class="scen-desc">2021 Uri was 4m37s from total collapse; $195B damage. 2026 winter outage risk is reportedly <em>higher</em> than 2021 due to AI data-center load. A repeat event converts massive latent TX-area interest into action — flips fence-sitters in a single news cycle. Cross-pollinates TN interest at ~1.5×.</p>
+    </div>
+
+    <div class="scen med">
+      <div class="scen-mult">1.5–2×</div>
+      <div class="scen-title">Housing affordability collapse</div>
+      <p class="scen-desc">Rural median home up 60.5% to $280,900; required income roughly doubled. Already pushing millennials out of metros — 55.4% own non-metro homes vs 35% in top urban markets. Steady tailwind, not a sharp shock; favors AgroVillage's 24-family pooled-capital structure.</p>
+    </div>
+
+    <div class="scen med">
+      <div class="scen-mult">1.5×</div>
+      <div class="scen-title">Loneliness epidemic awareness</div>
+      <p class="scen-desc">Surgeon General formal declaration 2023; 30% of adults lonely weekly per CDC. This is the unique-vs-solo-homesteading angle. Slow burn; reinforces every other trigger.</p>
+    </div>
+
+    <div class="scen steady">
+      <div class="scen-mult">1.2–1.5×</div>
+      <div class="scen-title">Climate / wildfire / hurricane displacement</div>
+      <p class="scen-desc">Episodic but cumulative. A LA fire or Houston hurricane creates a 6-month window of urgent relocation demand from a specific metro. Less correlated with TN/TX directly, but moves families <em>into</em> these states.</p>
+    </div>
+
+    <div class="scen steady">
+      <div class="scen-mult">1.0–1.3×</div>
+      <div class="scen-title">Political / election-cycle effects</div>
+      <p class="scen-desc">Variable by year. Populist movements (left and right) elevate self-sufficiency narratives. Marketing risk: brand can be politicized either direction. Defensive positioning is "we serve families across the political spectrum."</p>
+    </div>
+  </div>
+
+  <p class="section-intro" style="margin-top: 32px; font-size: 16px;"><strong>Operational implication</strong>: the project should be <em>ready to capture</em> a sudden inbound surge but not <em>dependent</em> on it. Two existing triggers (grocery inflation, housing affordability) are already firing and account for the rising sentiment numbers cited in Part I. A third hard event (e.g., ERCOT Feb 2027 winter event) would likely <strong>over-subscribe Phase 1 recruiting by 3–5×</strong>, allowing aggressive vetting and a faster timeline.</p>
+</section>
+
+<!-- ──────── SITE SELECTION ──────── -->
+<section>
+  <div class="section-kicker">Geography · Where to actually buy</div>
+  <h2 class="section-title">The Tennessee county shortlist.</h2>
+  <p class="section-intro">Eight Middle Tennessee counties are realistic candidates. Each is scored across nine criteria that the dossiers identified as binding: water access, soil quality, topography, road frontage, power proximity, zoning permissiveness, commute distance, off-take market access, and price per acre. Williamson is excluded — priced out at $25K+/acre.</p>
+
+  <div class="chart-card">
+    <table class="scorecard">
+      <thead>
+        <tr>
+          <th>County</th>
+          <th>Water</th>
+          <th>Soils</th>
+          <th>Topo</th>
+          <th>Road</th>
+          <th>Power</th>
+          <th>Zoning</th>
+          <th>Commute</th>
+          <th>Markets</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="top">
+          <td class="name">Marshall</td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td class="total">40</td>
+        </tr>
+        <tr class="top">
+          <td class="name">Bedford</td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td class="total">40</td>
+        </tr>
+        <tr>
+          <td class="name">Maury</td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td class="total">38</td>
+        </tr>
+        <tr>
+          <td class="name">Dickson</td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td class="total">37</td>
+        </tr>
+        <tr>
+          <td class="name">Cheatham</td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td class="total">37</td>
+        </tr>
+        <tr>
+          <td class="name">Robertson</td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td class="total">36</td>
+        </tr>
+        <tr>
+          <td class="name">Perry</td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s2"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td class="total">33</td>
+        </tr>
+        <tr>
+          <td class="name">Sumner</td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s3"></span></td>
+          <td><span class="dot s5"></span></td>
+          <td><span class="dot s4"></span></td>
+          <td><span class="dot s2"></span></td>
+          <td class="total">33</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="display: flex; gap: 20px; margin-top: 16px; font-size: 11px; color: var(--ink-mute); justify-content: center; flex-wrap: wrap;">
+      <span><span class="dot s5"></span> 5 — Excellent</span>
+      <span><span class="dot s4"></span> 4 — Strong</span>
+      <span><span class="dot s3"></span> 3 — Adequate</span>
+      <span><span class="dot s2"></span> 2 — Weak</span>
+      <span><span class="dot s1"></span> 1 — Poor</span>
+    </div>
+
+    <p class="chart-note" style="margin-top: 20px;"><strong>Top targets · Marshall and Bedford counties</strong> — both score 40/45 with the right combination of land cost ($5–7K/acre), ag-friendly culture, established Right-to-Farm protections, established farm-credit relationships, and 65–80 minute drive to Nashville Farmers' Market. <strong>Maury</strong> has the best soils (Maury limestone derived) but is gentrifying faster than the others. <strong>Cheatham</strong> trades higher water quality (Cumberland River) for higher acquisition cost. <strong>Perry</strong> is the wildcard cheap play — $4–5K/acre — but too far for restaurant accounts to be reliable.</p>
+  </div>
+
+  <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600; margin: 36px 0 16px; color: var(--ink);">Per-parcel screening checklist.</h3>
+
+  <div class="three-col" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+    <div class="col">
+      <h3>Hydrology</h3>
+      <p>Perennial spring or stream on-parcel preferred. Groundwater report from neighboring properties &lt;1 mi. USGS aquifer map check. Annual rainfall 45"+. Floodplain coverage &lt;15% of parcel.</p>
+    </div>
+    <div class="col">
+      <h3>Soils &amp; topography</h3>
+      <p>USDA NRCS Web Soil Survey: Class I/II/III on 40%+ of parcel. Slope 2–15% on housing zones, &lt;10% on cropland. South-facing aspect for solar. No karst sinkholes.</p>
+    </div>
+    <div class="col">
+      <h3>Access &amp; utilities</h3>
+      <p>Public county road frontage ≥500 ft. Grid power within 500 ft (electric co-op service map). Cell coverage. Starlink view of southern sky unobstructed.</p>
+    </div>
+    <div class="col">
+      <h3>Legal &amp; entitlement</h3>
+      <p>Zoning: A-1 / A-2 / unincorporated. Right-to-Farm Act applies. No restrictive covenants. No mineral-rights severance issues (TX-specific). Plat-eligible for ≥24 lots under 5-acre exemption.</p>
+    </div>
+    <div class="col">
+      <h3>Septic feasibility</h3>
+      <p>TDEC pre-feasibility assessment. Percolation test rates. Confirmed path to either single ≥5,000-gpd engineered cluster OR two parallel sub-5,000-gpd systems.</p>
+    </div>
+    <div class="col">
+      <h3>Neighbor &amp; market</h3>
+      <p>Drive-by of 1-mile radius. Existing ag operations nearby (signal of acceptance). Restaurant accounts within 90 min. Farmers market vendor capacity available.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── RECRUITMENT & VETTING ──────── -->
+<section>
+  <div class="section-kicker">People · The recruitment and vetting engine</div>
+  <h2 class="section-title">How to find the other sixteen families.</h2>
+  <p class="section-intro">The numbers are the easy part. The hard part is choosing twenty-four households who can govern, neighbor, labor, and raise children together for forty years. <strong>Eight families are already in</strong> — close friends, mission-aligned, financially qualified, and committed to the model. The remaining <strong>sixteen families</strong> must be found, surfaced, vetted, and brought to LOI through a deliberate funnel. This section is the recruiting plan, the interview protocol, and the actual hours required to execute it.</p>
+
+  <blockquote class="pullquote">
+    "The single fastest way to kill a 24-family co-op is to skip the third reference call on family number nineteen. The single biggest reason it survives is that you didn't."
+    <span class="pullquote-attr">— Competitors dossier · synthesizing four intentional-community failure modes</span>
+  </blockquote>
+
+  <!-- ─── The funnel ─── -->
+  <div class="chart-card">
+    <div class="chart-title">The recruiting funnel · cold-track + pre-vetted track</div>
+    <div class="chart-subtitle">Cold funnel must produce 16 net commits. Eight pre-vetted families bypass to streamlined verification.</div>
+
+    <div class="funnel">
+      <div class="funnel-row">
+        <div class="funnel-stage">Awareness · households reached</div>
+        <div class="funnel-bar-track"><div class="funnel-bar" style="width: 100%;">Top of funnel</div></div>
+        <div class="funnel-count">~6,000</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-stage">Qualified inquiries</div>
+        <div class="funnel-bar-track"><div class="funnel-bar" style="width: 70%;">4.2% inquiry rate</div></div>
+        <div class="funnel-count">250</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-stage">Initial 30-min founder call</div>
+        <div class="funnel-bar-track"><div class="funnel-bar" style="width: 50%;">36% advance</div></div>
+        <div class="funnel-count">90</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-stage">Written vetting questionnaire</div>
+        <div class="funnel-bar-track"><div class="funnel-bar" style="width: 42%;">72% return rate</div></div>
+        <div class="funnel-count">65</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-stage">Reference + background check</div>
+        <div class="funnel-bar-track"><div class="funnel-bar" style="width: 32%;">69% pass</div></div>
+        <div class="funnel-count">45</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-stage">Discovery weekend on-site</div>
+        <div class="funnel-bar-track"><div class="funnel-bar" style="width: 24%;">67% advance · 3 weekends × 10</div></div>
+        <div class="funnel-count">30</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-stage">Formal couple's interview</div>
+        <div class="funnel-bar-track"><div class="funnel-bar" style="width: 18%;">73% LOI offered</div></div>
+        <div class="funnel-count">22</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-stage">LOI signed + $5K earnest</div>
+        <div class="funnel-bar-track"><div class="funnel-bar" style="width: 18%;">100% sign of those offered</div></div>
+        <div class="funnel-count">22</div>
+      </div>
+      <div class="funnel-row final">
+        <div class="funnel-stage"><strong>Cold final commits at close</strong></div>
+        <div class="funnel-bar-track"><div class="funnel-bar" style="width: 14%;">73% LOI-to-close</div></div>
+        <div class="funnel-count">16</div>
+      </div>
+      <div class="funnel-row bypass" style="margin-top: 18px;">
+        <div class="funnel-stage"><strong>Pre-vetted bypass track</strong></div>
+        <div class="funnel-bar-track"><div class="funnel-bar" style="width: 8%;">Streamlined verify → LOI → close</div></div>
+        <div class="funnel-count">8</div>
+      </div>
+    </div>
+
+    <p class="chart-note" style="margin-top: 24px;">Total at close: <strong>24 families</strong> — 16 from the cold funnel and 8 from the pre-vetted bypass. The pre-vetted track still goes through reference verification, a discovery weekend, financial documentation, and the formal couple's interview — but skips the inquiry / initial-call / questionnaire stages because they're already known to the founder and to multiple existing members.</p>
+  </div>
+
+  <!-- ─── Channels ─── -->
+  <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 28px; font-weight: 600; margin: 56px 0 12px; color: var(--ink); letter-spacing: -0.015em;">Where the 6,000 households come from.</h3>
+  <p style="color: var(--ink-soft); font-size: 16px; line-height: 1.55; max-width: 680px;">Five distinct channels, each tuned to one slice of the target demographic identified in Part III. No paid advertising. Conversion happens through long-form trust signals, not impressions.</p>
+
+  <div class="channels">
+    <div class="channel">
+      <div class="channel-pct">30%</div>
+      <div class="channel-name">Substack &amp; long-form blog</div>
+      <div class="channel-desc">Weekly long-form essays on the model — economics, governance, theology of land. Built to be quoted, cross-posted, and forwarded. Target: 5,000 subscribers by Month 4.</div>
+    </div>
+    <div class="channel">
+      <div class="channel-pct">25%</div>
+      <div class="channel-name">Podcast tour</div>
+      <div class="channel-desc">15–20 guest appearances on Front Porch Republic, Living Free in TN, The Plough Quarterly, Sovereign Voice, MAHA-adjacent shows, Catholic Land Movement podcasts. Each gives 2–6 weeks of inquiry tail.</div>
+    </div>
+    <div class="channel">
+      <div class="channel-pct">20%</div>
+      <div class="channel-name">Community partner referrals</div>
+      <div class="channel-desc">Warm intros from FIC, Catholic Land Movement, Wendell Berry Center, classical Christian school networks, homeschool co-ops in target metros. Founders' weekend invites for trusted referrers.</div>
+    </div>
+    <div class="channel">
+      <div class="channel-pct">15%</div>
+      <div class="channel-name">Founder warm network</div>
+      <div class="channel-desc">Direct outreach to the founder's existing personal/professional network — old colleagues, college friends, parish, conferences. Highest conversion rate per inquiry (~3×).</div>
+    </div>
+    <div class="channel">
+      <div class="channel-pct">10%</div>
+      <div class="channel-name">YouTube + X</div>
+      <div class="channel-desc">Short video field-tours, sociocracy explainers, financial breakdowns. Optimized for X reposts by mid-tier accounts in the homestead-curious / family-values niches. Long tail discovery channel.</div>
+    </div>
+  </div>
+
+  <!-- ─── The vetting stages ─── -->
+  <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 28px; font-weight: 600; margin: 64px 0 12px; color: var(--ink); letter-spacing: -0.015em;">The eight-stage vetting protocol.</h3>
+  <p style="color: var(--ink-soft); font-size: 16px; line-height: 1.55; max-width: 720px; margin-bottom: 8px;">Each stage tests a different dimension. Each stage has an explicit pass/fail call and a written rationale that is filed for cohort-level audit. <strong>The veto is one-veto-one-stage</strong> — any existing member or founder can veto a candidate at any stage with documented cause; vetoes require a 60% circle-override to bypass.</p>
+
+  <div class="stages">
+    <div class="stage">
+      <div class="stage-num">1</div>
+      <div class="stage-time">5 minutes · self-serve</div>
+      <div class="stage-name">Inquiry form &amp; self-screen</div>
+      <p class="stage-body">Eight automatic-disqualifier questions (relocation timeline, household income range, child count, debt profile, marriage status, prior community experience, alignment statement, sponsoring referrer). Bot-style: fill out and submit. ~60% disqualify themselves.</p>
+      <div class="stage-pass"><strong>Pass</strong> · ~250 of ~600 inquiries</div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">2</div>
+      <div class="stage-time">30 minutes · phone</div>
+      <div class="stage-name">Founder warmth call</div>
+      <p class="stage-body">Conversational. Founder reads back the candidate's stated motivation, listens for signal vs. fantasy, asks two probing questions about their current homestead-adjacent practice (chickens? garden? sourdough? homeschool?). Tests: real interest, communication style, expectation calibration.</p>
+      <div class="stage-pass"><strong>Pass</strong> · 90 of 250 calls</div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">3</div>
+      <div class="stage-time">5–8 hrs · candidate's time</div>
+      <div class="stage-name">Written vetting questionnaire</div>
+      <p class="stage-body">Forty questions across seven domains: financial profile, conflict history, religious/cultural alignment, family stability, labor &amp; skills inventory, governance philosophy, exit-plan thinking. Asks for two narrative answers (250 words each): "what would make you leave?" and "how do you handle disagreement?"</p>
+      <div class="stage-pass"><strong>Pass</strong> · 65 of 90 returned</div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">4</div>
+      <div class="stage-time">1.5 hrs · committee time</div>
+      <div class="stage-name">References &amp; background</div>
+      <p class="stage-body">Three reference calls — one pastor / spiritual leader / longtime mentor, one former employer or business partner, one neighbor or fellow parent. Third-party background check ($50): criminal, civil litigation, bankruptcy, marriage/divorce. Probes: have they followed through on long commitments? Have they paid their debts?</p>
+      <div class="stage-pass"><strong>Pass</strong> · 45 of 65 referenced</div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">5</div>
+      <div class="stage-time">24–36 hrs · on-site</div>
+      <div class="stage-name">Discovery weekend</div>
+      <p class="stage-body">Three weekends, each hosting 10 candidate families. Friday eve potluck → Saturday work-day alongside existing members (chickens, garden, fence repair) → Saturday eve fireside with sociocracy demonstration → Sunday worship + brunch + walking tour of platted lots. Tests: chemistry, kid behavior, communication under fatigue.</p>
+      <div class="stage-pass"><strong>Pass</strong> · 30 of 45 attended</div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">6</div>
+      <div class="stage-time">2 hrs · couple together</div>
+      <div class="stage-name">Formal structured interview</div>
+      <p class="stage-body">Both spouses present. Three interviewers (founder + 2 existing members from different families). Twenty-question structured protocol covering: scenario judgment ("conflict with neighbor over noise" / "child disciplines another family's child"), financial stress, illness/disability planning, value of disagreement, exit terms. Recorded with consent.</p>
+      <div class="stage-pass"><strong>Pass</strong> · 22 of 30 advanced</div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">7</div>
+      <div class="stage-time">1 hr · admin time</div>
+      <div class="stage-name">Financial verification</div>
+      <p class="stage-body">Bank statements (60-day, two most recent), proof of liquid assets covering $25K equity + 12-mo emergency reserve, FICO pull, mortgage pre-qualification letter from preferred lender, employment verification or business 2-yr revenue history if self-employed. Filed under accredited-investor or sophisticated-investor classification for Reg D.</p>
+      <div class="stage-pass"><strong>Pass</strong> · 22 of 22 (financial verification done concurrent with stage 6)</div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">8</div>
+      <div class="stage-time">Founder + attorney + member</div>
+      <div class="stage-name">LOI signing + $5K earnest</div>
+      <p class="stage-body">Letter of intent, sociocracy charter, operating-agreement preview, capital-call schedule, exit terms, RoFR documentation. $5K refundable earnest deposit (returned in full if family withdraws before plat recording at Month 12; converts to non-refundable equity past that point).</p>
+      <div class="stage-pass"><strong>LOIs signed</strong> · 22 cold + 8 pre-vetted = 30</div>
+    </div>
+  </div>
+
+  <!-- ─── Requirements ─── -->
+  <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 28px; font-weight: 600; margin: 64px 0 12px; color: var(--ink); letter-spacing: -0.015em;">What we're actually screening for.</h3>
+  <p style="color: var(--ink-soft); font-size: 16px; line-height: 1.55; max-width: 720px;">Three tiers of criteria. The first tier is non-negotiable; absence is disqualifying. The second raises overall fit; weak performance is recoverable but flagged. The third is a tiebreaker — useful but not gating.</p>
+
+  <div class="reqs">
+    <div class="req-col must">
+      <div class="req-col-label">Tier 1 · Required</div>
+      <h4>Hard requirements</h4>
+      <ul class="req-list">
+        <li>Liquid net worth ≥ $50K (covers $25K equity + 12-mo emergency reserve)</li>
+        <li>Mortgage pre-qualification ≥ $300K from acceptable lender</li>
+        <li>No active bankruptcy within prior 7 years</li>
+        <li>No criminal conviction involving violence, fraud, or sex offense</li>
+        <li>Marriage / partnership stable ≥ 3 years OR documented single-adult household plan</li>
+        <li>Demonstrated homestead-adjacent practice (chickens, garden, raw milk, homeschool, etc.) for ≥ 1 year</li>
+        <li>Willingness to commit to 8–16 hrs/month community labor expectation</li>
+        <li>Comfortable with sociocratic governance &amp; not seeking veto-by-default consensus</li>
+        <li>Confirmed remote work or transferable income source — no contingent relocation</li>
+        <li>Three references; all reachable; all willing to speak candidly</li>
+      </ul>
+    </div>
+
+    <div class="req-col strong">
+      <div class="req-col-label">Tier 2 · Strong preferences</div>
+      <h4>Raises overall fit</h4>
+      <ul class="req-list">
+        <li>Children — 1 to 4, ideally elementary or pre-elementary age</li>
+        <li>Spouse-and-spouse alignment on relocation (no "dragged-along" partner)</li>
+        <li>Existing community membership — church, civic, classical Christian school</li>
+        <li>Skills inventory complement: trades, ag, medical, teaching, engineering, finance</li>
+        <li>Prior conflict-resolution experience (mediator training, board service, military command)</li>
+        <li>Within 75 minutes of likely Tennessee metro residence (lower relocation friction)</li>
+        <li>Household income $150K–$300K (the sweet spot identified in demographics dossier)</li>
+        <li>Visible long-form thinking — writing, podcast appearances, book recommendations</li>
+        <li>Older adult parents within 2 hrs of site (intergenerational anchor)</li>
+        <li>One spouse with kitchen / food-processing / preservation skill</li>
+      </ul>
+    </div>
+
+    <div class="req-col soft">
+      <div class="req-col-label">Tier 3 · Soft preferences</div>
+      <h4>Tiebreakers</h4>
+      <ul class="req-list">
+        <li>Tradesperson — electrician, plumber, carpenter, welder, mechanic</li>
+        <li>Veteran (military or first responder)</li>
+        <li>Healthcare practitioner — nurse, paramedic, midwife, physician</li>
+        <li>Multi-generational family unit moving together</li>
+        <li>Owns equipment that could be brought in — tractor, sawmill, processing tools</li>
+        <li>Strong outdoor recreation alignment (hunting, fishing, riding, hiking with the kids)</li>
+        <li>Music, art, or craft contribution to community life</li>
+        <li>Beekeeper, dairy hobbyist, fermentation enthusiast, brewer, vintner</li>
+        <li>Demonstrated philanthropy or service track record</li>
+        <li>Sense of humor (judged subjectively during discovery weekend)</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="section-intro" style="margin-top: 28px; font-size: 16px;"><strong>Automatic veto triggers</strong> (single existing member can veto with documented cause): hostility toward sociocracy or "I just want them to make a decision" governance fantasy · pattern of departing prior commitments (jobs, churches, partnerships) at the first conflict · undisclosed debt or financial distress surfaced in verification · spouse who actively does not want to relocate · disclosed substance abuse without 5+ years of clean recovery · prior history of escalating disputes with neighbors or HOAs.</p>
+
+  <!-- ─── Man-hours ─── -->
+  <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 28px; font-weight: 600; margin: 64px 0 12px; color: var(--ink); letter-spacing: -0.015em;">The collective hour cost.</h3>
+  <p style="color: var(--ink-soft); font-size: 16px; line-height: 1.55; max-width: 720px;">All-in across all participants — founder, existing members, candidate families, professional services — the recruiting and vetting phase runs about <strong>three thousand one hundred man-hours</strong> over six months. Two-thirds of that is on the candidate side; one-quarter is founder.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Total man-hours to fill 24 family slots · 6-month recruitment phase</div>
+    <div class="chart-subtitle">Includes both the 16-family cold funnel and the 8-family pre-vetted bypass</div>
+
+    <div class="hours-chart">
+      <div class="hours-row">
+        <div class="hours-name">Founder · cold-funnel track</div>
+        <div class="hours-bar-track"><div class="hours-bar founder" style="width: 25%;">770 hrs</div></div>
+        <div class="hours-val">770</div>
+      </div>
+      <div class="hours-row">
+        <div class="hours-name">Founder · pre-vetted track</div>
+        <div class="hours-bar-track"><div class="hours-bar founder" style="width: 1.5%;">50</div></div>
+        <div class="hours-val">50</div>
+      </div>
+      <div class="hours-row">
+        <div class="hours-name">Existing 8 families (hosting, vetting committee)</div>
+        <div class="hours-bar-track"><div class="hours-bar member" style="width: 8%;">240 hrs</div></div>
+        <div class="hours-val">240</div>
+      </div>
+      <div class="hours-row">
+        <div class="hours-name">Cold candidate families (collective · 22 LOI'd)</div>
+        <div class="hours-bar-track"><div class="hours-bar candidate" style="width: 57%;">1,760 hrs</div></div>
+        <div class="hours-val">1,760</div>
+      </div>
+      <div class="hours-row">
+        <div class="hours-name">Pre-vetted candidate families (collective · 8)</div>
+        <div class="hours-bar-track"><div class="hours-bar candidate" style="width: 8%;">240 hrs</div></div>
+        <div class="hours-val">240</div>
+      </div>
+      <div class="hours-row">
+        <div class="hours-name">Professional services (legal, background)</div>
+        <div class="hours-bar-track"><div class="hours-bar legal" style="width: 1.3%;">40</div></div>
+        <div class="hours-val">40</div>
+      </div>
+      <div class="hours-row total">
+        <div class="hours-name">Total · 6-month phase</div>
+        <div class="hours-bar-track"><div class="hours-bar total-bar" style="width: 100%;">3,100 hrs</div></div>
+        <div class="hours-val">3,100</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Hour breakdown by phase ─── -->
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th>Months</th>
+        <th class="num">Founder</th>
+        <th class="num">Members</th>
+        <th class="num">Candidates</th>
+        <th class="num">Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="accent">Content production &amp; podcast tour</td><td class="lbl">M1–4</td><td class="num">300</td><td class="num">40</td><td class="num">— *</td><td class="num">340</td></tr>
+      <tr><td class="accent">Inquiry intake &amp; self-screen review</td><td class="lbl">M1–4</td><td class="num">45</td><td class="num">0</td><td class="num">120</td><td class="num">165</td></tr>
+      <tr><td class="accent">Initial 30-min founder calls (90)</td><td class="lbl">M2–4</td><td class="num">68</td><td class="num">0</td><td class="num">90</td><td class="num">158</td></tr>
+      <tr><td class="accent">Questionnaire review (65)</td><td class="lbl">M2–5</td><td class="num">38</td><td class="num">20</td><td class="num">455</td><td class="num">513</td></tr>
+      <tr><td class="accent">Reference + background (45)</td><td class="lbl">M3–5</td><td class="num">68</td><td class="num">25</td><td class="num">0</td><td class="num">93</td></tr>
+      <tr><td class="accent">Discovery weekends (3 × ~10)</td><td class="lbl">M3–5</td><td class="num">84</td><td class="num">120</td><td class="num">700</td><td class="num">904</td></tr>
+      <tr><td class="accent">Formal couple's interviews (30)</td><td class="lbl">M4–5</td><td class="num">75</td><td class="num">35</td><td class="num">240</td><td class="num">350</td></tr>
+      <tr><td class="accent">Financial verification (22)</td><td class="lbl">M5</td><td class="num">22</td><td class="num">0</td><td class="num">155</td><td class="num">177</td></tr>
+      <tr><td class="accent">LOI doc prep &amp; signing (30)</td><td class="lbl">M5–6</td><td class="num">75</td><td class="num">0</td><td class="num">120</td><td class="num">195</td></tr>
+      <tr><td class="accent">Pre-vetted streamlined track (8)</td><td class="lbl">M2–6</td><td class="num">50</td><td class="num">0</td><td class="num">240</td><td class="num">290</td></tr>
+      <tr><td class="accent">Professional services (legal, BG)</td><td class="lbl">M1–6</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">40</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>Six-month total</td><td></td><td class="num">820</td><td class="num">240</td><td class="num">2,000</td><td class="num">3,100</td></tr>
+    </tfoot>
+  </table>
+
+  <p class="chart-note" style="margin-top: 16px;">*Candidate-side content-consumption hours not counted as "recruitment work" but typically run 10–30 hrs per finalist family in research, podcast listening, and reading. <strong>Per-family-slot recruiting cost</strong>: 3,100 ÷ 24 ≈ <strong>130 hours per slot filled</strong>. <strong>Per-cold-recruited-family</strong>: (3,100 − 290 pre-vetted) ÷ 16 ≈ <strong>176 hours per slot</strong>. Pre-vetted slots are roughly 3× cheaper to fill than cold slots — which is why investing in a pre-vetted founding eight matters so much for the model's overall feasibility.</p>
+
+  <!-- ─── Closing principles ─── -->
+  <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600; margin: 56px 0 12px; color: var(--ink);">Five non-negotiable principles.</h3>
+
+  <div class="three-col">
+    <div class="col">
+      <div class="col-num">1</div>
+      <h3>Veto preserves the cohort</h3>
+      <p>Any existing member can veto any candidate at any stage with documented cause. The friction of vetoing is a feature. Once 24 families are aligned, one bad add destroys 24 households' lives.</p>
+    </div>
+    <div class="col">
+      <div class="col-num">2</div>
+      <h3>Spouses must both want it</h3>
+      <p>Single-spouse enthusiasm is a leading indicator of attrition. If the second spouse is along for the ride, defer or decline. Tested directly in the formal interview by separating them and re-comparing answers.</p>
+    </div>
+    <div class="col">
+      <div class="col-num">3</div>
+      <h3>References speak candidly or they're not references</h3>
+      <p>A reference who "can't think of anything negative" is not useful. Ask probing follow-ups. Pastor / mentor reference is most often the truth-tellers; former employers are often boilerplate.</p>
+    </div>
+    <div class="col">
+      <div class="col-num">4</div>
+      <h3>Over-recruit, then choose</h3>
+      <p>22 cold LOIs for 16 slots gives a 38% buffer for natural fall-off and post-LOI surprises. If only 16 LOI'd, attrition collapses the cohort to ~12. Pre-vetted eight provides additional safety margin.</p>
+    </div>
+    <div class="col">
+      <div class="col-num">5</div>
+      <h3>Documentation discipline</h3>
+      <p>Every interview, every reference call, every veto produces a written record filed in the operating-agreement appendix. Future expansion (replacing departing families) requires the same documentation standard — set the precedent at founding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── SCORECARD ──────── -->
+<section>
+  <div class="section-kicker">Part X · The scorecard</div>
+  <h2 class="section-title">An honest 68 / 100.</h2>
+  <p class="section-intro">Scored across five dimensions on the same rubric used for every Incubator proposal. The shape — strong on spec clarity, weakest on reviewer consensus — is what you'd expect for a viable-but-niche real-asset business.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Score across five dimensions</div>
+    <div class="chart-subtitle">Each dimension scored 0–100; average 68.4</div>
+
+    <div class="radar-wrap">
+      <svg class="radar-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Score radar chart">
+        <!-- Background rings -->
+        <polygon points="100,20 175.84,75.28 147.04,164.72 52.96,164.72 24.16,75.28"
+                 fill="none" stroke="#D4CDB8" stroke-width="0.6"/>
+        <polygon points="100,36 160.86,80.22 137.63,151.78 62.37,151.78 39.14,80.22"
+                 fill="none" stroke="#D4CDB8" stroke-width="0.6"/>
+        <polygon points="100,52 145.65,85.17 128.22,138.83 71.78,138.83 54.35,85.17"
+                 fill="none" stroke="#D4CDB8" stroke-width="0.6"/>
+        <polygon points="100,68 130.43,90.11 118.82,125.89 81.18,125.89 69.57,90.11"
+                 fill="none" stroke="#D4CDB8" stroke-width="0.6"/>
+        <polygon points="100,84 115.22,95.05 109.41,112.94 90.59,112.94 84.78,95.05"
+                 fill="none" stroke="#D4CDB8" stroke-width="0.6"/>
+
+        <!-- Axes -->
+        <line x1="100" y1="100" x2="100" y2="20"      stroke="#D4CDB8" stroke-width="0.5"/>
+        <line x1="100" y1="100" x2="175.84" y2="75.28" stroke="#D4CDB8" stroke-width="0.5"/>
+        <line x1="100" y1="100" x2="147.04" y2="164.72" stroke="#D4CDB8" stroke-width="0.5"/>
+        <line x1="100" y1="100" x2="52.96"  y2="164.72" stroke="#D4CDB8" stroke-width="0.5"/>
+        <line x1="100" y1="100" x2="24.16"  y2="75.28" stroke="#D4CDB8" stroke-width="0.5"/>
+
+        <!-- Data polygon: Market 70, Feasibility 65, Spec 75, Risk 70, Consensus 62 -->
+        <polygon points="100,44 149.45,83.93 135.30,148.55 67.09,145.31 52.83,84.71"
+                 fill="#2D4A24" fill-opacity="0.18"
+                 stroke="#2D4A24" stroke-width="1.6"
+                 stroke-linejoin="round"/>
+
+        <!-- Data points -->
+        <circle cx="100"    cy="44"    r="3" fill="#2D4A24"/>
+        <circle cx="149.45" cy="83.93" r="3" fill="#2D4A24"/>
+        <circle cx="135.30" cy="148.55" r="3" fill="#2D4A24"/>
+        <circle cx="67.09"  cy="145.31" r="3" fill="#2D4A24"/>
+        <circle cx="52.83"  cy="84.71" r="3" fill="#2D4A24"/>
+
+        <!-- Axis labels -->
+        <text x="100" y="12"  text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#4A4A40" letter-spacing="1.2">MARKET</text>
+        <text x="183" y="73"  text-anchor="start"  font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#4A4A40" letter-spacing="1.2">FEASIBILITY</text>
+        <text x="154" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#4A4A40" letter-spacing="1.2">SPEC</text>
+        <text x="46"  y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#4A4A40" letter-spacing="1.2">RISK</text>
+        <text x="17"  y="73"  text-anchor="end"    font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#4A4A40" letter-spacing="1.2">CONSENSUS</text>
+      </svg>
+
+      <div class="score-table">
+        <div class="score-row">
+          <div class="name">Market Validation</div>
+          <div class="num">70</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width: 70%;"></div></div>
+        </div>
+        <div class="score-row">
+          <div class="name">Feasibility</div>
+          <div class="num">65</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width: 65%;"></div></div>
+        </div>
+        <div class="score-row">
+          <div class="name">Spec Clarity</div>
+          <div class="num">75</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width: 75%;"></div></div>
+        </div>
+        <div class="score-row">
+          <div class="name">Risk Assessment</div>
+          <div class="num">70</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width: 70%;"></div></div>
+        </div>
+        <div class="score-row">
+          <div class="name">Reviewer Consensus</div>
+          <div class="num">62</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width: 62%;"></div></div>
+        </div>
+        <div class="score-row" style="border-top: 2px solid var(--ink); padding-top: 14px; margin-top: 6px;">
+          <div class="name" style="font-weight: 700;">Average</div>
+          <div class="num" style="color: var(--clay);">68.4</div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width: 68.4%; background: var(--clay);"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── TIMELINE ──────── -->
+<section class="narrow">
+  <div class="section-kicker">Part XI · The plan</div>
+  <h2 class="section-title">Sixty months to operating maturity.</h2>
+
+  <div class="timeline">
+    <div class="tl-row">
+      <div class="tl-mo">Mo. 0 – 6</div>
+      <div class="tl-content">
+        <h4>Founders Sprint</h4>
+        <p>Legal entity formed, securities attorney engaged, Reg D 506(b) prepared. Site selection (8–12 properties). 24 LOIs with $5K refundable earnest.</p>
+        <span class="tl-gate">Gate · 24 LOIs + financing pre-commitment</span>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-mo">Mo. 6 – 12</div>
+      <div class="tl-content">
+        <h4>Land close &amp; permits</h4>
+        <p>Farm Credit + FSA + seller-carry close. First $360–600K member equity called. Civil engineering, plat design, cluster-septic permit.</p>
+        <span class="tl-gate">Gate · Plat recorded · Septic permitted</span>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-mo">Mo. 12 – 18</div>
+      <div class="tl-content">
+        <h4>Infrastructure build</h4>
+        <p>Interior road, water system, microgrid, cluster septic. Shared facilities. Pasture fencing, market-garden beds, orchard planting.</p>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-mo">Mo. 18 – 30</div>
+      <div class="tl-content">
+        <h4>Vertical &amp; move-in</h4>
+        <p>24 individual construction-to-perm closings. Farm manager hired Q3. Families move in as homes complete.</p>
+        <span class="tl-gate">Gate · 18+ families moved in</span>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-mo">Mo. 30 – 60</div>
+      <div class="tl-content">
+        <h4>Operating maturity</h4>
+        <p>First full farm season $150–300K. Partial-release-of-lien refinances — LLC converts to commons-only. Year 5: vesting cliff matures; founder capital returned.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── VERDICT ──────── -->
+<section>
+  <div class="verdict">
+    <div class="verdict-label">Verdict · Status: Scored</div>
+    <h2 class="verdict-title">Viable but niche. <span style="color: var(--gold);">Recommend with caveats.</span></h2>
+    <p class="verdict-body">The numbers work. The financing path is real. The demographic exists. <strong>This is a fundable, buildable project — but it is not venture-scale.</strong> The reward profile is closer to "you and twenty-three families have a structurally better life" than to "founder exit." Three things must go right: the cluster wastewater permit at the chosen site, the sociocratic governance discipline through the 20-year founder handoff, and the $219,000 of pre-LLC founder risk capital. Each has a known mitigation. None is solved by the spec alone.</p>
+  </div>
+</section>
+
+<!-- ──────── POSTSCRIPT · FIELD COMPARISON ──────── -->
+<section>
+  <div class="section-kicker">Postscript · A parallel proposal in the wild</div>
+  <h2 class="section-title">Thresh Regenerative Communities — comparing notes.</h2>
+  <p class="section-intro">While preparing this brief we surfaced an 8-page proposal from <em>Thresh Regenerative Communities</em> pitching almost the same idea: an "Agrarian Village" of roughly 30–40 households on ~150 acres in a single planned development, with a community farm, food forests, and a reverse-HOA dividend model. The framing is more lyrical than ours; the operations are thinner. There is real material to learn from — and real things to fix. This section lays both side by side.</p>
+
+  <blockquote class="pullquote">
+    "Good land carries a quiet calling. It asks something of the people who hold it, seeking a relationship. To be every bit as wild as it was created to be, while gathering the people who move through it, work it, and leave their memory embedded in its soil."
+    <span class="pullquote-attr">— Thresh Regenerative Communities · opening</span>
+  </blockquote>
+
+  <!-- Side-by-side dimensional comparison -->
+  <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 26px; font-weight: 600; margin: 48px 0 12px; color: var(--ink); letter-spacing: -0.015em;">Where the two proposals diverge.</h3>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Dimension</th>
+        <th>Thresh</th>
+        <th>AgroVillage</th>
+        <th>Notable difference</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="accent">Households</td><td>30 → 40 (phased)</td><td>24</td><td class="lbl">Thresh anchors on Dunbar; AgV anchors on financeable cohort</td></tr>
+      <tr><td class="accent">Acres</td><td>150</td><td>100</td><td class="lbl">Thresh +50% larger</td></tr>
+      <tr><td class="accent">Private lot / family</td><td>0.5 ac</td><td>2–4 ac</td><td class="lbl">Thresh much more compact; favors commons</td></tr>
+      <tr><td class="accent">Commons share</td><td>~87% of land</td><td>~40% of land</td><td class="lbl">Thresh radically more communal</td></tr>
+      <tr><td class="accent">Land cost / acre</td><td>$20,000</td><td>$5–7K TN · $8–12K TX</td><td class="lbl">Thresh 3–4× our TN figure</td></tr>
+      <tr><td class="accent">Total land</td><td>$3.0M</td><td>$500–700K TN</td><td class="lbl">Thresh ~5× higher land outlay</td></tr>
+      <tr><td class="accent">Electric infrastructure</td><td>Grid + phase microgrid later</td><td>Community microgrid from day one</td><td class="lbl">Thresh ~10× cheaper upfront; AgV is more resilient</td></tr>
+      <tr><td class="accent">Water / septic</td><td>Per-parcel well + septic</td><td>Shared well + cluster septic</td><td class="lbl">Thresh misses the 5,000-gpd OSSF threshold</td></tr>
+      <tr><td class="accent">Food strategy</td><td>Community farm + private 5,000-sf food forests · "DO NOT SELL FOOD"</td><td>Community farm + member CSA + external sales of surplus</td><td class="lbl">Different revenue philosophy</td></tr>
+      <tr><td class="accent">Business layer</td><td>$1.1M/yr (cabins, retail, offices, events)</td><td>$400–700K/yr farm gross</td><td class="lbl">Thresh has commercial revenue diversification</td></tr>
+      <tr><td class="accent">Equity split</td><td>20% landowner + 20% developer + 60% households (2% each)</td><td>~5–10% sponsor + 90–95% members</td><td class="lbl">Thresh more developer-heavy</td></tr>
+      <tr><td class="accent">Annual dividend / household</td><td>$16,500/yr at maturity</td><td>$2,900–7,100/yr at maturity</td><td class="lbl">Thresh 2–5× higher (and 2–5× more optimistic)</td></tr>
+      <tr><td class="accent">Monthly dues</td><td>$500/mo, decreasing to negative</td><td>$333–833/mo, decreasing</td><td class="lbl">Roughly aligned</td></tr>
+      <tr><td class="accent">Governance</td><td>HOA · 3 elected + 2 permanent seats</td><td>Sociocracy · LLC · 5-yr vesting cliff</td><td class="lbl">Thresh keeps permanent founder seats; AgV uses term limits</td></tr>
+      <tr><td class="accent">Recruitment</td><td>"A dozen or two interested, no marketing"</td><td>8-stage funnel · 3,100 hrs over 6 months</td><td class="lbl">AgV operationalized</td></tr>
+      <tr><td class="accent">Legal structure</td><td>Mention of LLC · no securities analysis</td><td>LLC + Reg D 506(b) + Forman doctrine</td><td class="lbl">AgV addresses Howey risk; Thresh exposed</td></tr>
+      <tr><td class="accent">State / site</td><td>Not specified</td><td>TN preferred, TX modeled</td><td class="lbl">AgV is geographically concrete</td></tr>
+      <tr><td class="accent">Financing stack</td><td>Implied cash purchase</td><td>Farm Credit + FSA + seller carry + member equity</td><td class="lbl">AgV operationalized; Thresh undefined</td></tr>
+      <tr><td class="accent">Risk register</td><td>None</td><td>Six categorized risks with severity + mitigation</td><td class="lbl">AgV honest about failure modes</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Three-tier verdict: smart / wrong / missing -->
+  <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 26px; font-weight: 600; margin: 56px 0 12px; color: var(--ink); letter-spacing: -0.015em;">What Thresh got right, what's weak, what's missing.</h3>
+
+  <div class="reqs">
+    <div class="req-col soft">
+      <div class="req-col-label">Smart · Worth stealing</div>
+      <h4>What he got right</h4>
+      <ul class="req-list">
+        <li><strong>Dunbar's-number framing</strong> for community size — solid social-science anchor at 40 households as the upper limit before tribalism sets in. AgV's 24 is well within his ceiling.</li>
+        <li><strong>3–5 household "clan" cluster design</strong> with shared microspaces between homes. Excellent intermediate social tier between family and full community. AgV did not model spatial design.</li>
+        <li><strong>"Don't sell food — displace it"</strong> — sophisticated economic argument. Selling food forfeits 60–90% of value to overhead. Direct displacement is 10× more efficient value transfer. A real critique of AgV's farm-as-revenue assumption.</li>
+        <li><strong>Compact 0.5-acre lots</strong> freeing 87% of land for true commons. Better leverage of shared assets and visual openness. AgV's 2–4-ac lots leave far less commons.</li>
+        <li><strong>Phased infrastructure financing</strong> — don't build infra until ⅓ of parcels pre-sold. Materially reduces sponsor risk. AgV currently front-loads infra concurrent with land close.</li>
+        <li><strong>Grid-first electricity</strong> with optional later microgrid (~10× cost difference). Pragmatic answer to the §25D expiration problem AgV flagged.</li>
+        <li><strong>"Reverse HOA" branding</strong> — clean and memorable framing for dues→dividends.</li>
+        <li><strong>Business layer diversification</strong> (cabins, retail, events, offices) — could materially increase revenue if assumptions hold. AgV models only farm income.</li>
+        <li><strong>Spec home + minor customization</strong> — efficient build process, reduces design fees, improves predictability.</li>
+        <li><strong>Commutability emphasis</strong> — explicit rejection of "leave your life" model. Aligns with AgV's remote-worker target demographic.</li>
+      </ul>
+    </div>
+
+    <div class="req-col must">
+      <div class="req-col-label">Wrong · Numbers don't survive scrutiny</div>
+      <h4>What's weak</h4>
+      <ul class="req-list">
+        <li><strong>$20,000/acre land assumption</strong> is 3–4× the realistic rural-TN price (~$5–7K/ac). Inflates total project by ~$2M with no offsetting source.</li>
+        <li><strong>Per-parcel septic ignores the 5,000-gpd OSSF threshold</strong> — at 30–40 households (7,500–10,000 gpd) cluster septic with state wastewater permit is required. Not optional.</li>
+        <li><strong>Cabin revenue at $700K/yr</strong> assumes $400/night × 50% occupancy on 8 rural cabins. Realistic rural-TN comps are $150–300/night × 35–50% occupancy → closer to $240–400K. Off by ~2×.</li>
+        <li><strong>Retail rent at $50–60/SF/yr</strong> is urban-Nashville-equivalent pricing for a rural farm location. Rural farm-area retail benchmarks $15–25/SF. Inflates retail revenue by 2–3×.</li>
+        <li><strong>"$16,500/yr dividend per household"</strong> rolls forward the aggressive revenue assumptions above. Realistically lands closer to $6–10K/yr after honest opex.</li>
+        <li><strong>EMF-blocking conduit and shielded equipment</strong> reads as wellness-extreme positioning; could narrow the addressable buyer pool and harm financing relationships.</li>
+        <li><strong>Permanent landowner and developer board seats</strong> recreate the Founder's Syndrome failure mode — the same dynamic that collapsed The Farm in 1983. AgV addresses this with term limits and sociocracy.</li>
+        <li><strong>Phase-2 dilution from 2% → 1.5%</strong> per household is a 25% share reduction with only a vague "dividend rises" rationale. Members will protest at vote time.</li>
+        <li><strong>5-year break-even on $5.25M business capex</strong> requires the aggressive cabin/retail/event revenue all materializing on schedule. Single-point-of-failure pro forma.</li>
+        <li><strong>Land cost vs. land payout math</strong>: pays landowner $10K/ac at parcel sale on a $20K/ac assumed value. If real comp is $5–7K/ac, the landowner is being paid a premium that comes out of buyer equity.</li>
+      </ul>
+    </div>
+
+    <div class="req-col strong">
+      <div class="req-col-label">Missing · Operational gaps</div>
+      <h4>What's not there</h4>
+      <ul class="req-list">
+        <li><strong>No 5-year pro forma P&amp;L</strong> — revenue is sketched; operating cost is hand-waved; net cash flow is implied not modeled.</li>
+        <li><strong>No per-family unit economics</strong> — what does each family actually pay each month? Hidden inside the dividend math.</li>
+        <li><strong>No financing stack</strong> — no Farm Credit, no USDA FSA, no construction-to-perm path. Treats land as a cash equivalent.</li>
+        <li><strong>No state-specific regulatory analysis</strong> — no zoning, water rights, septic permitting, building code, raw-milk law, or right-to-farm coverage.</li>
+        <li><strong>No site or county shortlist</strong> — abstract geography; no comp analysis of actual land prices in target areas.</li>
+        <li><strong>No securities-law treatment</strong> — Howey/Forman/Reg D is not addressed. With 30–40 unrelated pooled investors this is a real exposure.</li>
+        <li><strong>No recruitment or vetting protocol</strong> — "got interest with no marketing" is not a plan. No funnel, no interview process, no acceptance criteria, no time budget.</li>
+        <li><strong>No timeline with go/no-go gates</strong> — phasing is mentioned but milestones, dates, decision criteria, and abort conditions are absent.</li>
+        <li><strong>No risk register</strong> — no acknowledgment of cluster-septic risk, founder collapse, securities risk, member attrition, drought, fire, lawsuits.</li>
+        <li><strong>No demographic / target-buyer profile</strong> — who is this for? Income, geography, life stage, values? Implicit but never sized.</li>
+        <li><strong>No comparison to existing intentional communities</strong> — no Twin Oaks, Earthaven, Dancing Rabbit, The Farm. No failure-mode learning.</li>
+        <li><strong>No discussion of children's schooling, conflict resolution, divorce, member departure, or succession.</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Synthesis -->
+  <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 26px; font-weight: 600; margin: 56px 0 12px; color: var(--ink); letter-spacing: -0.015em;">Net synthesis — opposite strengths.</h3>
+
+  <div class="split">
+    <div class="chart-card" style="margin: 0;">
+      <div class="chart-title" style="color: var(--clay);">Thresh's strengths</div>
+      <div class="chart-subtitle">Vision-led · spatially literate · economically lyrical</div>
+      <p style="font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin-top: 12px;">Better at <strong>storytelling and physical design</strong>. The opening lines do real emotional work; the clan-cluster spatial design and the food-forest layout are sophisticated. The "don't sell food, displace it" insight is genuinely better than AgV's revenue model. He's a designer first, an operator second.</p>
+    </div>
+    <div class="chart-card" style="margin: 0;">
+      <div class="chart-title" style="color: var(--forest);">AgroVillage's strengths</div>
+      <div class="chart-subtitle">Operations-led · financially rigorous · risk-honest</div>
+      <p style="font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin-top: 12px;">Better at <strong>execution-readiness and risk hygiene</strong>. The 5-year P&amp;L, the financing stack, the 8-stage vetting protocol, the securities-law treatment, the state-specific regulatory comparison — these are what a Farm Credit underwriter or a securities attorney would ask for first. We're an operator first, a poet second.</p>
+    </div>
+  </div>
+
+  <p class="section-intro" style="margin-top: 32px; font-size: 16.5px;"><strong>Two ideas worth absorbing from Thresh into a v2 of this brief</strong>: <span style="color: var(--forest); font-weight: 600;">(1)</span> shrink the private lot to ~0.5 acre and grow the commons to ~80% of total acreage — this would lower per-family land cost while increasing the value of shared assets, <span style="color: var(--forest); font-weight: 600;">(2)</span> add a cabin/event-rental business layer with <em>realistic</em> rural-TN occupancy and pricing assumptions (target $200–300K/yr revenue, not $700K) — this would diversify revenue without overstating it. <strong>Two issues to flag if engaging with him</strong>: <span style="color: var(--danger); font-weight: 600;">(1)</span> the cluster-septic threshold is a project-ender he hasn't addressed, <span style="color: var(--danger); font-weight: 600;">(2)</span> the securities exposure under Howey requires structural attention before any capital is raised. A merged proposal — Thresh's vision and spatial design with AgroVillage's operations and financial discipline — would be materially stronger than either alone.</p>
+</section>
+
+<!-- ──────── FOOTER / METHODOLOGY ──────── -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>Methodology</h4>
+      <p>7 parallel research dossiers spawned across <em>market_size</em>, <em>competitors</em>, <em>regulatory</em>, <em>tech_landscape</em>, <em>social_sentiment</em>, <em>demographics</em>, and <em>supply_chain</em> dimensions. 153 distinct sources. Average confidence 0.74. Synthesized into a validated proposal artifact, then scored on a 5-dimension rubric.</p>
+    </div>
+    <div>
+      <h4>Artifacts</h4>
+      <ul>
+        <li><code>knowledge/research/sustainable-homestead/*</code></li>
+        <li><code>knowledge/proposals/agrovillage-24-family-homestead.md</code></li>
+        <li>Adjutant proposal · <code>551df918</code></li>
+        <li>Bead · <code>incubator-yck</code> (closed)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Cited authorities</h4>
+      <ul>
+        <li>USDA NASS, FSA, ERS, NAL</li>
+        <li>Texas A&amp;M TRERC · AgriLife</li>
+        <li>UT Extension · NRCS</li>
+        <li>Fellowship for Intentional Community</li>
+        <li>Cohousing Association of the U.S.</li>
+        <li>Farm Credit Mid-America · Capital Farm Credit</li>
+        <li>NREL · EnergySage · LBNL</li>
+        <li>TDEC · TCEQ · TVA · ERCOT</li>
+        <li>Pew Research · Gallup · U.S. Census ACS</li>
+      </ul>
+    </div>
+    <div>
+      <h4>The Incubator</h4>
+      <p>A research pipeline that runs business-opportunity domains through DISCOVER → RESEARCH → SYNTHESIZE → SCORE → WAREHOUSE. This brief was produced in a single cycle that skipped DISCOVER (premise provided) and completed the remaining three stages on <strong>2026-05-23</strong>.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
